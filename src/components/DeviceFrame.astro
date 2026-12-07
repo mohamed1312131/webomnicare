@@ -1,0 +1,89 @@
+---
+interface Props {
+  kind: 'phone' | 'laptop';
+  label: string;
+  caption?: string;
+  scrollCaptions?: readonly string[];
+}
+const { kind, label, caption, scrollCaptions } = Astro.props;
+---
+
+<div class="frame" data-kind={kind} role="group" aria-label={label}>
+  <div class="screen">
+    <slot>
+      {caption ? (
+        <div class="caption oc-small" aria-hidden="true">
+          <span data-caption-default>{caption}</span>
+          {scrollCaptions?.map((text) => <span data-scroll-caption>{text}</span>)}
+        </div>
+      ) : (
+        <div class="placeholder" aria-hidden="true">
+          <span class="placeholder-bar"></span>
+          <span class="placeholder-panel"></span>
+          <span class="placeholder-panel"></span>
+        </div>
+      )}
+    </slot>
+  </div>
+</div>
+
+<style>
+  .frame {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    inline-size: 100%;
+    padding: var(--oc-space-12);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    box-shadow: var(--oc-shadow-float);
+  }
+  [data-kind='phone'] {
+    max-inline-size: var(--oc-phone-max);
+    aspect-ratio: var(--oc-phone-ratio);
+  }
+  [data-kind='laptop'] {
+    max-inline-size: var(--oc-laptop-max);
+    aspect-ratio: var(--oc-laptop-ratio);
+  }
+  .screen {
+    display: grid;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: auto;
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-field);
+  }
+  .caption {
+    display: grid;
+    place-items: center;
+    padding: var(--oc-space-16);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-text-hint);
+    text-align: center;
+  }
+  .caption > span {
+    grid-area: 1 / 1;
+  }
+  [data-scroll-caption] {
+    display: none;
+  }
+  :global(html[data-motion] [data-scene='doctor']) .caption > span {
+    display: block;
+  }
+  :global(html[data-motion] [data-scene='doctor']) .caption > [data-caption-default] { display: none; }
+  .placeholder {
+    display: grid;
+    grid-template-rows: var(--oc-space-12) 2fr 1fr;
+    gap: var(--oc-space-8);
+    padding: var(--oc-space-16);
+  }
+  .placeholder span {
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+  }
+  .placeholder-bar {
+    inline-size: 50%;
+  }
+</style>

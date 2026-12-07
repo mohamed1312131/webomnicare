@@ -1,0 +1,97 @@
+---
+import Button from '../../../components/Button.astro';
+import Checkbox from '../../../components/Checkbox.astro';
+import Container from '../../../components/Container.astro';
+import Field from '../../../components/Field.astro';
+import Select from '../../../components/Select.astro';
+import { doctorJoin } from '../../../content/doctors';
+import { specialites } from '../../../content/specialites';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const { fields, pending } = doctorJoin;
+const fieldProps = { required: true, dynamicError: true };
+const specialtyOptions = specialites.length
+  ? specialites
+  : [{ value: '', label: pending, disabled: true }];
+const governorateOptions = doctorJoin.governorates.map((label) => ({ value: label, label }));
+---
+
+<BaseLayout title={doctorJoin.title} description={doctorJoin.description} hideMobileCta>
+  <Container class="join">
+    <header>
+      <h1 class="oc-display">{doctorJoin.heading}</h1>
+      <p class="oc-lead">{doctorJoin.lead}</p>
+      <p class="oc-small steps">{doctorJoin.nextSteps}</p>
+    </header>
+    <p class="notice oc-small">{doctorJoin.notice}</p>
+    <form data-doctor-join method="post" novalidate>
+      <p class="visually-hidden" role="alert" data-error-summary></p>
+      <Field id="first-name" name="firstName" label={fields.firstName} autocomplete="given-name" {...fieldProps} />
+      <Field id="last-name" name="lastName" label={fields.lastName} autocomplete="family-name" {...fieldProps} />
+      <Field id="phone" name="phone" label={fields.phone} type="tel" autocomplete="tel"
+        hint={doctorJoin.phoneHint} pattern="\+216(?: *[0-9]){8} *" {...fieldProps} />
+      <Field id="email" name="email" label={fields.email} type="email" autocomplete="email" {...fieldProps} />
+      <Select id="specialty" name="specialty" label={fields.specialty} options={specialtyOptions}
+        placeholder={specialites.length ? pending : undefined} {...fieldProps} />
+      <Field id="registration" name="registration" label={fields.registration} autocomplete="off" {...fieldProps} />
+      <Select id="governorate" name="governorate" label={fields.governorate}
+        options={governorateOptions} placeholder={pending} {...fieldProps} />
+      <div>
+        <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
+        <a class="privacy" href="/confidentialite/">{doctorJoin.privacy}</a>
+      </div>
+      <div class="visually-hidden" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div data-turnstile-slot></div>
+      <div class="submit">
+        <Button type="submit" disabled>{doctorJoin.submit}</Button>
+        <p class="oc-small" role="status" data-join-status></p>
+      </div>
+    </form>
+  </Container>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/doctor-join';
+</script>
+
+<style>
+  .join {
+    display: grid;
+    gap: var(--oc-space-24);
+    max-inline-size: var(--oc-measure);
+    padding-block: var(--oc-title-gap) var(--oc-section-gap);
+  }
+  header, form {
+    display: grid;
+    gap: var(--oc-space-16);
+  }
+  .steps {
+    color: var(--oc-color-text-secondary);
+  }
+  .notice {
+    padding: var(--oc-space-16);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-attention-soft);
+    color: var(--oc-color-attention);
+  }
+  .privacy {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .submit {
+    display: grid;
+    justify-items: start;
+  }
+  [data-join-status]:not(:empty) {
+    margin-block-start: var(--oc-space-12);
+  }
+  [data-turnstile-slot]:empty {
+    display: none;
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import Button from '../../components/Button.astro';
+import { app } from '../../content/simple-pages';
+import SimplePage from '../../layouts/SimplePage.astro';
+---
+
+<SimplePage title={app.title} description={app.description} heading={app.heading} lead={app.lead} hideMobileCta>
+  <div class="actions">
+    <Button href="/medecins/">{app.doctors}</Button>
+    <Button href="/" variant="secondary">{app.home}</Button>
+  </div>
+</SimplePage>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--oc-space-12);
+  }
+</style>

@@ -1,0 +1,264 @@
+/* OmniCare website design tokens — the ONLY place for literal values (with token-values.ts).
+   Source: docs/design-rules.md §2–§5. Breakpoints (reference only, media queries cannot use variables):
+   390 mobile · 768 tablet · 1024 desktop (pinned scenes from here) · 1440 large */
+
+:root {
+  /* Colours §2 */
+  --oc-color-bg: #FFFFFF;
+  --oc-color-surface: #FFFFFF;
+  --oc-color-action: #0F826D;
+  --oc-color-action-pressed: #0C6F5F;
+  --oc-color-action-soft: #EDFBF6;
+  --oc-color-on-soft: #0F6F73;
+  --oc-color-band: #0F6F73;
+  --oc-color-on-band: #FFFFFF;
+  --oc-color-mint: #1FBF9A;
+  --oc-color-text: #1D2939;
+  --oc-color-text-secondary: #475467;
+  --oc-color-text-hint: #667085;
+  --oc-color-on-action: #FFFFFF;
+  --oc-color-border: #E4E7EC;
+  --oc-color-border-input: #7D8B86;
+  --oc-color-danger: #B91C1C;
+  --oc-color-danger-soft: #FEF3F2;
+  --oc-color-attention: #92400E;
+  --oc-color-attention-soft: #FFFAEB;
+  --oc-color-focus: #0F826D;
+  --oc-color-focus-ring: #9ED9C9;
+  --oc-color-scrim: rgba(22, 32, 42, 0.4);
+  --oc-color-glow: rgba(31, 191, 154, 0.14);
+  --oc-color-reveal-start: rgba(29, 41, 57, 0.22);
+  --oc-opacity-disabled: 0.4;
+
+  /* Typography §3 */
+  --oc-font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --oc-font-family-display: "Fraunces", Georgia, serif;
+  --oc-weight-regular: 400;
+  --oc-weight-semibold: 600;
+  --oc-weight-bold: 700;
+  --oc-weight-extrabold: 800;
+
+  --oc-display-size: 88px;
+  --oc-display-line: 1;
+  --oc-display-tracking: -0.035em;
+  --oc-h2-size: 56px;
+  --oc-h2-line: 1.05;
+  --oc-h2-tracking: -0.025em;
+  --oc-h3-size: 24px;
+  --oc-h3-line: 1.25;
+  --oc-lead-size: 20px;
+  --oc-lead-line: 1.5;
+  --oc-body-web-size: 18px;
+  --oc-body-web-line: 1.6;
+  --oc-eyebrow-size: 13px;
+  --oc-eyebrow-line: 1.3;
+  --oc-eyebrow-tracking: 0.08em;
+
+  --oc-body-size: 16px;
+  --oc-body-line: 24px;
+  --oc-small-size: 14px;
+  --oc-small-line: 20px;
+  --oc-label-size: 16px;
+  --oc-field-label-size: 13px;
+  --oc-pill-size: 12px;
+  --oc-badge-size: 11px;
+  --oc-badge-weight: 700;
+  --oc-measure: 68ch;
+
+  /* Spacing §4 */
+  --oc-space-4: 4px;
+  --oc-space-8: 8px;
+  --oc-space-12: 12px;
+  --oc-space-16: 16px;
+  --oc-space-20: 20px;
+  --oc-space-24: 24px;
+  --oc-space-28: 28px;
+  --oc-space-32: 32px;
+  --oc-space-40: 40px;
+  --oc-section-gap: 160px;
+  --oc-title-gap: 48px;
+  --oc-container: 1200px;
+  --oc-container-wide: 1360px;
+  --oc-page-x-wide: 40px;
+  --oc-gutter: 24px;
+  --oc-page-x: 24px;
+  --oc-tap-min: 48px;
+  --oc-button-height: 48px; /* = --oc-tap-min: never lower */
+  --oc-button-size: 15px;
+  --oc-header-height: 96px;
+  --oc-header-mark-size: 40px;
+  /* Also the header button's text size (both bold), so the wordmark and the label match. */
+  --oc-header-wordmark-size: 18px;
+  /* Header logo card and main button: one size on every page, whatever the button's label
+     (longest: « Télécharger l'application » with its arrow). */
+  --oc-header-action-width: 248px;
+  --oc-accordion-question-min: 56px;
+  --oc-field-height: 48px;
+  --oc-textarea-min: 112px;
+  --oc-border-width: 1px;
+  --oc-border-focus-width: 2px;
+  --oc-focus-width: 3px;
+  --oc-phone-ratio: 9 / 19.5;
+  --oc-laptop-ratio: 16 / 10;
+  --oc-feature-ratio: 4 / 3;
+  --oc-phone-max: 280px;
+  --oc-health-phone-max: 180px;
+  --oc-chapter-phone-max: 160px;
+  --oc-circle-max-size: 600px;
+  --oc-circle-vh-size: 70svh;
+  --oc-side-panel-width: 40%;
+  --oc-bottom-sheet-height: 85dvh;
+  --oc-laptop-max: 640px;
+
+  /* Radii §4 */
+  --oc-radius-field: 12px;
+  --oc-radius-button: 14px;
+  --oc-radius-card: 20px;
+  --oc-radius-panel: 28px;
+  --oc-radius-sheet: 24px;
+  --oc-radius-pill: 999px;
+
+  /* Shadows §4 (only these two) */
+  --oc-shadow-float: 0 10px 30px rgba(16, 24, 40, 0.14);
+  --oc-shadow-toast: 0 10px 24px rgba(16, 24, 40, 0.25);
+
+  /* Motion §5 */
+  --oc-duration-reveal: 500ms;
+  --oc-duration-hover: 200ms;
+  --oc-duration-toggle: 150ms;
+  --oc-duration-header: 300ms;
+  --oc-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --oc-stagger: 60ms;
+  --oc-reveal-lift: 16px;
+  --oc-hero-card-scale: 0.95;
+  --oc-hero-choice-scroll: 110svh;
+  --oc-hero-exit-scroll: 45svh;
+  --oc-hero-choice-min-height: 200px;
+  --oc-hero-choice-width: 960px;
+  --oc-hero-choice-lift: 40px;
+  --oc-hero-choice-scale: 0.96;
+  --oc-hero-choice-title-size: 28px;
+  --oc-hero-choice-title-line: 1.2;
+  --oc-hero-choice-detail-size: 17px;
+  --oc-hero-choice-detail-line: 1.5;
+  --oc-hero-choice-prompt-size: 20px;
+  --oc-hero-choice-prompt-line: 1.5;
+  --oc-hero-choice-detail-measure: 32ch;
+  --oc-hero-choice-hover-lift: -4px;
+  --oc-hero-choice-arrow-shift: 4px;
+  --oc-hero-doctor-border: rgba(255, 255, 255, 0.6);
+  --oc-hero-doctor-icon-bg: rgba(255, 255, 255, 0.12);
+  --oc-handoff-top-gap: 96px;
+  --oc-handoff-reveal-lift: 60px;
+  --oc-header-light-surface: rgba(255, 255, 255, 0.92);
+  --oc-header-blur: 12px;
+  --oc-hero-title-measure: 17ch;
+  --oc-hero-lead-measure: 60ch;
+  --oc-hero-fact-size: 24px;
+  --oc-hero-fact-ink: color-mix(in srgb, var(--oc-color-on-band) 82%, transparent);
+  --oc-hero-divider: color-mix(in srgb, var(--oc-color-on-band) 30%, transparent);
+  --oc-hero-photo-scrim: rgba(0, 0, 0, 0.5);
+  --oc-chapter-step-title-size: 18px;
+  --oc-chapter-title-size: 34px;
+  --oc-chapter-title-line: 1.03;
+  --oc-chapter-title-measure: 25rem;
+  --oc-chapter-icon-size: 48px;
+  --oc-chapter-number-width: 2.15rem;
+  --oc-chapter-inactive-opacity: 0.35;
+  --oc-circle-chapter-scroll: 100svh;
+  --oc-circle-size: min(var(--oc-circle-max-size), var(--oc-circle-vh-size));
+  --oc-circle-copy-width: calc(var(--oc-circle-max-size) * 0.64);
+  --oc-circle-fit: 1;
+  --oc-circle-label-inactive-opacity: 0.65;
+  --oc-circle-phone-width: min(var(--oc-phone-max), 31svh);
+  --oc-step-done-opacity: 0.7;
+  --oc-doctor-step-pitch: 44svh;
+  --oc-doctor-hour-pitch: 32svh;
+  --oc-doctor-pitch: var(--oc-doctor-step-pitch);
+  /* Device mock scale: 12px text when the phone is 280px wide and the laptop 640px wide. */
+  --oc-phone-unit: 4.2857cqw;
+  --oc-laptop-unit: 1.875cqw;
+  --oc-doctor-devices-max: 760px;
+  --oc-doctor-phone-width: 28%;
+  --oc-doctor-phone-overlap: 7%;
+  --oc-doctor-phone-drop: 14%;
+  --oc-step-strip-phone: 200px;
+  /* Situations rail: card width and edge follow the section (the only size container); the
+     close-up text is 3.8% of the media width (card minus its 12px inset), 15px on a 420px card. */
+  --oc-rail-card: min(82cqw, 420px);
+  --oc-rail-edge: max(var(--oc-page-x-wide), calc((100cqw - var(--oc-container-wide)) / 2));
+  --oc-rail-unit: calc((var(--oc-rail-card) - var(--oc-space-24)) * 0.038);
+  --oc-rail-media-ratio: 5 / 4;
+  --oc-rail-shot-width: 80%;
+  /* Partner page rows: the illustration scales from the page width (one full-width size container). */
+  --oc-partner-row: min(100cqw - 2 * var(--oc-page-x-wide), var(--oc-container-wide));
+  --oc-partner-media-ratio: 4 / 3;
+  --oc-partner-shot-width: 80%;
+  --oc-partner-unit: calc(var(--oc-partner-row) * 0.8 * 0.042);
+  --oc-partner-shot-width-wide: 62%;
+  --oc-partner-unit-wide: calc((var(--oc-partner-row) - var(--oc-title-gap)) / 2 * 0.62 * 0.04);
+  /* Lines a 20px icon up with the first line of 16–18px text. */
+  --oc-icon-text-offset: 3px;
+  --oc-doctor-rail-size: calc(100svh - 2 * var(--oc-header-height));
+  --oc-chapter-label-size: 12px;
+  --oc-chapter-label-tracking: 0.14em;
+  --oc-circle-line-width: 1.5px;
+  /* 12, 4 and 8 o'clock on the SVG circle: centre 50%, radius 250/520 of the box. */
+  --oc-circle-label-centre: 50%;
+  --oc-circle-label-top: 1.923077%;
+  --oc-circle-label-right: 91.635639%;
+  --oc-circle-label-left: 8.364361%;
+  --oc-circle-label-lower: 74.038462%;
+  --oc-circle-phone-gap: clamp(64px, 8vw, 144px);
+  --oc-phone-frame-padding: 8px;
+  --oc-figma-phone-ratio: 1 / 2;
+  --oc-phone-frame-radius: 44px;
+  --oc-phone-screen-top: 40px;
+  --oc-phone-speaker-width: 64px;
+  --oc-phone-speaker-height: 6px;
+  --oc-phone-switch-width: 28px;
+  --oc-phone-top-size: 12px;
+  --oc-phone-kicker-size: 11px;
+  --oc-phone-kicker-tracking: 0.13em;
+  --oc-phone-body-size: 12px;
+  --oc-phone-small-size: 11px;
+  --oc-phone-now-size: 18px;
+  --oc-header-capsule-height: 64px;
+  --oc-privacy-start-opacity: 0.25;
+  --oc-feature-hover-scale: 1.02;
+  --oc-deck-phone-max: 112px;
+  --oc-press-scale: 0.98;
+  --oc-disclosure-open: 45deg;
+
+  /* Z-index */
+  --oc-z-base: 0;
+  --oc-z-raised: 1; /* above a sibling photo in the same card */
+  --oc-z-sticky: 10;
+  --oc-z-nav: 50;
+  --oc-z-overlay: 80;
+  --oc-z-toast: 100;
+}
+
+@media (width < 1024px) {
+  :root {
+    --oc-header-height: 64px;
+    --oc-header-mark-size: 32px;
+    --oc-header-wordmark-size: 18px;
+    --oc-page-x-wide: var(--oc-space-20);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --oc-display-size: 44px;
+    --oc-h2-size: 34px;
+    --oc-h3-size: 20px;
+    --oc-lead-size: 17px;
+    --oc-body-web-size: 16px;
+    --oc-eyebrow-size: 12px;
+    --oc-section-gap: 96px;
+    --oc-page-x: 20px;
+    --oc-page-x-wide: var(--oc-page-x);
+    --oc-health-phone-max: var(--oc-chapter-phone-max);
+  }
+}

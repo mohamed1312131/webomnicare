@@ -1,0 +1,32 @@
+---
+import AppScreen from './AppScreen.astro';
+import type { Screen } from '../content/screens';
+
+// A phone frame holding one or several illustrated screens. With several, the first one
+// shows in static mode and the motion script crossfades them ([data-device-screen]).
+interface Props { screens: readonly Screen[]; }
+const { screens } = Astro.props;
+---
+
+<div class="phone-wrap">
+  <span class="visually-hidden">{screens[0]?.description}</span>
+  <div class="phone" aria-hidden="true">
+    <span class="speaker"></span>
+    <div class="glass">
+      {screens.map((screen) => <div class="view" data-device-screen><AppScreen {screen} /></div>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The frame is sized in em from its own width, so any phone width keeps the same drawing. */
+  /* position: relative keeps the hidden description inside a sideways strip, so it cannot widen the page. */
+  .phone-wrap { position: relative; container-type: inline-size; inline-size: 100%; max-inline-size: var(--oc-phone-max); }
+  .visually-hidden { position: absolute; inline-size: var(--oc-border-width); block-size: var(--oc-border-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .phone { position: relative; inline-size: 100%; aspect-ratio: var(--oc-figma-phone-ratio); padding: 0.67em; border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: 3.67em; background: var(--oc-color-surface); box-shadow: var(--oc-shadow-float); font-size: var(--oc-phone-unit); }
+  .speaker { position: absolute; z-index: 3; inset-block-start: 1.33em; inset-inline-start: 50%; inline-size: 5.33em; block-size: 0.5em; border-radius: var(--oc-radius-pill); background: var(--oc-color-border-input); transform: translateX(-50%); }
+  .glass { display: grid; block-size: 100%; overflow: hidden; border-radius: 3em; }
+  .view { grid-area: 1 / 1; min-block-size: 0; }
+  .view ~ .view { display: none; }
+  :global(html[data-motion] [data-scene='doctor']) .view ~ .view { display: block; }
+</style>

@@ -1,0 +1,56 @@
+---
+import { pendingHref } from '../content/navigation';
+
+interface Props {
+  href: string;
+  label: string;
+  current?: boolean;
+  footer?: boolean;
+}
+const { href, label, current, footer = false } = Astro.props;
+const pending = href === pendingHref;
+---
+
+<a
+  href={pending ? '#' : href}
+  aria-current={current ? 'page' : undefined}
+  aria-disabled={pending ? 'true' : undefined}
+  tabindex={pending ? -1 : undefined}
+  data-pending-link={pending || undefined}
+  data-footer-link={footer || undefined}
+>{label}</a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: var(--oc-tap-min);
+    min-block-size: var(--oc-tap-min);
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  a:is([aria-current='page'], :hover:not([aria-disabled])) {
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  a[aria-disabled] {
+    color: var(--oc-color-text-hint);
+    cursor: default;
+    pointer-events: none;
+  }
+  a[data-footer-link] {
+    color: var(--oc-color-text-secondary);
+    font-size: var(--oc-body-size);
+    font-weight: var(--oc-weight-regular);
+  }
+  a[data-footer-link]:hover:not([aria-disabled]) {
+    color: var(--oc-color-text);
+  }
+  @media (width >= 768px) and (pointer: fine) {
+    a[data-footer-link] {
+      min-block-size: var(--oc-space-24);
+    }
+  }
+</style>

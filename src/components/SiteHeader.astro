@@ -1,0 +1,303 @@
+---
+import Button from './Button.astro';
+import Container from './Container.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import NavigationLink from './NavigationLink.astro';
+import { navigation } from '../content/navigation';
+
+interface Props {
+  overHero?: boolean;
+}
+const { overHero = false } = Astro.props;
+const { labels, main, download, join, partner, audiences } = navigation;
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+// The main button follows the page's audience: doctor pages offer « Rejoindre OmniCare »,
+// the partner page « Devenir partenaire », every other page the download.
+const audience = pathname.startsWith('/medecins/') ? 'doctor' : pathname.startsWith('/partenaires/') ? 'partner' : 'patient';
+const cta = { patient: download, doctor: join, partner }[audience];
+const ctaLabel = 'short' in cta ? cta.short : cta.label;
+---
+
+<header class="site-header" data-site-header data-over-hero={overHero || undefined}>
+  <Container wide class="header-inner">
+    <Logo size="header" />
+    <button
+      class="menu-button"
+      type="button"
+      aria-label={labels.openMenu}
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-haspopup="dialog"
+      data-menu-trigger
+      hidden
+    >{labels.openMenu}</button>
+    <div class="nav-host" data-nav-host>
+      <nav class="navigation" aria-label={labels.primary} data-site-nav>
+        <ul class="main-links" role="list" data-main-links>
+          {main.map((link) => (
+            <li><NavigationLink {...link} current={link.href === pathname} /></li>
+          ))}
+        </ul>
+        <div class="nav-actions">
+          <Button href={cta.href} iconEnd="arrow">{ctaLabel}</Button>
+        </div>
+      </nav>
+    </div>
+  </Container>
+
+  <div class="header-capsule" data-header-capsule>
+    <Logo size="header" />
+    <nav class="capsule-audience" aria-label={labels.audience}>
+      {audiences.map(({ key, label, href }) => (
+        <a href={href} data-selected={key === audience || undefined} aria-current={href === pathname ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <Button href={cta.href} iconEnd="arrow">{ctaLabel}</Button>
+  </div>
+
+  <dialog id="site-menu" aria-label={labels.menu} data-site-menu>
+    <Container class="menu-panel">
+      <button class="menu-button menu-close" type="button" data-menu-close>
+        <Icon name="x" /> {labels.closeMenu}
+      </button>
+      <div data-menu-nav></div>
+    </Container>
+  </dialog>
+</header>
+
+<script>
+  import '../scripts/site-header';
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    isolation: isolate;
+    border-block-end: var(--oc-border-width) solid transparent;
+    background: var(--oc-color-bg);
+    color: var(--oc-color-text);
+    z-index: var(--oc-z-nav);
+  }
+  .header-capsule { display: none; }
+  /* Colour mark and wordmark in the main button's text colour on every page. Over a hero the
+     logo sits in a white card the size of the main button. */
+  .header-inner > :global([data-logo]) {
+    color: var(--oc-color-on-soft);
+  }
+  [data-over-hero]:not([data-scrolled]) .header-inner > :global([data-logo]) {
+    justify-content: start;
+    inline-size: var(--oc-header-action-width);
+    padding-inline-start: var(--oc-space-16);
+    min-block-size: var(--oc-button-height);
+    border-radius: var(--oc-radius-button);
+    background: var(--oc-color-surface);
+  }
+  .site-header[data-over-hero] {
+    margin-block-end: calc(-1 * var(--oc-header-height));
+  }
+  .site-header[data-over-hero]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--oc-header-light-surface);
+    backdrop-filter: blur(var(--oc-header-blur));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) {
+    background: transparent;
+    color: var(--oc-color-on-band);
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.navigation a:not(.button)) {
+    color: var(--oc-color-on-band);
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.button) {
+    border-color: var(--oc-color-on-band);
+    background: var(--oc-color-on-band);
+    color: var(--oc-color-on-soft);
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.button:hover) {
+    background: var(--oc-color-action-soft);
+    border-color: var(--oc-color-action-soft);
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(:focus-visible) {
+    outline-color: var(--oc-color-on-band);
+  }
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner [data-menu-trigger] {
+    border-color: var(--oc-color-on-band);
+    background: transparent;
+    color: var(--oc-color-on-band);
+  }
+  .site-header[data-scrolled] {
+    border-block-end-color: var(--oc-color-border);
+    background-color: var(--oc-color-bg);
+  }
+  .site-header[data-over-hero][data-scrolled] {
+    border-block-end-color: transparent;
+    background: transparent;
+    color: var(--oc-color-text);
+  }
+  .site-header[data-over-hero][data-scrolled]::before {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header:not([data-over-hero]) {
+      transition: border-color var(--oc-duration-reveal) var(--oc-ease);
+    }
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oc-space-8);
+    min-block-size: calc(var(--oc-header-height) - var(--oc-border-width));
+  }
+  .nav-host {
+    flex-basis: 100%;
+  }
+  .navigation, .main-links, .nav-actions {
+    display: grid;
+    gap: var(--oc-space-8);
+  }
+  .navigation :global(a:not(.button)) {
+    font-size: var(--oc-body-size);
+    font-weight: var(--oc-weight-regular);
+  }
+  /* Same size as the logo card on every page: the label changes, the button does not. */
+  .navigation :global(.button) {
+    inline-size: var(--oc-header-action-width);
+    min-block-size: var(--oc-tap-min);
+    padding-inline: var(--oc-space-16);
+    font-size: var(--oc-header-wordmark-size);
+    font-weight: var(--oc-weight-bold);
+    white-space: nowrap;
+  }
+  .navigation, .nav-actions {
+    justify-items: start;
+  }
+  .menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--oc-space-8);
+    min-inline-size: var(--oc-tap-min);
+    min-block-size: var(--oc-tap-min);
+    padding-inline: var(--oc-space-12);
+    border: var(--oc-border-width) solid var(--oc-color-border-input);
+    border-radius: var(--oc-radius-button);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+  }
+  dialog[open] {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    border: 0;
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    overscroll-behavior: contain;
+  }
+  .menu-panel {
+    display: grid;
+    gap: var(--oc-space-24);
+    padding-block-start: calc(var(--oc-space-16) + env(safe-area-inset-top, 0px));
+    padding-block-end: calc(var(--oc-space-16) + env(safe-area-inset-bottom, 0px));
+  }
+  .menu-close {
+    display: inline-flex;
+    justify-self: end;
+  }
+  @media (width < 1024px) {
+    .site-header[data-over-hero]:not([data-menu-ready]):not([data-scrolled]) {
+      background: var(--oc-color-band);
+    }
+    .site-header[data-menu-ready] {
+      position: sticky;
+      inset-block-start: 0;
+    }
+    [data-menu-ready] .nav-host {
+      display: none;
+    }
+    [data-menu-trigger]:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+  @media (width >= 1024px) {
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header[data-over-hero] {
+        transition: color var(--oc-duration-header) var(--oc-ease);
+      }
+      .site-header[data-over-hero]::before,
+      .site-header[data-over-hero] .main-links,
+      .site-header[data-over-hero] .header-inner :global(.navigation a:not(.button)),
+      .site-header[data-over-hero] .header-inner :global(.button) {
+        transition: opacity var(--oc-duration-header) var(--oc-ease),
+          color var(--oc-duration-header) var(--oc-ease),
+          background-color var(--oc-duration-header) var(--oc-ease),
+          border-color var(--oc-duration-header) var(--oc-ease);
+      }
+    }
+    .header-inner {
+      display: grid;
+      justify-content: stretch;
+    }
+    .header-inner > :global([data-logo]) {
+      grid-area: 1 / 1;
+      justify-self: start;
+      z-index: var(--oc-z-base);
+    }
+    .nav-host {
+      grid-area: 1 / 1;
+    }
+    .navigation {
+      grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+      align-items: center;
+      gap: var(--oc-space-20);
+    }
+    .main-links, .nav-actions {
+      display: flex;
+      align-items: center;
+    }
+    .main-links {
+      grid-column: 2;
+      gap: clamp(var(--oc-space-16), 2.8vw, var(--oc-space-40));
+      transition: opacity var(--oc-duration-reveal) var(--oc-ease);
+    }
+    .nav-actions {
+      grid-column: 3;
+      justify-self: end;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      gap: var(--oc-space-16);
+    }
+    .header-capsule { position: absolute; inset-block-start: var(--oc-space-16); inset-inline-start: 50%; display: flex; align-items: center; gap: var(--oc-space-12); inline-size: max-content; max-inline-size: calc(100vw - var(--oc-space-40)); min-block-size: var(--oc-header-capsule-height); padding: var(--oc-space-8) var(--oc-space-12) var(--oc-space-8) var(--oc-space-20); border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-pill); background: var(--oc-header-light-surface); box-shadow: var(--oc-shadow-float); backdrop-filter: blur(var(--oc-header-blur)); color: var(--oc-color-text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%); }
+    .header-capsule :global(.button) { inline-size: var(--oc-header-action-width); font-size: var(--oc-header-wordmark-size); font-weight: var(--oc-weight-bold); margin-inline-start: auto; border-radius: var(--oc-radius-pill); white-space: nowrap; }
+    .header-capsule :global(.wordmark) { display: none; }
+    .capsule-audience { display: flex; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-pill); background: var(--oc-color-surface); }
+    .capsule-audience a { display: grid; place-items: center; min-block-size: var(--oc-tap-min); padding-inline: var(--oc-space-16); border-radius: var(--oc-radius-pill); color: var(--oc-color-text-secondary); font-size: var(--oc-small-size); font-weight: var(--oc-weight-semibold); }
+    .capsule-audience a:hover { color: var(--oc-color-text); }
+    .capsule-audience a[data-selected] { background: var(--oc-color-action-soft); color: var(--oc-color-on-soft); }
+    [data-capsule] { border-block-end-color: transparent; background: transparent; }
+    [data-capsule] .header-inner { opacity: 0; pointer-events: none; }
+    [data-capsule] .header-capsule { opacity: 1; visibility: visible; pointer-events: auto; }
+    [data-over-hero][data-scrolled][data-capsule]::before { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .header-inner, .header-capsule { transition: opacity var(--oc-duration-header) var(--oc-ease); }
+    }
+    /* Hero pages in motion mode: src/scripts/motion/header.ts scrubs both layers with the scroll. */
+    :global(html[data-motion]) [data-over-hero] :is(.header-inner, .header-capsule, .main-links) { transition: none; }
+    :global(html[data-motion]) [data-over-hero] .header-capsule { pointer-events: auto; will-change: transform, opacity; }
+  }
+</style>

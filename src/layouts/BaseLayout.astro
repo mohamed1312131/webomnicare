@@ -1,0 +1,84 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/fraunces/latin-400.css';
+import regularFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import semiboldFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2?url';
+import displayFont from '@fontsource/fraunces/files/fraunces-latin-400-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import MobileCta from '../components/MobileCta.astro';
+import MotionScript from '../components/MotionScript.astro';
+import Seo from '../components/Seo.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { navigation } from '../content/navigation';
+import { site } from '../content/site';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  hideMobileCta?: boolean;
+  mobileCta?: { href: string; label: string };
+  overHero?: boolean;
+  // Pages with scroll motion (hero, circle, doctor day).
+  motion?: boolean;
+}
+const { hideMobileCta = false, mobileCta, overHero = false, motion = false, ...seoProps } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}#organization`,
+      name: site.name,
+      url: site.url,
+      logo: site.logo,
+      email: site.email,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: site.language,
+      publisher: { '@id': `${site.url}#organization` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* The three font files every first screen uses (title, text, navigation): fetched with the
+        stylesheet instead of after it, so text does not change face after it appears. */}
+    {[displayFont, regularFont, semiboldFont].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
+    <Seo {...seoProps} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    {/* Tiny and blocking on purpose, before any content: see public/motion-flag.js. First in the
+        body, not in the head, so it downloads beside the stylesheet instead of before it. */}
+    {motion && <script is:inline src="/motion-flag.js"></script>}
+    <a class="skip-link" href="#contenu">{navigation.labels.skip}</a>
+    <AnnouncementBar />
+    <SiteHeader {overHero} />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <SiteFooter />
+    {!hideMobileCta && <MobileCta {...mobileCta} />}
+    {motion && <MotionScript />}
+  </body>
+</html>

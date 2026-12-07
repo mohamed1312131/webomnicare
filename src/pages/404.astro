@@ -1,0 +1,36 @@
+---
+import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import NavigationLink from '../components/NavigationLink.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { navigation } from '../content/navigation';
+import { notFound as copy } from '../content/not-found';
+---
+
+<BaseLayout title={copy.title} description={copy.description} noindex hideMobileCta>
+  <Container class="not-found">
+    <h1 class="oc-display">{copy.heading}</h1>
+    <p class="oc-lead">{copy.message}</p>
+    <Button href="/">{copy.home}</Button>
+    <div class="links">
+      <h2 class="oc-h3">{copy.links}</h2>
+      <ul role="list">
+        {navigation.main.map((link) => <li><NavigationLink {...link} /></li>)}
+      </ul>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-24);
+    padding-block: var(--oc-section-gap);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--oc-space-16);
+  }
+</style>

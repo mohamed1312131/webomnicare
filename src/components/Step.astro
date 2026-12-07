@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import Pill from './Pill.astro';
+import { componentCopy } from '../content/component-copy';
+
+interface Props {
+  number: number;
+  title: string;
+  text: string;
+  soon?: boolean;
+  scrollStep?: boolean;
+  state?: 'inactive' | 'active' | 'done';
+}
+const { number, title, text, soon = false, scrollStep = false, state = 'inactive' } = Astro.props;
+---
+
+<li class="step" data-scroll-row={scrollStep || undefined} data-state={state} aria-current={state === 'active' ? 'step' : undefined}>
+  <span class="marker" aria-hidden="true" data-row-anchor={scrollStep || undefined}>
+    {scrollStep ? (
+      <>
+        <span class="step-number">{number}</span>
+        <span class="step-check"><Icon name="check" /></span>
+        <span class="face face-done" data-marker-done><Icon name="check" /></span>
+        <span class="face face-active" data-marker-active>{number}</span>
+      </>
+    ) : state === 'done' ? <Icon name="check" /> : number}
+  </span>
+  <div class="content" data-row-body={scrollStep || undefined}>
+    <h3 class="oc-h3">{title}</h3>
+    <span class="visually-hidden" data-step-status={scrollStep || undefined}>{componentCopy.step[state]}</span>
+    <p class="oc-body">{text}</p>
+    {soon && <div><Pill label={componentCopy.soon} tone="soft" /></div>}
+  </div>
+  {scrollStep && <button type="button" data-row-jump aria-label={title} hidden />}
+</li>
+
+<style>
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--oc-tap-min) minmax(0, 1fr);
+    gap: var(--oc-space-16);
+    color: var(--oc-color-text-secondary);
+  }
+  .marker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border: var(--oc-border-width) solid var(--oc-color-border-input);
+    border-radius: var(--oc-radius-pill);
+    background: var(--oc-color-surface);
+    font-weight: var(--oc-weight-bold);
+  }
+  .content {
+    display: grid;
+    gap: var(--oc-space-4);
+  }
+  .step-check,
+  [data-state='done'] .step-number {
+    display: none;
+  }
+  [data-state='done'] .step-check {
+    display: block;
+  }
+  [data-state='active'] .marker {
+    border-color: var(--oc-color-action);
+    background: var(--oc-color-action);
+    color: var(--oc-color-on-action);
+  }
+  :is([data-state='active'], [data-state='done']) h3 {
+    color: var(--oc-color-text);
+  }
+  [data-state='done'] .marker {
+    border-color: var(--oc-color-action);
+    color: var(--oc-color-action);
+  }
+  /* Motion mode: the marker keeps its resting look and two faces fade over it,
+     so the state change animates opacity only. */
+  .face {
+    display: none;
+  }
+  :global(html[data-motion]) [data-scroll-row] .marker {
+    z-index: var(--oc-z-base);
+    border-color: var(--oc-color-border-input);
+    background: var(--oc-color-surface);
+    color: inherit;
+  }
+  :global(html[data-motion]) [data-scroll-row] h3 {
+    color: var(--oc-color-text);
+  }
+  :global(html[data-motion]) [data-scroll-row] .step-number {
+    display: block;
+  }
+  :global(html[data-motion]) [data-scroll-row] .step-check {
+    display: none;
+  }
+  :global(html[data-motion]) [data-scroll-row] .face {
+    position: absolute;
+    inset: calc(-1 * var(--oc-border-width));
+    display: grid;
+    place-items: center;
+    border: var(--oc-border-width) solid var(--oc-color-action);
+    border-radius: var(--oc-radius-pill);
+    opacity: 0;
+  }
+  :global(html[data-motion]) [data-scroll-row] .face-done {
+    background: var(--oc-color-surface);
+    color: var(--oc-color-action);
+  }
+  :global(html[data-motion]) [data-scroll-row] .face-active {
+    background: var(--oc-color-action);
+    color: var(--oc-color-on-action);
+  }
+</style>

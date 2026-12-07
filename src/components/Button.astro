@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'onBand' | 'outlineOnBand';
+  href?: string;
+  'data-audience'?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  iconEnd?: 'arrow';
+  pill?: boolean;
+}
+const { variant = 'primary', href, type = 'button', disabled = false, iconEnd, pill = false } = Astro.props;
+const Tag = href === undefined ? 'button' : 'a';
+const attributes = Tag === 'a'
+  ? { href: disabled ? undefined : href, role: disabled ? 'link' as const : undefined, 'aria-disabled': disabled || undefined }
+  : { type, disabled };
+---
+
+<Tag class="button" data-variant={variant} data-pill={pill || undefined} data-audience={Astro.props['data-audience']} {...attributes}>
+  <slot />
+  {iconEnd === 'arrow' && <Icon name="arrow-right" />}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--oc-space-8);
+    min-block-size: var(--oc-button-height);
+    padding-block: var(--oc-space-8);
+    padding-inline: var(--oc-space-24);
+    border: var(--oc-border-width) solid var(--oc-color-action);
+    border-radius: var(--oc-radius-button);
+    background: var(--oc-color-action);
+    color: var(--oc-color-on-action);
+    font-size: var(--oc-button-size);
+    font-weight: var(--oc-weight-semibold);
+    line-height: var(--oc-body-line);
+    text-align: center;
+    transition: transform var(--oc-duration-hover) var(--oc-ease);
+  }
+  [data-pill] {
+    border-radius: var(--oc-radius-pill);
+  }
+  [data-variant='secondary'] {
+    border-color: var(--oc-color-border-input);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    font-weight: var(--oc-weight-semibold);
+  }
+  [data-variant='onBand'] {
+    border-color: var(--oc-color-on-band);
+    background: var(--oc-color-on-band);
+    color: var(--oc-color-band);
+  }
+  .button[data-variant="primary"]:not(:disabled, [aria-disabled]):hover {
+    border-color: var(--oc-color-action-pressed);
+    background: var(--oc-color-action-pressed);
+  }
+  .button:is([data-variant='secondary'], [data-variant='onBand']):not(:disabled, [aria-disabled]):hover {
+    border-color: currentColor;
+    background: var(--oc-color-action-soft);
+  }
+  [data-variant='outlineOnBand'] {
+    border-color: var(--oc-color-on-band);
+    background: transparent;
+    color: var(--oc-color-on-band);
+  }
+  [data-variant='outlineOnBand']:not(:disabled, [aria-disabled]):hover {
+    background: var(--oc-color-on-band);
+    color: var(--oc-color-on-soft);
+  }
+  .button:not(:disabled, [aria-disabled]):active {
+    transform: scale(var(--oc-press-scale));
+  }
+  .button:is(:disabled, [aria-disabled]) {
+    opacity: var(--oc-opacity-disabled);
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button:not(:disabled, [aria-disabled]):active {
+      transform: none;
+    }
+  }
+</style>

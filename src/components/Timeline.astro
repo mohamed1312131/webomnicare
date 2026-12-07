@@ -1,0 +1,46 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Step from './Step.astro';
+
+type TimelineItem = Pick<ComponentProps<typeof Step>, 'number' | 'title' | 'text' | 'soon'>;
+
+interface Props {
+  label?: string;
+  items?: readonly TimelineItem[];
+  activeIndex?: number;
+  scrollProgress?: boolean;
+}
+const { label, items, activeIndex = 0, scrollProgress = false } = Astro.props;
+const current = items?.length
+  ? Math.max(-1, Math.min(Math.trunc(activeIndex), items.length - 1))
+  : -1;
+---
+
+<ol class="timeline" role="list" aria-label={label} data-scroll-track={scrollProgress || undefined} data-active-index={items ? current : undefined}>
+  {items ? items.map((item, index) => (
+    <Step {...item} scrollStep={scrollProgress} state={index < current ? 'done' : index === current ? 'active' : 'inactive'} />
+  )) : <slot />}
+</ol>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--oc-space-24);
+  }
+  .timeline > :global(li:not(:last-child))::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc((var(--oc-tap-min) - var(--oc-border-width)) / 2);
+    inset-block-start: calc(var(--oc-tap-min) / 2);
+    inset-block-end: calc(-1 * (var(--oc-space-24) + var(--oc-tap-min) / 2));
+    inline-size: var(--oc-border-width);
+    background: var(--oc-color-border);
+  }
+  .timeline > :global(li[data-state='done']:not(:last-child))::before {
+    background: var(--oc-color-action);
+  }
+  /* Motion mode: the scroll-driven progress line replaces the static connectors. */
+  :global(html[data-motion]) .timeline[data-scroll-track] > :global(li)::before {
+    display: none;
+  }
+</style>

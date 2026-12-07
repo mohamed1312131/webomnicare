@@ -1,0 +1,26 @@
+---
+interface Props {
+  size?: 'small' | 'large';
+  class?: string;
+}
+const { size = 'small', class: className } = Astro.props;
+---
+
+<div class:list={['card', className]} data-size={size}><slot /></div>
+
+<style>
+  .card {
+    min-inline-size: 0;
+    padding: var(--oc-space-32);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-card);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+  }
+  [data-size='large'] {
+    border-radius: var(--oc-radius-panel);
+  }
+  .card :global(:focus-visible) {
+    outline-color: var(--oc-color-focus);
+  }
+</style>

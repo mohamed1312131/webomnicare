@@ -1,0 +1,123 @@
+:where(.doctor-journey) .doctor-cards, :where(.doctor-journey) .split, :where(.doctor-journey) .sequence, :where(.doctor-journey) .hours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oc-space-24);
+}
+:where(.doctor-journey) .doctor-cards > li {
+  display: grid;
+  min-inline-size: 0;
+}
+@media (width >= 768px) {
+  :where(.doctor-journey) .doctor-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+:where(.doctor-journey) .device-zone {
+  display: grid;
+  align-self: start;
+  place-items: center;
+  padding: var(--oc-space-24);
+  border-radius: var(--oc-radius-panel);
+  background: radial-gradient(ellipse, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+}
+:where(.doctor-journey) .sequence {
+  justify-items: start;
+}
+:where(.doctor-journey) .hours > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--oc-space-16);
+  padding-block-end: var(--oc-space-16);
+  border-block-end: var(--oc-border-width) solid var(--oc-color-border);
+}
+:where(.doctor-journey) .hours time {
+  color: var(--oc-color-on-soft);
+  font-weight: var(--oc-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+:where(.doctor-journey) .hours p {
+  max-inline-size: var(--oc-measure);
+  margin-block-start: var(--oc-space-4);
+  color: var(--oc-color-text-secondary);
+}
+:where(.doctor-journey) .doctor-cards {
+  margin-block: var(--oc-title-gap) var(--oc-space-24);
+}
+@media (width >= 1024px) {
+  :where(.doctor-journey) .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--oc-title-gap);
+  }
+}
+/* Stacked layout: the two devices introduce the list. */
+@media (width < 1024px) {
+  :where(.doctor-journey) .device-rail {
+    order: -1;
+  }
+}
+/* Motion mode (html[data-motion], set by the motion script on desktop): the device column
+   is pinned by position: sticky and each row gets one pitch of scroll. Padding above the
+   first and below the last row puts the active row and the device on the screen centre. */
+html[data-motion] .doctor-journey .split {
+  align-items: start;
+}
+html[data-motion] .doctor-journey .split.day {
+  --oc-doctor-pitch: var(--oc-doctor-hour-pitch);
+}
+html[data-motion] .doctor-journey .device-rail {
+  position: sticky;
+  inset-block-start: var(--oc-header-height);
+  display: grid;
+  align-content: center;
+  block-size: var(--oc-doctor-rail-size);
+}
+html[data-motion] .doctor-journey [data-scroll-track] {
+  position: relative;
+  gap: 0;
+  inline-size: 100%;
+  padding-block: max(0px, calc((var(--oc-doctor-rail-size) - var(--oc-doctor-pitch)) / 2));
+}
+html[data-motion] .doctor-journey [data-scroll-row] {
+  min-block-size: var(--oc-doctor-pitch);
+  align-content: center;
+}
+html[data-motion] .doctor-journey .hours {
+  padding-inline-start: var(--oc-space-24);
+}
+html[data-motion] .doctor-journey .hours > li {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+html[data-motion] .doctor-journey [data-row-body],
+html[data-motion] .doctor-journey .hours > li {
+  will-change: opacity;
+}
+html[data-motion] .doctor-journey .progress-line {
+  position: absolute;
+  inset-inline-start: calc((var(--oc-tap-min) - var(--oc-border-width)) / 2);
+  inline-size: var(--oc-border-width);
+  background: var(--oc-color-border);
+  pointer-events: none;
+}
+html[data-motion] .doctor-journey .hours .progress-line {
+  inset-inline-start: 0;
+}
+html[data-motion] .doctor-journey .progress-line-fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--oc-color-action);
+  transform-origin: center top;
+  will-change: transform;
+}
+html[data-motion] .doctor-journey [data-row-jump]:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: var(--oc-z-sticky);
+  inline-size: 100%;
+  min-block-size: var(--oc-tap-min);
+  border-radius: var(--oc-radius-field);
+  background: transparent;
+}

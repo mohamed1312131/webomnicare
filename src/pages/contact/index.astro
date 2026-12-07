@@ -1,0 +1,83 @@
+---
+import Button from '../../components/Button.astro';
+import Checkbox from '../../components/Checkbox.astro';
+import Field from '../../components/Field.astro';
+import Select from '../../components/Select.astro';
+import Textarea from '../../components/Textarea.astro';
+import { contact } from '../../content/simple-pages';
+import { site } from '../../content/site';
+import SimplePage from '../../layouts/SimplePage.astro';
+
+const { fields } = contact;
+const fieldProps = { required: true, dynamicError: true };
+---
+
+<SimplePage title={contact.title} description={contact.description} heading={contact.heading} hideMobileCta>
+  <div class="intro">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <p class="notice oc-small">{contact.notice}</p>
+  </div>
+  <form data-contact-form method="post" novalidate>
+    <p class="visually-hidden" role="alert" data-error-summary></p>
+    <Field id="name" name="name" label={fields.name} autocomplete="name" {...fieldProps} />
+    <Field id="email" name="email" label={fields.email} type="email" autocomplete="email" {...fieldProps} />
+    <Select id="subject" name="subject" label={fields.subject} options={contact.subjects}
+      placeholder={contact.pending} {...fieldProps} />
+    <Textarea id="message" name="message" label={fields.message} {...fieldProps} />
+    <div>
+      <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
+      <a href="/confidentialite/">{contact.privacy}</a>
+    </div>
+    <div class="visually-hidden" aria-hidden="true">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <div data-turnstile-slot></div>
+    <div class="submit">
+      <Button type="submit" disabled>{contact.submit}</Button>
+      <p class="oc-small" role="status" data-preview-status></p>
+    </div>
+  </form>
+</SimplePage>
+
+<script>
+  import { formErrors } from '../../content/form-feedback';
+  import { contact } from '../../content/simple-pages';
+  import { setupPreviewForm } from '../../scripts/preview-form';
+
+  setupPreviewForm('[data-contact-form]', {
+    errors: formErrors,
+    status: import.meta.env.PUBLIC_CONTACT_ENDPOINT ? contact.pending : contact.unavailable,
+  });
+</script>
+
+<style>
+  .intro, form {
+    display: grid;
+    gap: var(--oc-space-16);
+  }
+  .submit {
+    display: grid;
+    justify-items: start;
+  }
+  [data-preview-status]:not(:empty) {
+    margin-block-start: var(--oc-space-12);
+  }
+  a {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .notice {
+    padding: var(--oc-space-16);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-attention-soft);
+    color: var(--oc-color-attention);
+  }
+  [data-turnstile-slot]:empty {
+    display: none;
+  }
+</style>

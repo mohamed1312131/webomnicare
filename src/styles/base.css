@@ -1,0 +1,192 @@
+/* Modern reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+img,
+picture,
+svg {
+  max-width: 100%;
+  display: block;
+}
+img {
+  block-size: auto;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  border: none;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul,
+ol {
+  list-style: none;
+}
+html:has(dialog[data-site-menu][open]) {
+  overflow: hidden;
+}
+html:has([data-site-header]) {
+  scroll-padding-block-start: var(--oc-header-height);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+  font-weight: inherit;
+}
+h1, h2, h3 {
+  font-weight: var(--oc-weight-semibold);
+}
+
+/* Set by public/motion-flag.js for a few moments when a scroll position is being restored. */
+html[data-motion-pending] body {
+  visibility: hidden;
+}
+body {
+  background: var(--oc-color-bg);
+  color: var(--oc-color-text);
+  font: var(--oc-weight-regular) var(--oc-body-web-size) / var(--oc-body-web-line) var(--oc-font-family);
+}
+
+:focus-visible {
+  outline: var(--oc-focus-width) solid var(--oc-color-focus);
+  outline-offset: var(--oc-border-focus-width);
+}
+
+.oc-display {
+  font-family: var(--oc-font-family-display);
+  font-size: var(--oc-display-size);
+  font-weight: var(--oc-weight-regular);
+  line-height: var(--oc-display-line);
+  letter-spacing: var(--oc-display-tracking);
+}
+.oc-h2 {
+  font-family: var(--oc-font-family-display);
+  font-size: var(--oc-h2-size);
+  font-weight: var(--oc-weight-regular);
+  line-height: var(--oc-h2-line);
+  letter-spacing: var(--oc-h2-tracking);
+}
+.oc-h3 {
+  font-size: var(--oc-h3-size);
+  font-weight: var(--oc-weight-semibold);
+  line-height: var(--oc-h3-line);
+}
+.oc-lead {
+  max-inline-size: var(--oc-measure);
+  font-size: var(--oc-lead-size);
+  line-height: var(--oc-lead-line);
+}
+.oc-body {
+  max-inline-size: var(--oc-measure);
+  font-size: var(--oc-body-web-size);
+  line-height: var(--oc-body-web-line);
+}
+.oc-small {
+  font-size: var(--oc-small-size);
+  line-height: var(--oc-small-line);
+}
+.oc-eyebrow {
+  color: var(--oc-color-on-soft);
+  font-size: var(--oc-eyebrow-size);
+  font-weight: var(--oc-weight-semibold);
+  line-height: var(--oc-eyebrow-line);
+  letter-spacing: var(--oc-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.oc-form-field {
+  display: grid;
+  gap: var(--oc-space-8);
+  min-inline-size: 0;
+}
+.oc-form-label {
+  font-size: var(--oc-field-label-size);
+  font-weight: var(--oc-weight-semibold);
+}
+.oc-form-control {
+  inline-size: 100%;
+  min-block-size: var(--oc-field-height);
+  padding-block: var(--oc-space-8);
+  padding-inline: var(--oc-space-12);
+  border: var(--oc-border-width) solid var(--oc-color-border-input);
+  border-radius: var(--oc-radius-field);
+  background: var(--oc-color-surface);
+  color: var(--oc-color-text);
+  font-size: var(--oc-body-size);
+  line-height: var(--oc-body-line);
+}
+.oc-form-control::placeholder {
+  color: var(--oc-color-text-hint);
+  opacity: 1;
+}
+.oc-form-control[aria-invalid="true"] {
+  border-color: var(--oc-color-danger);
+}
+.oc-form-control:focus {
+  border-color: var(--oc-color-focus);
+  box-shadow: inset 0 0 0 calc(var(--oc-border-focus-width) - var(--oc-border-width)) var(--oc-color-focus),
+    0 0 0 var(--oc-focus-width) var(--oc-color-focus-ring);
+}
+.oc-form-control:focus-visible {
+  outline-offset: var(--oc-focus-width);
+}
+.oc-form-control:disabled {
+  opacity: var(--oc-opacity-disabled);
+}
+
+/* Visually hidden helper */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--oc-space-8);
+  inset-inline-start: var(--oc-space-8);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--oc-tap-min);
+  background: var(--oc-color-action);
+  color: var(--oc-color-on-action);
+  padding-inline: var(--oc-space-12);
+  z-index: var(--oc-z-overlay);
+  transform: translateY(calc(-100% - var(--oc-space-8)));
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

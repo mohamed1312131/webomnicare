@@ -1,0 +1,239 @@
+---
+import AppScreen from './AppScreen.astro';
+import Container from './Container.astro';
+import Icon from './Icon.astro';
+import Pill from './Pill.astro';
+import SidePanel from './SidePanel.astro';
+import { journey, visible } from '../content/home';
+import { patientScreens, situationScreens } from '../content/screens';
+
+// Home page: what OmniCare changes in everyday life. A row of large cards scrolled sideways
+// by hand (swipe, trackpad, mouse drag, arrows); the page itself is never pinned here.
+// Each card shows a close-up of one screen detail and opens the side panel of its feature.
+const { features, soon } = journey;
+const { rail } = features;
+const bulletsOf = (ids: readonly string[]) => features.patient.filter(({ id }) => ids.includes(id)).flatMap(({ bullets }) => bullets);
+---
+
+<section id="fonctionnalites" class="situations" aria-labelledby="situations-title">
+  <Container wide>
+    <header class="head" data-reveal>
+      <div class="intro">
+        <p class="oc-eyebrow">{features.eyebrow}</p>
+        <h2 id="situations-title" class="oc-h2">{features.patientTitle}</h2>
+      </div>
+      <div class="arrows" data-rail-arrows hidden>
+        <button type="button" data-rail-step="-1" aria-label={rail.previous}><Icon name="arrow-right" /></button>
+        <button type="button" data-rail-step="1" aria-label={rail.next}><Icon name="arrow-right" /></button>
+      </div>
+    </header>
+  </Container>
+  <ul class="rail" role="list" aria-label={rail.label} data-rail>
+    {visible(features.situations).map((item, index) => (
+      <li class="slide" data-reveal data-reveal-index={index < 5 ? index : 0}>
+        <article class="situation" data-status={item.status}>
+          <div class="media">
+            <span class="visually-hidden">{situationScreens[item.screen].description}</span>
+            <div class="shot" aria-hidden="true"><AppScreen screen={situationScreens[item.screen]} bare /></div>
+          </div>
+          <div class="copy">
+            <h3 class="oc-h3">
+              {item.status === 'disponible' ? <button id={item.id} class="target" type="button">{item.title}</button> : item.title}
+            </h3>
+            <p class="oc-body">{item.text}</p>
+            <div class="foot">
+              {item.status === 'disponible'
+                ? <span class="more" aria-hidden="true">{rail.more}<Icon name="arrow-right" /></span>
+                : <Pill tone="soft" label={soon} />}
+              {item.badge && <Pill tone="soft" label={item.badge} />}
+            </div>
+          </div>
+          {item.status === 'disponible' && (
+            <SidePanel triggerId={item.id} title={item.title} bullets={bulletsOf(item.features)} screen={patientScreens[item.panel]} interactive />
+          )}
+        </article>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import '../scripts/rail';
+</script>
+
+<style>
+  .situations {
+    container-type: inline-size;
+    margin-block-start: var(--oc-section-gap);
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
+  .head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--oc-space-24);
+    margin-block-end: var(--oc-title-gap);
+  }
+  .intro {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  .intro h2 {
+    max-inline-size: 18ch;
+    text-wrap: balance;
+  }
+  .arrows {
+    display: none;
+    flex: none;
+    gap: var(--oc-space-12);
+  }
+  .arrows button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border: var(--oc-border-width) solid var(--oc-color-border-input);
+    border-radius: var(--oc-radius-pill);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+  }
+  .arrows button:first-child :global(.icon) {
+    transform: scaleX(-1);
+  }
+  .arrows button:disabled {
+    opacity: var(--oc-opacity-disabled);
+  }
+  .arrows button:not(:disabled):hover {
+    border-color: var(--oc-color-text);
+  }
+  @media (width >= 768px) {
+    .arrows:not([hidden]) {
+      display: flex;
+    }
+  }
+  .rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--oc-rail-card);
+    gap: var(--oc-space-24);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--oc-rail-edge);
+    padding-inline: var(--oc-rail-edge);
+    /* Room for the focus ring, which the scroller would otherwise clip. */
+    padding-block: var(--oc-space-8);
+    scrollbar-width: none;
+  }
+  .rail[data-dragging] {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  .slide {
+    display: grid;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+  }
+  .situation {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    padding: var(--oc-space-12);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-surface);
+  }
+  .situation:has(.target:hover) {
+    border-color: var(--oc-color-border-input);
+  }
+  .situation:has(.target:focus-visible) {
+    outline: var(--oc-focus-width) solid var(--oc-color-focus);
+    outline-offset: var(--oc-border-focus-width);
+  }
+  /* Not a size container: one per card inside the card grid made layout take seconds.
+     The close-up is scaled from the card width instead (--oc-rail-unit). */
+  .media {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: var(--oc-rail-media-ratio);
+    border-radius: var(--oc-radius-card);
+    background: radial-gradient(ellipse at center, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+  }
+  .shot {
+    inline-size: var(--oc-rail-shot-width);
+    font-size: var(--oc-rail-unit);
+  }
+  [data-status='bientot'] .media {
+    opacity: var(--oc-opacity-disabled);
+  }
+  .visually-hidden {
+    position: absolute;
+    inline-size: var(--oc-border-width);
+    block-size: var(--oc-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--oc-space-8);
+    padding: var(--oc-space-20) var(--oc-space-12) var(--oc-space-12);
+  }
+  /* The last line sits at the bottom, so the links of all cards line up. */
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oc-space-8);
+    align-self: stretch;
+    margin-block-start: auto;
+    padding-block-start: var(--oc-space-12);
+  }
+  .copy p {
+    color: var(--oc-color-text-secondary);
+  }
+  .target {
+    background: none;
+    color: inherit;
+    text-align: start;
+  }
+  .target:focus-visible {
+    outline: none;
+  }
+  /* The whole card opens the details. */
+  .target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-4);
+    color: var(--oc-color-action);
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+  }
+  .more :global(.icon) {
+    inline-size: var(--oc-space-16);
+    block-size: var(--oc-space-16);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot, .more :global(.icon) {
+      transition: transform var(--oc-duration-hover) var(--oc-ease);
+    }
+    .situation:has(.target:hover, .target:focus-visible) .shot {
+      transform: scale(var(--oc-feature-hover-scale));
+    }
+    .situation:has(.target:hover, .target:focus-visible) .more :global(.icon) {
+      transform: translateX(var(--oc-space-4));
+    }
+  }
+</style>

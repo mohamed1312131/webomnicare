@@ -1,0 +1,36 @@
+---
+import FieldFeedback from './FieldFeedback.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  options: readonly { value: string; label: string; disabled?: boolean }[];
+  placeholder?: string;
+  value?: string;
+  hint?: string;
+  error?: string;
+  dynamicError?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+}
+const { id, label, options, placeholder, value = '', hint, error, dynamicError, ...select } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="oc-form-field">
+  <label class="oc-form-label" for={id}>{label}</label>
+  <select
+    id={id}
+    class="oc-form-control"
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={describedBy}
+    {...select}
+  >
+    {placeholder && <option value="" selected={value === ''}>{placeholder}</option>}
+    {options.map((option) => (
+      <option value={option.value} selected={value === option.value} disabled={option.disabled}>{option.label}</option>
+    ))}
+  </select>
+  <FieldFeedback {id} {hint} {error} {dynamicError} />
+</div>

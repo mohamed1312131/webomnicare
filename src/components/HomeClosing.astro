@@ -1,0 +1,124 @@
+---
+import Accordion from './Accordion.astro';
+import Button from './Button.astro';
+import Container from './Container.astro';
+import DoctorBenefits from './DoctorBenefits.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import Pill from './Pill.astro';
+import { homeClosing, illustrationLabel, journey, visible } from '../content/home';
+
+const { maSante, faq, finalCall } = homeClosing;
+const { download, join, soon } = journey;
+const illustration = illustrationLabel(maSante.illustration);
+---
+
+<div class="closing">
+  {maSante.status !== 'masque' && (
+    <section id="ma-sante" aria-labelledby="ma-sante-title">
+      <Container wide>
+        <div class="health-panel">
+          <div class="health-copy">
+            <h2 class="oc-h2" data-reveal id="ma-sante-title">{maSante.title}</h2>
+            <p class="oc-lead">{maSante.text}</p>
+            {maSante.badge && <Pill label={maSante.badge} />}
+            {maSante.status === 'disponible'
+              ? <Button href="/app/">{download}</Button>
+              : <Pill label={soon} />}
+          </div>
+          <div class="health-media">
+            <DeviceFrame kind="phone" label={illustration} caption={illustration} />
+          </div>
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <DoctorBenefits />
+
+  {faq.status !== 'masque' && (
+    <section id="questions" aria-labelledby="questions-title">
+      <Container class="questions-content">
+        <h2 class="oc-h2" data-reveal id="questions-title">{faq.title}</h2>
+        <Accordion id="home-faq" items={visible(faq.items)} />
+        <a class="help-link" href={faq.helpLink.href}>{faq.helpLink.label}</a>
+      </Container>
+    </section>
+  )}
+
+  {finalCall.status !== 'masque' && (
+    <section data-mobile-cta-blocker aria-labelledby="final-call-title">
+      <Container class="final-call">
+        <h2 class="oc-h2" data-reveal id="final-call-title">{finalCall.title}</h2>
+        {finalCall.status === 'disponible' ? (
+          <div class="final-actions">
+            <Button href="/app/">{download}</Button>
+            <Button variant="secondary" href="/medecins/rejoindre/">{join}</Button>
+          </div>
+        ) : <Pill label={soon} tone="soft" />}
+      </Container>
+    </section>
+  )}
+</div>
+
+<style>
+  .closing {
+    display: grid;
+    gap: var(--oc-section-gap);
+    padding-block-end: var(--oc-section-gap);
+  }
+  h2 {
+    text-wrap: balance;
+  }
+  .health-panel {
+    display: grid;
+    align-items: center;
+    gap: var(--oc-title-gap);
+    padding: var(--oc-space-24);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-action-soft);
+  }
+  .health-copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-16);
+  }
+  .health-media {
+    display: grid;
+    justify-items: center;
+  }
+  .health-media > :global([data-kind='phone']) {
+    max-inline-size: var(--oc-health-phone-max);
+  }
+  .questions-content, .final-call {
+    display: grid;
+    gap: var(--oc-title-gap);
+  }
+  .final-call {
+    justify-items: center;
+    text-align: center;
+  }
+  .questions-content {
+    max-inline-size: var(--oc-measure);
+  }
+  .help-link {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--oc-space-12);
+  }
+  @media (width >= 768px) {
+    .health-panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: var(--oc-title-gap);
+    }
+  }
+</style>

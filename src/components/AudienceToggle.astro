@@ -1,0 +1,78 @@
+---
+import { componentCopy } from '../content/component-copy';
+
+interface Props {
+  id: string;
+  externalPanels?: boolean;
+}
+const { id, externalPanels = false } = Astro.props;
+const { label, patient, doctor } = componentCopy.audience;
+const audiences = [{ key: 'patient', title: patient }, { key: 'doctor', title: doctor }];
+---
+
+<div class="audience" data-audience-toggle data-home-toggle={externalPanels || undefined}>
+  <div class="tabs" data-tablist role="tablist" aria-label={label} hidden>
+    {audiences.map(({ key, title }, index) => (
+      <button
+        id={`${id}-${key}-tab`}
+        type="button"
+        role="tab"
+        aria-selected={index === 0 ? 'true' : 'false'}
+        aria-controls={`${id}-${key}-panel${externalPanels ? ` ${id}-${key}-features` : ''}`}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {title}
+      </button>
+    ))}
+  </div>
+  {!externalPanels && (
+    <>
+      <div id={`${id}-patient-panel`} data-tabpanel><slot name="patient" /></div>
+      <div id={`${id}-doctor-panel`} data-tabpanel><slot name="doctor" /></div>
+    </>
+  )}
+</div>
+
+<script>
+  import '../scripts/audience-toggle';
+</script>
+
+<style>
+  .audience {
+    display: grid;
+    gap: var(--oc-space-24);
+  }
+  .tabs:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oc-space-8);
+    justify-self: start;
+    max-inline-size: 100%;
+    padding: var(--oc-space-8);
+    border: var(--oc-border-width) solid var(--oc-color-border-input);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-surface);
+  }
+  button {
+    min-block-size: var(--oc-tap-min);
+    padding: var(--oc-space-8) var(--oc-space-12);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    font-size: var(--oc-body-size);
+    font-weight: var(--oc-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  button[aria-selected='true'] {
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  button:focus-visible {
+    outline-color: var(--oc-color-focus);
+  }
+  @media (forced-colors: active) {
+    button[aria-selected='true'] {
+      border: var(--oc-border-focus-width) solid currentColor;
+    }
+  }
+</style>

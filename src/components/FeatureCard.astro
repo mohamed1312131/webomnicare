@@ -1,0 +1,118 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Card from './Card.astro';
+import IconTile from './IconTile.astro';
+import Pill from './Pill.astro';
+import { componentCopy } from '../content/component-copy';
+
+interface Props {
+  icon?: ComponentProps<typeof IconTile>['icon'];
+  size?: 'large' | 'small';
+  title: string;
+  text: string;
+  status: 'disponible' | 'bientot' | 'masque';
+  href?: string;
+  id?: string;
+}
+const { icon, title, text, status, href, id, size = 'small' } = Astro.props;
+const soon = status === 'bientot';
+const Tag = href === undefined ? 'button' : 'a';
+const actionAttrs = Tag === 'a' ? { href } : { type: 'button' as const };
+---
+
+{status !== 'masque' && (
+  <article class="feature" data-status={status} data-feature-size={size}>
+    <Card {size} class="feature-card">
+      {size === 'large' ? (
+        <div class="media" aria-hidden="true"><div class="media-content"><slot name="illustration" /></div></div>
+      ) : icon && <div class="mark"><IconTile icon={icon} /></div>}
+      <div class="heading">
+        <h3 class="oc-h3">
+          {soon ? title : <Tag id={id} class="target" {...actionAttrs}>{title}</Tag>}
+        </h3>
+        {soon && <Pill tone="soft" label={componentCopy.soon} />}
+      </div>
+      <p class={size === 'large' ? 'oc-body' : 'oc-small'}>{text}</p>
+      <!-- Illustration slots are decorative and must not contain interactive elements. -->
+      {size === 'small' && Astro.slots.has('illustration') && (
+        <div class="illustration" aria-hidden="true"><slot name="illustration" /></div>
+      )}
+        <slot name="details" />
+    </Card>
+  </article>
+)}
+
+<style>
+  .feature {
+    position: relative;
+    display: grid;
+    border-radius: var(--oc-radius-card);
+  }
+  [data-feature-size='large'] {
+    border-radius: var(--oc-radius-panel);
+  }
+  .feature :global(.feature-card) {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  [data-status='bientot'] :is(.mark, .illustration, .media) {
+    opacity: var(--oc-opacity-disabled);
+  }
+  .feature:has(.target:focus-visible) {
+    outline: var(--oc-focus-width) solid var(--oc-color-focus);
+    outline-offset: var(--oc-border-focus-width);
+  }
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oc-space-8);
+  }
+  .target {
+    background: none;
+    color: inherit;
+    text-align: start;
+  }
+  .target:focus-visible {
+    outline: none;
+  }
+  .target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .feature:has(.target:hover) :global(.feature-card) {
+    border-color: var(--oc-color-border-input);
+  }
+  p {
+    color: var(--oc-color-text-secondary);
+  }
+  .illustration {
+    justify-self: end;
+    align-self: end;
+    min-block-size: var(--oc-tap-min);
+  }
+  .media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--oc-feature-ratio);
+    border-radius: var(--oc-radius-card);
+    background: radial-gradient(ellipse at center, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+  }
+  .media-content, .media-content > :global(*) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature :is(.media-content, .mark, .illustration) {
+      transition: transform var(--oc-duration-hover) var(--oc-ease);
+    }
+    .feature:has(.target:hover, .target:focus-visible) :is(.media-content, .mark, .illustration) {
+      transform: scale(var(--oc-feature-hover-scale));
+    }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import { journey, visible } from '../content/home';
+import Icon from './Icon.astro';
+import PhoneScreen from './PhoneScreen.astro';
+import { patientScreens } from '../content/screens';
+const chapters = visible(journey.process.chapters);
+const icons = ['lock', 'stethoscope', 'heart-pulse'] as const;
+---
+
+<!-- One DOM for both modes. Static: a list of chapter cards. Motion (html[data-motion]):
+     the same chapters stacked inside the circle, beside one phone. -->
+<div class="circle-scene" data-scene="circle">
+  <div class="stage" data-circle-stage>
+    <div class="composition">
+      <div class="orbit">
+        <!-- Track, arc and dot share one SVG: the dot rotates around its centre (260 260). -->
+        <svg class="ring" viewBox="0 0 520 520" focusable="false" aria-hidden="true">
+          <circle class="orbit-line" cx="260" cy="260" r="250" />
+          <circle class="orbit-arc" cx="260" cy="260" r="250" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 260 260)" />
+          <g class="orbit-point"><circle class="orbit-dot" cx="260" cy="10" r="5" /></g>
+        </svg>
+        {chapters.map(({ label }, index) => (
+          <button class="orbit-label" type="button" data-circle-jump={index} aria-controls={`patient-chapter-${index}`} hidden><span>{label}</span></button>
+        ))}
+      </div>
+      <span class="phone-plate" aria-hidden="true"></span>
+      <ol class="chapters" role="list">
+        {chapters.map(({ label, title, steps }, index) => (
+          <li class="chapter" id={`patient-chapter-${index}`}>
+            <div class="chapter-copy" data-circle-copy={index}>
+              <div class="chapter-fit">
+                <span class="chapter-icon"><Icon name={icons[index]} size="tile" /></span>
+                <p class="oc-eyebrow">{label}</p>
+                <h3>{title}</h3>
+                <ol role="list" class="steps">
+                  {visible(steps).map((step, stepIndex) => (
+                    <li data-circle-step={stepIndex}>
+                      <span class="step-number">0{stepIndex + 1}</span>
+                      <span><strong>{step.title}</strong><p>{step.text}</p>{step.badge && <small>{step.badge}</small>}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <!-- One screen per step: a swipe strip in static mode, one phone that changes in motion mode. -->
+            <div class="chapter-phones">
+              {visible(steps).map((step, stepIndex) => (
+                <div class="chapter-phone" data-circle-phone={`${index}-${stepIndex}`}>
+                  <PhoneScreen screens={[patientScreens[step.screen]]} />
+                  <p class="phone-caption" aria-hidden="true"><span>0{stepIndex + 1}</span> {step.title}</p>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Static mode: mobile, reduced motion, no JavaScript. */
+  .orbit, .phone-plate { display: none; }
+  .chapters { display: grid; gap: var(--oc-space-24); }
+  .chapter { display: grid; gap: var(--oc-space-16); min-inline-size: 0; padding: var(--oc-space-24); border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-card); background: var(--oc-color-surface); }
+  .chapter-copy { min-inline-size: 0; }
+  .chapter-fit { display: grid; justify-items: start; align-content: center; gap: var(--oc-space-12); }
+  .chapter-icon { display: grid; place-items: center; inline-size: var(--oc-chapter-icon-size); block-size: var(--oc-chapter-icon-size); border-radius: var(--oc-radius-pill); color: var(--oc-color-on-soft); background: var(--oc-color-action-soft); }
+  h3 { max-inline-size: var(--oc-chapter-title-measure); font-family: var(--oc-font-family-display); font-size: var(--oc-chapter-title-size); font-weight: var(--oc-weight-regular); line-height: var(--oc-chapter-title-line); letter-spacing: var(--oc-display-tracking); text-wrap: balance; }
+  .steps { display: grid; gap: var(--oc-space-12); inline-size: 100%; text-align: start; }
+  .steps li { display: grid; grid-template-columns: var(--oc-chapter-number-width) minmax(0, 1fr); gap: var(--oc-space-8); }
+  .step-number { padding-block-start: var(--oc-space-4); color: var(--oc-color-on-soft); font-size: var(--oc-badge-size); font-weight: var(--oc-weight-bold); letter-spacing: var(--oc-eyebrow-tracking); }
+  .steps strong { display: block; font-size: var(--oc-chapter-step-title-size); font-weight: var(--oc-weight-semibold); line-height: var(--oc-h3-line); }
+  .steps p { margin-block-start: var(--oc-space-4); color: var(--oc-color-text-secondary); font-size: var(--oc-small-size); line-height: var(--oc-small-line); }
+  .steps small { display: inline-block; margin-block-start: var(--oc-space-8); padding: var(--oc-space-4) var(--oc-space-12); border-radius: var(--oc-radius-pill); color: var(--oc-color-on-soft); background: var(--oc-color-action-soft); font-size: var(--oc-pill-size); font-weight: var(--oc-weight-bold); }
+  .chapter-phones { display: flex; gap: var(--oc-space-16); min-inline-size: 0; margin-inline: calc(-1 * var(--oc-space-8)); padding: var(--oc-space-8) var(--oc-space-8) var(--oc-space-40); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  .chapter-phone { display: grid; flex: none; align-content: start; gap: var(--oc-space-12); inline-size: var(--oc-step-strip-phone); scroll-snap-align: center; }
+  .phone-caption { color: var(--oc-color-text-secondary); font-size: var(--oc-small-size); line-height: var(--oc-small-line); text-align: center; }
+  .phone-caption span { color: var(--oc-color-on-soft); font-size: var(--oc-badge-size); font-weight: var(--oc-weight-bold); letter-spacing: var(--oc-eyebrow-tracking); }
+  @media (width >= 768px) {
+    .chapter-phones { justify-content: safe center; }
+  }
+
+  /* Motion mode. The stage is pinned by position: sticky for the whole scene. */
+  :global(html[data-motion]) .circle-scene { block-size: calc(100svh + 3 * var(--oc-circle-chapter-scroll)); }
+  :global(html[data-motion]) .stage { position: sticky; inset-block-start: 0; display: grid; place-items: center; block-size: 100svh; padding-block-start: var(--oc-header-capsule-height); }
+  :global(html[data-motion]) .composition { display: grid; grid-template-columns: var(--oc-circle-size) var(--oc-circle-phone-width); align-items: center; justify-content: center; column-gap: var(--oc-circle-phone-gap); }
+  :global(html[data-motion]) .orbit { position: relative; display: block; grid-area: 1 / 1; inline-size: var(--oc-circle-size); aspect-ratio: 1; border-radius: var(--oc-radius-pill); background: radial-gradient(circle, var(--oc-color-glow), transparent 67%); }
+  .ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .orbit-line, .orbit-arc { fill: none; stroke-width: var(--oc-circle-line-width); }
+  .orbit-line { stroke: var(--oc-color-border); }
+  .orbit-arc { stroke: var(--oc-color-mint); }
+  .orbit-dot { fill: var(--oc-color-text); }
+  .orbit-point { will-change: transform; }
+  /* Labels sit on the line (12, 4 and 8 o'clock) and break it with the page colour. */
+  .orbit-label:not([hidden]) { position: absolute; z-index: 2; display: grid; place-items: center; min-block-size: var(--oc-tap-min); padding-inline: var(--oc-space-12); border-radius: var(--oc-radius-field); background: var(--oc-color-bg); color: var(--oc-color-text); font-size: var(--oc-chapter-label-size); font-weight: var(--oc-weight-bold); letter-spacing: var(--oc-chapter-label-tracking); text-transform: uppercase; transform: translate(-50%, -50%); }
+  .orbit-label span { display: block; }
+  [data-circle-jump='0'] { inset-inline-start: var(--oc-circle-label-centre); inset-block-start: var(--oc-circle-label-top); }
+  [data-circle-jump='1'] { inset-inline-start: var(--oc-circle-label-right); inset-block-start: var(--oc-circle-label-lower); }
+  [data-circle-jump='2'] { inset-inline-start: var(--oc-circle-label-left); inset-block-start: var(--oc-circle-label-lower); }
+  :global(html[data-motion]) .phone-plate { display: block; grid-area: 1 / 2; inline-size: var(--oc-circle-phone-width); aspect-ratio: var(--oc-figma-phone-ratio); border-radius: var(--oc-phone-frame-radius); box-shadow: var(--oc-shadow-float); }
+  :global(html[data-motion]) :is(.chapters, .chapter, .chapter-phones) { display: contents; }
+  :global(html[data-motion]) .phone-caption { display: none; }
+  /* The step whose screen is on the phone gets a soft chip behind its number (opacity only). */
+  :global(html[data-motion]) .steps li { isolation: isolate; }
+  :global(html[data-motion]) .step-number { position: relative; align-self: start; justify-self: start; }
+  :global(html[data-motion]) .step-number::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--oc-space-4)) calc(-1 * var(--oc-space-8)); border-radius: var(--oc-radius-pill); background: var(--oc-color-action-soft); opacity: 0; transition: opacity var(--oc-duration-reveal) var(--oc-ease); }
+  :global(html[data-motion]) [data-current] .step-number::before { opacity: 1; }
+  :global(html[data-motion]) .chapter-copy { grid-area: 1 / 1; z-index: 1; display: grid; place-items: center; will-change: transform, opacity; }
+  /* The copy is laid out for the full-size circle and scaled with it on short screens (--oc-circle-fit, set by the motion script). */
+  :global(html[data-motion]) .chapter-fit { justify-items: center; inline-size: var(--oc-circle-copy-width); gap: var(--oc-space-8); text-align: center; transform: scale(var(--oc-circle-fit)); }
+  :global(html[data-motion]) .chapter-copy h3 { margin-block-end: var(--oc-space-8); }
+  :global(html[data-motion]) .chapter-copy .steps { gap: var(--oc-space-8); }
+  :global(html[data-motion]) .chapter-copy .steps strong { font-size: var(--oc-body-size); }
+  :global(html[data-motion]) .chapter-phone { display: block; grid-area: 1 / 2; inline-size: var(--oc-circle-phone-width); will-change: opacity; }
+  :global(html[data-motion]) .chapter-phone :global(.phone) { box-shadow: none; }
+</style>

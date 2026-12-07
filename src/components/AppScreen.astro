@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import { screenChrome, type Screen } from '../content/screens';
+
+// One illustrated app screen. Every size is in em, so the device frame that holds it
+// sets the scale with a single font-size. `wide` = the web dashboard layout.
+// `bare` = a close-up: only the blocks, without the app bar and background.
+interface Props { screen: Screen; wide?: boolean; bare?: boolean; }
+const { screen, wide = false, bare = false } = Astro.props;
+const doctor = screen.nav !== undefined;
+---
+
+<div class="app" data-wide={wide || undefined} data-bare={bare || undefined}>
+  {wide && (
+    <div class="side">
+      <strong>{screenChrome.brand}</strong>
+      {screenChrome.nav.map((item, index) => <span data-on={index === screen.nav || undefined}>{item}</span>)}
+    </div>
+  )}
+  <div class="main">
+    {!bare && <div class="top">
+      {wide ? <span class="kicker">{screen.kicker}</span> : <strong>{screenChrome.brand}</strong>}
+      <span class="avatar">{doctor ? screenChrome.doctorInitial : screenChrome.patientInitial}</span>
+    </div>}
+    <div class="blocks">
+      {!wide && !bare && <span class="kicker">{screen.kicker}</span>}
+      {screen.blocks.map((block) => (
+        <>
+          {block.kind === 'rows' && <div class="rows">{block.items.map((row) => (
+            <div class="row">
+              {row.icon && <span class="tile"><Icon name={row.icon} /></span>}
+              {row.initial && <span class="initial">{row.initial}</span>}
+              {row.time && <span class="time">{row.time}</span>}
+              <span class="row-text"><strong>{row.title}</strong>{row.detail && <small>{row.detail}</small>}</span>
+              {row.tag && <span class="tag">{row.tag}</span>}
+              {row.on !== undefined && <span class="switch" data-on={row.on || undefined}></span>}
+              {row.check && <span class="done"><Icon name="check" /></span>}
+              {row.chevron && <span class="chevron">›</span>}
+            </div>
+          ))}</div>}
+          {block.kind === 'chips' && <div class="chips" data-span>{block.items.map((item, index) => <span data-on={index === block.selected || undefined}>{item}</span>)}</div>}
+          {block.kind === 'days' && <div class="grid" data-span>{block.items.map(([day, date], index) => <span class="cell" data-on={index === block.selected || undefined}>{day}<strong>{date}</strong></span>)}</div>}
+          {block.kind === 'slots' && <div class="grid">{block.items.map((item, index) => <span class="cell" data-on={index === block.selected || undefined}>{item}</span>)}</div>}
+          {block.kind === 'people' && <div class="people" data-span>{block.items.map((item, index) => <span><i data-on={index === block.selected || undefined}>{item.charAt(0)}</i>{item}</span>)}</div>}
+          {block.kind === 'code' && <div class="code"><small>{block.label}</small><div>{block.digits.map((digit) => <span>{digit}</span>)}</div></div>}
+          {block.kind === 'qr' && <div class="qr-card"><svg class="qr" viewBox="0 0 7 7"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg><small>{block.label}</small></div>}
+          {block.kind === 'sheet' && <div class="sheet"><strong>{block.title}</strong><small>{block.signer}</small><i></i><i></i><i></i><svg class="qr" viewBox="0 0 7 7"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg></div>}
+          {block.kind === 'stats' && <div class="stats" data-span>{block.items.map(({ value, label }) => <span>{value ? <strong>{value}</strong> : <i></i>}<small>{label}</small></span>)}</div>}
+          {block.kind === 'heading' && <strong class="heading" data-span>{block.text}</strong>}
+          {block.kind === 'actions' && <div class="actions">{block.items.map((item) => <span>{item}</span>)}</div>}
+        </>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .app { display: grid; block-size: 100%; min-block-size: 0; overflow: hidden; background: var(--oc-color-action-soft); color: var(--oc-color-text); line-height: 1.35; text-align: start; }
+  .app[data-wide] { grid-template-columns: 11em minmax(0, 1fr); }
+  .app[data-bare] { block-size: auto; overflow: visible; background: none; }
+  [data-bare] .main { display: block; padding: 0; }
+  .main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.6em; min-inline-size: 0; padding: 3.2em 1.3em 1.3em; }
+  [data-wide] .main { gap: 1.2em; padding: 1.4em 1.6em; }
+  .side { display: grid; align-content: start; gap: 0.3em; padding: 1.4em 0.8em; background: var(--oc-color-surface); border-inline-end: var(--oc-border-width) solid var(--oc-color-border); }
+  .side strong { margin-block-end: 1em; padding-inline: 0.7em; color: var(--oc-color-on-soft); }
+  .side span { padding: 0.55em 0.7em; border-radius: 0.7em; color: var(--oc-color-text-secondary); font-size: 0.92em; }
+  .side span[data-on] { background: var(--oc-color-action-soft); color: var(--oc-color-on-soft); font-weight: var(--oc-weight-semibold); }
+  .top { display: flex; align-items: center; justify-content: space-between; color: var(--oc-color-on-soft); }
+  .avatar, .initial, .people i { display: grid; flex: none; place-items: center; border-radius: var(--oc-radius-pill); background: var(--oc-color-glow); color: var(--oc-color-on-soft); font-style: normal; font-weight: var(--oc-weight-semibold); }
+  .avatar, .initial { inline-size: 2.6em; block-size: 2.6em; }
+  .kicker { color: var(--oc-color-text-hint); font-size: 0.92em; font-weight: var(--oc-weight-bold); letter-spacing: var(--oc-phone-kicker-tracking); }
+  .blocks, .rows { display: grid; align-content: start; gap: 1em; min-inline-size: 0; }
+  [data-wide] .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-wide] [data-span] { grid-column: 1 / -1; }
+  small { display: block; color: var(--oc-color-text-hint); font-size: 0.92em; }
+  .row { display: flex; align-items: center; gap: 0.9em; min-inline-size: 0; padding: 0.9em 1em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 1em; background: var(--oc-color-surface); }
+  .row-text { display: grid; flex: 1; min-inline-size: 0; }
+  .row-text strong { font-weight: var(--oc-weight-semibold); }
+  .tile { display: grid; flex: none; place-items: center; inline-size: 2.6em; block-size: 2.6em; border-radius: 0.8em; background: var(--oc-color-action-soft); color: var(--oc-color-on-soft); }
+  .app :global(.icon) { inline-size: 1.4em; block-size: 1.4em; }
+  .time { color: var(--oc-color-on-soft); font-weight: var(--oc-weight-semibold); font-variant-numeric: tabular-nums; }
+  .tag { flex: none; padding: 0.3em 0.8em; border-radius: var(--oc-radius-pill); background: var(--oc-color-action-soft); color: var(--oc-color-on-soft); font-size: 0.85em; font-weight: var(--oc-weight-bold); }
+  .done, .chevron { flex: none; color: var(--oc-color-on-soft); }
+  .switch { flex: none; inline-size: 2.4em; padding: 0.3em; border-radius: var(--oc-radius-pill); background: var(--oc-color-border); }
+  .switch::after { content: ''; display: block; inline-size: 0.8em; block-size: 0.8em; border-radius: var(--oc-radius-pill); background: var(--oc-color-surface); }
+  .switch[data-on] { background: var(--oc-color-mint); }
+  .switch[data-on]::after { margin-inline-start: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6em; }
+  .chips span { padding: 0.5em 1em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-pill); background: var(--oc-color-surface); color: var(--oc-color-text-secondary); font-size: 0.92em; }
+  .chips span[data-on], .cell[data-on] { border-color: var(--oc-color-on-soft); background: var(--oc-color-on-soft); color: var(--oc-color-on-band); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7em; }
+  .cell { display: grid; place-items: center; min-block-size: 3.3em; padding: 0.6em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 1em; background: var(--oc-color-surface); color: var(--oc-color-text-hint); font-size: 0.92em; }
+  .cell strong { color: var(--oc-color-text); font-size: 1.1em; }
+  .cell[data-on] strong { color: inherit; }
+  .people { display: flex; justify-content: space-around; gap: 0.7em; }
+  .people > span { display: grid; justify-items: center; gap: 0.3em; color: var(--oc-color-text-hint); font-size: 0.92em; }
+  .people i { inline-size: 3.3em; block-size: 3.3em; border: var(--oc-border-width) solid var(--oc-color-border); }
+  .people i[data-on] { border-color: var(--oc-color-mint); }
+  .code { display: grid; gap: 0.6em; }
+  .code > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6em; }
+  .code span { display: grid; place-items: center; min-block-size: 3.4em; border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: 1em; background: var(--oc-color-surface); font-size: 1.2em; font-weight: var(--oc-weight-semibold); }
+  .code span:empty { border-color: var(--oc-color-action); }
+  .qr { inline-size: 5.6em; block-size: 5.6em; fill: var(--oc-color-text); }
+  .qr-card { display: grid; justify-items: center; gap: 0.7em; padding: 1.2em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 1em; background: var(--oc-color-surface); }
+  .sheet { display: grid; gap: 0.6em; padding: 1.3em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 0.6em; background: var(--oc-color-surface); }
+  [data-wide] .sheet { grid-column: 1 / -1; max-inline-size: 60%; }
+  .sheet i, .stats i { display: block; block-size: 0.6em; border-radius: var(--oc-radius-pill); background: var(--oc-color-border); }
+  .sheet i:nth-of-type(2) { inline-size: 80%; }
+  .sheet i:nth-of-type(3) { inline-size: 55%; }
+  .sheet .qr { justify-self: end; inline-size: 3.6em; block-size: 3.6em; margin-block-start: 0.4em; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7em; }
+  .stats > span { display: grid; gap: 0.4em; padding: 0.9em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 1em; background: var(--oc-color-surface); }
+  .stats strong { color: var(--oc-color-on-soft); font-size: 1.5em; line-height: 1; }
+  .stats i { block-size: 1.5em; border-radius: 0.4em; background: var(--oc-color-glow); }
+  .stats > span:nth-child(2) i { inline-size: 70%; }
+  .stats > span:nth-child(3) i { inline-size: 85%; }
+  .stats small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .heading { margin-block-start: 0.4em; font-size: 1.5em; font-weight: var(--oc-weight-semibold); }
+  .actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.6em; align-self: start; }
+  .actions span { display: grid; place-items: center; min-block-size: 3.2em; padding-inline: 0.6em; border: var(--oc-border-width) solid var(--oc-color-on-soft); border-radius: var(--oc-radius-pill); color: var(--oc-color-on-soft); font-size: 0.92em; font-weight: var(--oc-weight-bold); text-align: center; }
+  .actions span:first-child { background: var(--oc-color-on-soft); color: var(--oc-color-on-band); }
+</style>

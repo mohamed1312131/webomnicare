@@ -1,0 +1,127 @@
+---
+import Container from './Container.astro';
+import Logo from './Logo.astro';
+import NavigationLink from './NavigationLink.astro';
+import { componentCopy } from '../content/component-copy';
+import { navigation } from '../content/navigation';
+import { site } from '../content/site';
+
+const { labels, footer } = navigation;
+---
+
+<footer class="site-footer" data-site-footer>
+  <Container class="footer-inner">
+    <div class="panel">
+      <div class="brand">
+        <Logo size="md" />
+        <p class="oc-body">{footer.tagline}</p>
+        <p class="oc-small">{footer.stores}</p>
+      </div>
+      <nav class="footer-nav" aria-label={labels.footer}>
+        {footer.columns.map(({ title, links }, index) => (
+          <div class="column">
+            <p class="column-title" id={`footer-column-${index}`}>{title}</p>
+            <ul role="list" aria-labelledby={`footer-column-${index}`}>
+              {links.map((link) => <li><NavigationLink {...link} footer /></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="footer-meta oc-small">
+      <ul class="languages" role="list">
+        <li><span aria-current="true">{footer.languages.current}</span></li>
+        {footer.languages.coming.map(({ label, lang, dir }) => (
+          <li><span {lang} {dir}>{label}</span> ({componentCopy.soon})</li>
+        ))}
+      </ul>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span>{footer.copyright}</span>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block-start: var(--oc-space-32);
+    background: var(--oc-color-band);
+    color: var(--oc-color-on-band);
+  }
+  .panel {
+    display: grid;
+    gap: var(--oc-space-32);
+    padding: var(--oc-space-24);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+  }
+  .brand {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-8);
+  }
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oc-space-24);
+  }
+  .column, .column ul {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  .column {
+    align-content: start;
+  }
+  .column-title {
+    font-size: var(--oc-label-size);
+    font-weight: var(--oc-weight-bold);
+  }
+  .footer-meta, .languages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oc-space-16);
+  }
+  .footer-meta {
+    justify-content: space-between;
+    padding-block: var(--oc-space-16);
+  }
+  .footer-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .footer-meta a:focus-visible {
+    outline-color: var(--oc-color-on-band);
+  }
+  [aria-current='true'] {
+    font-weight: var(--oc-weight-bold);
+  }
+  @media (width < 768px) {
+    .footer-meta {
+      justify-content: flex-start;
+      column-gap: var(--oc-space-16);
+      row-gap: var(--oc-space-4);
+      padding-block: var(--oc-space-12);
+    }
+    .languages {
+      flex-basis: 100%;
+      column-gap: var(--oc-space-12);
+      row-gap: var(--oc-space-4);
+    }
+  }
+  @media (width >= 768px) {
+    .site-footer {
+      padding-block-start: var(--oc-tap-min);
+    }
+    .panel {
+      padding: var(--oc-space-40);
+    }
+    .footer-nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

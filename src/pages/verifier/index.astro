@@ -1,0 +1,41 @@
+---
+import Button from '../../components/Button.astro';
+import Field from '../../components/Field.astro';
+import { verify } from '../../content/simple-pages';
+import SimplePage from '../../layouts/SimplePage.astro';
+
+const verifyEndpoint = import.meta.env.PUBLIC_VERIFY_ENDPOINT;
+---
+
+<SimplePage title={verify.title} description={verify.description} heading={verify.heading} lead={verify.lead} hideMobileCta>
+  <form data-verify-form method="post" novalidate>
+    <p class="visually-hidden" role="alert" data-error-summary></p>
+    <Field id="code" name="code" label={verify.code} autocomplete="off" required dynamicError />
+    <Button type="submit" disabled>{verify.submit}</Button>
+    <p class="oc-small" role="status" data-preview-status>{verifyEndpoint ? '' : verify.unavailable}</p>
+  </form>
+</SimplePage>
+
+<script>
+  import { formErrors } from '../../content/form-feedback';
+  import { verify } from '../../content/simple-pages';
+  import { setupPreviewForm } from '../../scripts/preview-form';
+
+  const input = document.querySelector<HTMLInputElement>('[data-verify-form] #code');
+  if (input) input.value = new URLSearchParams(location.search).get('code') ?? '';
+
+  setupPreviewForm('[data-verify-form]', {
+    errors: formErrors,
+    status: import.meta.env.PUBLIC_VERIFY_ENDPOINT ? verify.pending : verify.unavailable,
+  });
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: var(--oc-space-16);
+  }
+  form > :global(.button) {
+    justify-self: start;
+  }
+</style>

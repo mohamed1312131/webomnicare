@@ -1,0 +1,78 @@
+---
+import Card from '../../components/Card.astro';
+import Container from '../../components/Container.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import Pill from '../../components/Pill.astro';
+import PrivacyStatement from '../../components/PrivacyStatement.astro';
+import { journey, visible } from '../../content/home';
+import { securite } from '../../content/securite';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout motion overHero title={securite.title} description={securite.description}>
+  <HomeHero copy={securite.hero} />
+  <div class="sections">
+    <section aria-labelledby="privacy-title">
+      <Container wide class="privacy">
+        <PrivacyStatement headingId="privacy-title" />
+        <ul class="promises" role="list">
+          {visible(securite.promises).map(({ title, text, status }) => (
+            <li data-reveal>
+              <Card class="promise">
+                <h3 class="oc-h3">{title}</h3>
+                <p class="oc-body">{text}</p>
+                {status === 'bientot' && <Pill label={journey.soon} tone="soft" />}
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+    {([securite.doctors, securite.rights, securite.report]).map(({ title, text }) => (
+      <section>
+        <Container class="details" data-reveal>
+          <h2 class="oc-h2">{title}</h2>
+          <p class="oc-body">{text}</p>
+        </Container>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .sections, .privacy, .promises, .promises > li, .promise, .details {
+    display: grid;
+  }
+  .sections {
+    gap: var(--oc-section-gap);
+    padding-block: var(--oc-section-gap);
+  }
+  .privacy {
+    gap: var(--oc-title-gap);
+    text-align: center;
+  }
+  .promises {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oc-space-24);
+    text-align: start;
+  }
+  .promise {
+    align-content: start;
+    justify-items: start;
+    gap: var(--oc-space-8);
+  }
+  .details {
+    gap: var(--oc-space-16);
+    max-inline-size: var(--oc-measure);
+  }
+  @media (width >= 768px) {
+    .promises {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 1440px) {
+    .promises {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

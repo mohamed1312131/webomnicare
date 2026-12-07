@@ -1,0 +1,124 @@
+---
+import Accordion from '../../components/Accordion.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import Pill from '../../components/Pill.astro';
+import StepCircle from '../../components/StepCircle.astro';
+import { illustrationLabel, journey, visible } from '../../content/home';
+import { patients } from '../../content/patients';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import heroImage from '../../assets/brand/WhatsApp Image 2026-12-07 at 16.00.11.jpeg';
+---
+
+<BaseLayout motion overHero title={patients.title} description={patients.description}>
+  <HomeHero copy={patients.hero} media="photo" src={heroImage} alt={patients.hero.imageAlt} />
+  <div class="sections">
+    <section id="comment-ca-marche" data-scene="handoff" aria-labelledby="process-title">
+      <Container>
+        <h2 id="process-title" class="oc-h2 section-title" data-handoff-intro>{patients.processTitle}</h2>
+        <div data-handoff-media><StepCircle /></div>
+      </Container>
+    </section>
+    <div id="fonctionnalites" class="features">
+      {visible(journey.features.patient).map(({ id, title, text, bullets, status }, index) => (
+        <section id={id === 'feature-2' ? 'ma-sante' : undefined} aria-labelledby={`${id}-title`}>
+          <Container wide class="feature" data-media-start={index % 2 === 0 || undefined}>
+            <div class="feature-copy" data-reveal>
+              <h2 id={`${id}-title`} class="oc-h2">{title}</h2>
+              <p class="oc-lead">{text}</p>
+              {status === 'bientot' && <Pill label={journey.soon} tone="soft" />}
+              <ul class="oc-body">
+                {bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+            <div class="media">
+              <DeviceFrame kind="phone" label={illustrationLabel(title)} />
+            </div>
+          </Container>
+        </section>
+      ))}
+    </div>
+    <section aria-labelledby="questions-title">
+      <Container class="faq">
+        <h2 id="questions-title" class="oc-h2 section-title" data-reveal>{patients.faqTitle}</h2>
+        <Accordion id="patient-faq" items={visible(patients.faq)} />
+      </Container>
+    </section>
+    <div class="final" data-mobile-cta-blocker>
+      <Container>
+        <Button href="/app/">{journey.download}</Button>
+      </Container>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sections, .features {
+    display: grid;
+    gap: var(--oc-section-gap);
+  }
+  .sections {
+    padding-block: var(--oc-section-gap);
+  }
+  @media (width >= 1024px) {
+    .sections {
+      position: relative;
+      z-index: var(--oc-z-base);
+      padding-block-start: 0;
+      background: var(--oc-color-bg);
+    }
+    [data-scene="handoff"] {
+      padding-block-start: var(--oc-handoff-top-gap);
+    }
+  }
+  h2 {
+    text-wrap: balance;
+  }
+  .section-title {
+    margin-block-end: var(--oc-title-gap);
+  }
+  .feature, .feature-copy, .feature-copy ul {
+    display: grid;
+  }
+  .feature {
+    align-items: center;
+    gap: var(--oc-title-gap);
+  }
+  .feature-copy {
+    justify-items: start;
+    gap: var(--oc-space-16);
+  }
+  .feature-copy ul {
+    gap: var(--oc-space-8);
+    padding-inline-start: var(--oc-space-24);
+    list-style: disc;
+  }
+  .media {
+    display: grid;
+    place-items: center;
+    padding: var(--oc-space-24);
+    border-radius: var(--oc-radius-panel);
+    background: radial-gradient(ellipse, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+  }
+  .faq {
+    max-inline-size: var(--oc-measure);
+  }
+  .final {
+    text-align: center;
+  }
+  @media (width >= 1024px) {
+    .feature {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .feature[data-media-start] > .media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .feature[data-media-start] > .feature-copy {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

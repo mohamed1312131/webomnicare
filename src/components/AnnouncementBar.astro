@@ -1,0 +1,41 @@
+---
+import Container from './Container.astro';
+import { navigation } from '../content/navigation';
+
+const { enabled, text, linkLabel, href } = navigation.announcement;
+---
+
+{enabled && (
+  <div class="announcement" data-announcement>
+    <Container class="announcement-inner">
+      <p>{text}</p>
+      <a href={href}>{linkLabel}</a>
+    </Container>
+  </div>
+)}
+
+<style>
+  .announcement {
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  .announcement-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 var(--oc-space-12);
+    min-block-size: var(--oc-tap-min);
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+    line-height: var(--oc-small-line);
+    text-align: center;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+</style>

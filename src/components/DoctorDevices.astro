@@ -1,0 +1,44 @@
+---
+import AppScreen from './AppScreen.astro';
+import Icon from './Icon.astro';
+import PhoneScreen from './PhoneScreen.astro';
+import { screenChrome, type Screen } from '../content/screens';
+
+// The doctor's two tools side by side: the web dashboard on a laptop and the mobile app
+// on a phone. Both hold the same list of screens; the first one shows in static mode and
+// the motion script crossfades them with the active row ([data-device-screen]).
+interface Props { screens: readonly Screen[]; label: string; }
+const { screens, label } = Astro.props;
+---
+
+<div class="devices" role="group" aria-label={label}>
+  <div class="laptop" data-device="web">
+    <span class="device-tag"><Icon name="laptop" />{screenChrome.web}</span>
+    <div class="lid" aria-hidden="true">
+      <div class="glass">
+        {screens.map((screen) => <div class="view" data-device-screen><AppScreen {screen} wide /></div>)}
+      </div>
+    </div>
+    <span class="base" aria-hidden="true"></span>
+  </div>
+  <div class="phone" data-device="app">
+    <PhoneScreen {screens} />
+    <span class="device-tag"><Icon name="smartphone" />{screenChrome.app}</span>
+  </div>
+</div>
+
+<style>
+  .devices { position: relative; inline-size: 100%; max-inline-size: var(--oc-doctor-devices-max); padding-inline-end: calc(var(--oc-doctor-phone-width) - var(--oc-doctor-phone-overlap)); padding-block-end: var(--oc-doctor-phone-drop); }
+  .laptop { container-type: inline-size; display: grid; justify-items: start; gap: var(--oc-space-8); }
+  .lid { justify-self: stretch; aspect-ratio: var(--oc-laptop-ratio); padding: var(--oc-space-8); border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: var(--oc-radius-card); background: var(--oc-color-surface); box-shadow: var(--oc-shadow-float); }
+  .glass { display: grid; block-size: 100%; overflow: hidden; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-field); font-size: var(--oc-laptop-unit); }
+  /* Keep the web screen's content clear of the phone that overlaps its corner. */
+  .glass :global(.main) { padding-inline-end: 11%; }
+  .view { grid-area: 1 / 1; min-block-size: 0; }
+  .view ~ .view { display: none; }
+  :global(html[data-motion] [data-scene='doctor']) .view ~ .view { display: block; }
+  .base { justify-self: stretch; block-size: var(--oc-space-12); margin-inline: calc(-1 * var(--oc-space-20)); margin-block-start: calc(-1 * var(--oc-space-8)); border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: var(--oc-space-4) var(--oc-space-4) var(--oc-radius-field) var(--oc-radius-field); background: var(--oc-color-surface); }
+  .phone { position: absolute; inset-block-end: 0; inset-inline-end: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--oc-space-8); inline-size: var(--oc-doctor-phone-width); }
+  .device-tag { display: inline-flex; align-items: center; gap: var(--oc-space-4); padding: var(--oc-space-4) var(--oc-space-12); border-radius: var(--oc-radius-pill); background: var(--oc-color-surface); color: var(--oc-color-on-soft); font-size: var(--oc-pill-size); font-weight: var(--oc-weight-bold); white-space: nowrap; }
+  .device-tag :global(.icon) { inline-size: var(--oc-space-16); block-size: var(--oc-space-16); }
+</style>

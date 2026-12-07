@@ -1,0 +1,124 @@
+---
+import ecosystemImage from '../assets/brand/Écosystème médical numérique en teintes teal.png';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Container from '../components/Container.astro';
+import HomeClosing from '../components/HomeClosing.astro';
+import HomeHero from '../components/HomeHero.astro';
+import Pill from '../components/Pill.astro';
+import PrivacyStatement from '../components/PrivacyStatement.astro';
+import SituationRail from '../components/SituationRail.astro';
+import StepCircle from '../components/StepCircle.astro';
+import { home, homeClosing, journey, visible } from '../content/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { privacyLink } = homeClosing;
+const { process, download, soon } = journey;
+---
+
+<BaseLayout motion isHome overHero title={home.title} description={home.description}>
+  <HomeHero media="photo" src={ecosystemImage} alt={home.ecosystemImageAlt} />
+  <div class="journey" id="comment-ca-marche">
+    <section class="process" data-scene="handoff" aria-labelledby="process-title">
+      <Container>
+        <header class="intro">
+          <p class="oc-eyebrow" data-handoff-intro>{process.eyebrow}</p>
+          <h2 id="process-title" class="oc-h2" data-handoff-intro>{process.title}</h2>
+        </header>
+        <div data-handoff-media><StepCircle /></div>
+        <div class="privacy">
+          <div class="privacy-intro">
+            <PrivacyStatement />
+            {privacyLink.status === 'disponible' && (
+              <a class="security-link" href={privacyLink.href}>{privacyLink.label}</a>
+            )}
+          </div>
+          <ul class="privacy-cards" role="list">
+            {visible(process.privacy).map(({ title, status }, index) => (
+              <li data-reveal data-reveal-index={index < 5 ? index : 0}>
+                <Card>
+                  <strong>{title}</strong>
+                  {status === 'bientot' && <Pill label={soon} tone="soft" />}
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <Button href="/app/">{download}</Button>
+        </div>
+      </Container>
+    </section>
+    <SituationRail />
+  </div>
+  <HomeClosing />
+</BaseLayout>
+
+<style>
+  .journey {
+    margin-block: var(--oc-section-gap);
+  }
+  @media (width >= 1024px) {
+    .journey {
+      position: relative;
+      z-index: var(--oc-z-base);
+      background: var(--oc-color-bg);
+    }
+    .process {
+      padding-block-start: var(--oc-handoff-top-gap);
+    }
+  }
+  /* Motion mode: the title follows the leaving hero card closely. */
+  :global(html[data-motion]) .journey {
+    margin-block-start: 0;
+  }
+  .intro {
+    display: grid;
+    justify-items: center;
+    gap: var(--oc-space-12);
+    text-align: center;
+  }
+  .intro h2 {
+    max-inline-size: var(--oc-measure);
+    text-wrap: balance;
+  }
+  .process .intro {
+    margin-block-end: var(--oc-title-gap);
+  }
+  .process {
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
+  .privacy {
+    display: grid;
+    justify-items: center;
+    gap: var(--oc-title-gap);
+    margin-block-start: var(--oc-section-gap);
+    text-align: center;
+  }
+  .privacy-intro {
+    display: grid;
+    justify-items: center;
+    gap: var(--oc-space-16);
+  }
+  .security-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .privacy-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oc-space-24);
+    inline-size: 100%;
+  }
+  .privacy-cards > li {
+    display: grid;
+    min-inline-size: 0;
+  }
+  @media (width >= 768px) {
+    .privacy-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

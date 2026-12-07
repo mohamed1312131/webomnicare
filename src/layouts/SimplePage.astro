@@ -1,0 +1,40 @@
+---
+import Container from '../components/Container.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead?: string;
+  hideMobileCta?: boolean;
+}
+
+const { heading, lead, ...layout } = Astro.props;
+---
+
+<BaseLayout {...layout}>
+  <Container class="simple-page">
+    <header>
+      <h1 class="oc-h2">{heading}</h1>
+      {lead && <p class="oc-lead">{lead}</p>}
+    </header>
+    <slot />
+  </Container>
+</BaseLayout>
+
+<style>
+  .simple-page {
+    display: grid;
+    max-inline-size: var(--oc-measure);
+    gap: var(--oc-title-gap);
+    padding-block: var(--oc-title-gap) var(--oc-section-gap);
+  }
+  header {
+    display: grid;
+    gap: var(--oc-space-16);
+  }
+  h1 {
+    text-wrap: balance;
+  }
+</style>

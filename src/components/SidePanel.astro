@@ -1,0 +1,147 @@
+---
+import { journey } from '../content/home';
+import { patientScreens, type Screen } from '../content/screens';
+import PhoneScreen from './PhoneScreen.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  triggerId: string;
+  title: string;
+  bullets: readonly string[];
+  interactive: boolean;
+  // The phone screen to show; by default it follows the feature id.
+  screen?: Screen;
+}
+const { triggerId, title, bullets, interactive } = Astro.props;
+const id = `${triggerId}-details`;
+const screen = Astro.props.screen ?? (triggerId === 'feature-2' ? patientScreens.familyDay : triggerId === 'feature-3' ? patientScreens.family :
+  triggerId === 'feature-4' || triggerId === 'feature-5' ? patientScreens.booking :
+  triggerId === 'feature-6' ? patientScreens.documents : patientScreens.share);
+---
+
+{interactive && (
+  <dialog id={id} data-side-panel data-trigger={triggerId} role="dialog" aria-modal="true" aria-labelledby={`${id}-title`}>
+    <div class="panel">
+      <header>
+        <p id={`${id}-title`} class="oc-h3">{title}</p>
+        <button type="button" aria-label={journey.closeLabel} data-panel-close autofocus>
+          <Icon name="x" />
+        </button>
+      </header>
+      <div class="device">
+        <PhoneScreen screens={[screen]} />
+      </div>
+      <div data-panel-content></div>
+    </div>
+  </dialog>
+)}
+<div data-panel-fallback>
+  <ul class="details" role="list">
+    {bullets.map((bullet) => <li>{bullet}</li>)}
+  </ul>
+</div>
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-side-panel]')) {
+    const trigger = document.getElementById(dialog.dataset.trigger ?? '');
+    const fallback = dialog.nextElementSibling as HTMLElement | null;
+    const list = fallback?.firstElementChild;
+    const content = dialog.querySelector('[data-panel-content]');
+    const close = dialog.querySelector<HTMLButtonElement>('[data-panel-close]');
+    if (!trigger || !fallback || !list || !content || !close || typeof dialog.showModal !== 'function') continue;
+
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', () => {
+      content.append(list);
+      dialog.showModal();
+      close.focus();
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      event.preventDefault();
+      close.focus();
+    });
+    dialog.addEventListener('close', () => {
+      fallback.append(list);
+      trigger.focus({ preventScroll: true });
+    });
+    fallback.hidden = true;
+  }
+</script>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    inset-block-start: auto;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: var(--oc-bottom-sheet-height);
+    max-block-size: none;
+    border: none;
+    border-start-start-radius: var(--oc-radius-sheet);
+    border-start-end-radius: var(--oc-radius-sheet);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    box-shadow: var(--oc-shadow-float);
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: var(--oc-color-scrim);
+  }
+  :global(html:has(dialog[data-side-panel][open])) {
+    overflow: hidden;
+  }
+  .panel {
+    display: grid;
+    gap: var(--oc-space-24);
+    min-block-size: 100%;
+    padding: var(--oc-space-24);
+  }
+  header {
+    display: flex;
+    gap: var(--oc-space-16);
+    align-items: center;
+    justify-content: space-between;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  .device {
+    inline-size: min(100%, var(--oc-phone-max));
+    justify-self: center;
+  }
+  .details {
+    display: grid;
+    gap: var(--oc-space-8);
+    max-inline-size: var(--oc-measure);
+    list-style-type: disc;
+    padding-inline-start: var(--oc-space-20);
+    font-size: var(--oc-small-size);
+  }
+  @media (width >= 768px) {
+    dialog {
+      inset-block: 0;
+      inset-inline-start: auto;
+      inline-size: var(--oc-side-panel-width);
+      block-size: 100%;
+      border-radius: var(--oc-radius-panel);
+    }
+    .panel {
+      align-content: start;
+      padding: var(--oc-space-32);
+    }
+  }
+</style>

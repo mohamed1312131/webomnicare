@@ -1,0 +1,23 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: ComponentProps<typeof Icon>['name'];
+}
+const { icon } = Astro.props;
+---
+
+<span class="tile"><Icon name={icon} size="tile" /></span>
+
+<style>
+  .tile {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+</style>

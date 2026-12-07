@@ -1,0 +1,372 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { home } from '../content/home';
+import Button from './Button.astro';
+import Container from './Container.astro';
+import Icon from './Icon.astro';
+
+interface HeroCopy {
+  title: string;
+  lead: string;
+  doors: readonly { label: string; href: string; detail?: string }[];
+  facts?: readonly { title: string; detail: string }[];
+}
+
+type Props = { copy?: HeroCopy } & (
+  | { media?: 'band' }
+  | { media: 'photo'; src: ImageMetadata; alt: string }
+);
+
+const props = Astro.props;
+const { title, lead, doors, facts } = props.copy ?? {
+  ...home.hero,
+  doors: home.hero.audiences.map(({ key, label }) => ({
+    label,
+    href: key === 'patient' ? '#comment-ca-marche' : '/medecins/',
+    detail: home.hero.choice.descriptions[key],
+  })),
+};
+const choice = !props.copy;
+---
+
+<section class="scene" data-scene="hero" data-choice={choice || undefined} aria-labelledby="home-title">
+  <div class="stage" data-hero-stage>
+    <div class="hero-surface" data-hero-surface>
+    <div class="hero">
+      <div class="backdrop" data-hero-media data-photo={props.media === 'photo' || undefined}>
+        {props.media === 'photo' && (
+          <Image src={props.src} alt={props.alt} format="avif" loading="eager" fetchpriority="high"
+            widths={[390, 768, 1360, 1672]} sizes="100vw" />
+        )}
+      </div>
+      <div class="backdrop-square" data-hero-square data-photo={props.media === 'photo' || undefined} aria-hidden="true">
+        {props.media === 'photo' && (
+          <Image src={props.src} alt="" format="avif" loading="eager"
+            widths={[390, 768, 1360, 1672]} sizes="100vw" />
+        )}
+      </div>
+      <Container class="intro">
+        <h1 id="home-title" class="oc-display">{title}</h1>
+        <p class="oc-lead">{lead}</p>
+        <div class="doors" data-hero-doors>
+          {doors.map(({ href, label }, index) => (
+            <span class="door" data-hero-door>
+              <Button
+                variant={index === 0 ? 'onBand' : 'outlineOnBand'}
+                {href}
+              >{label}</Button>
+            </span>
+          ))}
+        </div>
+      </Container>
+      {facts?.length ? (
+        <Container wide class="fact-container" data-hero-facts>
+          <ul class="facts">
+            {facts.map(({ title, detail }) => (
+              <li><strong>{title}</strong><span>{detail}</span></li>
+            ))}
+          </ul>
+        </Container>
+      ) : null}
+    </div>
+    </div>
+    {choice && (
+      <div class="choice-position">
+        <Container class="choice" data-hero-choice>
+          <p class="oc-body" data-choice-prompt>{home.hero.choice.prompt}</p>
+          <div class="tiles">
+            {doors.map(({ label, href, detail }, index) => (
+              <div class="tile-shell" data-choice-tile>
+                <a class="tile" {href}>
+                  <span class="tile-icon"><Icon name={index === 0 ? 'heart-pulse' : 'stethoscope'} size="tile" /></span>
+                  <span class="tile-copy">
+                    <strong class="tile-title">{label}</strong>
+                    <span class="tile-detail">{detail}</span>
+                  </span>
+                  <span class="tile-arrow"><Icon name="arrow-right" size="tile" /></span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .stage { position: relative; min-block-size: 100svh; }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oc-space-24);
+    min-block-size: 100svh;
+    padding-block: calc(var(--oc-header-height) + var(--oc-space-24)) var(--oc-space-24);
+    color: var(--oc-color-on-band);
+  }
+  .hero:has(.fact-container) {
+    grid-template-rows: 1fr auto;
+  }
+  .backdrop, .backdrop-square {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    background: var(--oc-color-band);
+    pointer-events: none;
+  }
+  .backdrop {
+    border-radius: var(--oc-radius-panel);
+  }
+  .backdrop img, .backdrop-square img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .backdrop[data-photo]::after, .backdrop-square[data-photo]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--oc-hero-photo-scrim);
+  }
+  .intro {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--oc-space-24);
+    text-align: center;
+  }
+  h1 {
+    max-inline-size: var(--oc-hero-title-measure);
+    text-wrap: balance;
+  }
+  .oc-lead {
+    max-inline-size: var(--oc-hero-lead-measure);
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .doors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--oc-space-12);
+  }
+  .door {
+    display: grid;
+  }
+  .hero :global(:focus-visible) {
+    outline-color: var(--oc-color-on-band);
+  }
+  .fact-container {
+    inline-size: calc(100% - 2 * var(--oc-page-x-wide));
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: center;
+  }
+  .facts li {
+    display: grid;
+    gap: var(--oc-space-4);
+    align-content: start;
+    padding-inline: var(--oc-space-12);
+    overflow-wrap: anywhere;
+  }
+  .facts li + li {
+    border-inline-start: var(--oc-border-width) solid var(--oc-hero-divider);
+  }
+  .facts strong {
+    font-size: var(--oc-hero-fact-size);
+    line-height: var(--oc-h3-line);
+    font-weight: var(--oc-weight-regular);
+  }
+  .facts span {
+    color: var(--oc-hero-fact-ink);
+    font-size: var(--oc-body-size);
+    line-height: var(--oc-body-line);
+  }
+  @media (width < 768px) {
+    .hero {
+      gap: var(--oc-space-20);
+      padding-block-start: calc(var(--oc-header-height) + var(--oc-space-16));
+      padding-block-end: calc(var(--oc-button-height) + var(--oc-space-16) + var(--oc-border-width) + env(safe-area-inset-bottom, 0px));
+    }
+    .intro {
+      gap: var(--oc-space-16);
+    }
+    .door > :global(.button) {
+      min-block-size: var(--oc-tap-min);
+      padding-inline: var(--oc-space-16);
+    }
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .facts li {
+      gap: 0;
+      padding-block: var(--oc-space-8);
+    }
+    .facts li + li {
+      border-inline-start: 0;
+      border-block-start: var(--oc-border-width) solid var(--oc-hero-divider);
+    }
+  }
+  .choice {
+    display: grid;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--oc-hero-choice-width);
+    margin-inline: auto;
+    gap: 0;
+    text-align: center;
+  }
+  .choice > p {
+    justify-self: center;
+    margin-block-end: var(--oc-space-24);
+    color: var(--oc-color-on-band);
+    font-size: var(--oc-hero-choice-prompt-size);
+    font-weight: var(--oc-weight-regular);
+    line-height: var(--oc-hero-choice-prompt-line);
+  }
+  .choice-position {
+    padding-block: var(--oc-space-40);
+    background: var(--oc-color-band);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oc-space-24);
+  }
+  .tile-shell {
+    display: grid;
+    min-inline-size: 0;
+  }
+  .tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--oc-space-16);
+    row-gap: var(--oc-space-16);
+    min-block-size: var(--oc-hero-choice-min-height);
+    padding: var(--oc-space-32);
+    border: var(--oc-border-width) solid transparent;
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    text-align: start;
+  }
+  .tile-icon {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  .tile-copy {
+    display: grid;
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+  }
+  .tile-title {
+    font-size: var(--oc-hero-choice-title-size);
+    font-weight: var(--oc-weight-semibold);
+    line-height: var(--oc-hero-choice-title-line);
+  }
+  .tile-detail {
+    max-inline-size: var(--oc-hero-choice-detail-measure);
+    margin-block-start: var(--oc-space-8);
+    color: var(--oc-color-text-secondary);
+    font-size: var(--oc-hero-choice-detail-size);
+    font-weight: var(--oc-weight-regular);
+    line-height: var(--oc-hero-choice-detail-line);
+  }
+  .tile-arrow {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+  }
+  .tile-shell + .tile-shell .tile {
+    border-color: var(--oc-hero-doctor-border);
+    background: transparent;
+    color: var(--oc-color-on-band);
+  }
+  .tile-shell + .tile-shell .tile-icon {
+    background: var(--oc-hero-doctor-icon-bg);
+    color: var(--oc-color-on-band);
+  }
+  .tile-shell + .tile-shell .tile-detail {
+    color: var(--oc-hero-fact-ink);
+  }
+  .tile:focus-visible {
+    outline: var(--oc-focus-width) solid var(--oc-color-on-band);
+    outline-offset: var(--oc-space-4);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile, .tile-arrow {
+      transition: transform var(--oc-duration-hover) var(--oc-ease);
+    }
+    .tile:is(:hover, :focus-visible) {
+      transform: translateY(var(--oc-hero-choice-hover-lift));
+    }
+    .tile:is(:hover, :focus-visible) .tile-arrow {
+      transform: translateX(var(--oc-hero-choice-arrow-shift));
+    }
+  }
+  @media (width < 768px) {
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* Motion layout. html[data-motion] is set by src/scripts/motion (desktop, motion allowed). */
+  :global(html[data-motion]) .scene {
+    block-size: calc(100svh + var(--oc-hero-exit-scroll));
+  }
+  :global(html[data-motion]) .scene[data-choice] {
+    block-size: calc(100svh + var(--oc-hero-choice-scroll));
+  }
+  :global(html[data-motion]) .stage {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    min-block-size: 0;
+    overflow: clip;
+  }
+  :global(html[data-motion]) .hero-surface {
+    block-size: 100%;
+    transform-origin: center;
+    will-change: transform;
+  }
+  :global(html[data-motion]) .hero {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+  :global(html[data-motion]) :is(h1, .oc-lead, .doors, .door, .fact-container, .backdrop-square, .choice > p, .tile-shell) {
+    will-change: transform, opacity;
+  }
+  :global(html[data-motion]) .door > :global(.button) {
+    min-block-size: var(--oc-tap-min);
+  }
+  :global(html[data-motion]) .choice-position {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-block: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  :global(html[data-motion]) .choice {
+    pointer-events: auto;
+  }
+  :global(html[data-motion]) [inert] {
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,395 @@
+---
+import { Image } from 'astro:assets';
+import AppScreen from '../../components/AppScreen.astro';
+import Button from '../../components/Button.astro';
+import Checkbox from '../../components/Checkbox.astro';
+import Container from '../../components/Container.astro';
+import Field from '../../components/Field.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import Icon from '../../components/Icon.astro';
+import IconTile from '../../components/IconTile.astro';
+import Select from '../../components/Select.astro';
+import Textarea from '../../components/Textarea.astro';
+import { visible } from '../../content/home';
+import { navigation } from '../../content/navigation';
+import { partnerForm, partnerFormId, partners } from '../../content/partners';
+import { partnerScreens } from '../../content/screens';
+import { site } from '../../content/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import heroImage from '../../assets/brand/partenaire.jpeg';
+import clinicImage from '../../assets/brand/clinic.jpeg';
+import pharmacyImage from '../../assets/brand/pharmacy.jpeg';
+import laboratoryImage from '../../assets/brand/labo.jpeg';
+import radiologyImage from '../../assets/brand/radio.jpeg';
+
+// Partner page: one row per kind of partner (text beside an illustration, sides alternating),
+// then the collaboration request form. The form is UI only, like the other forms of the site.
+const items = visible(partners.items);
+const photos = { clinic: clinicImage, pharmacy: pharmacyImage, laboratory: laboratoryImage, radiology: radiologyImage };
+const { fields } = partnerForm;
+const fieldProps = { required: true, dynamicError: true };
+const typeOptions = [
+  ...items.map(({ id, type }) => ({ value: id, label: type })),
+  { value: 'autre', label: partnerForm.other },
+];
+const governorateOptions = partnerForm.governorates.map((label) => ({ value: label, label }));
+---
+
+<BaseLayout motion overHero title={partners.title} description={partners.description}
+  mobileCta={{ href: `#${partnerFormId}`, label: navigation.partner.label }}>
+  <HomeHero copy={partners.hero} media="photo" src={heroImage} alt={partners.hero.imageAlt} />
+  <div class="sections">
+    <section id="partenaires" class="intro-section" aria-labelledby="partners-title">
+      <Container wide>
+        <header class="intro" data-reveal>
+          <p class="oc-eyebrow">{partners.intro.eyebrow}</p>
+          <h2 id="partners-title" class="oc-h2">{partners.intro.title}</h2>
+          <p class="oc-lead">{partners.intro.lead}</p>
+        </header>
+        <nav class="jump" aria-label={partners.intro.jump} data-reveal data-reveal-index="1">
+          <ul role="list">
+            {items.map(({ id, icon, name }) => (
+              <li><a href={`#${id}`}><Icon name={icon} />{name}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
+    </section>
+
+    <div class="rows-host">
+      <Container wide class="partner-rows">
+        {items.map((item, index) => (
+          <section id={item.id} class="row" data-media-start={index % 2 === 1 || undefined} aria-labelledby={`${item.id}-title`}>
+            <div class="copy" data-reveal>
+              <p class="name oc-eyebrow"><IconTile icon={item.icon} />{item.name}</p>
+              <h3 id={`${item.id}-title`} class="oc-h2">{item.title}</h3>
+              <p class="oc-lead">{item.text}</p>
+              <ul class="points oc-body" role="list">
+                {item.points.map((point) => <li><Icon name="check" />{point}</li>)}
+              </ul>
+              <a class="ask" href={`#${partnerFormId}`} data-partner-type={item.id}>
+                {partners.cta}<Icon name="arrow-right" />
+              </a>
+            </div>
+            <figure class="media" data-photo={item.photo ? '' : undefined} data-reveal data-reveal-index="1">
+              <span class="badge" aria-hidden="true"><Icon name={item.icon} />{item.type}</span>
+              {item.photo ? (
+                <Image class="photo" src={photos[item.photo.key]} alt={item.photo.alt} format="avif"
+                  widths={[390, 768, 1200]} sizes="(width >= 1024px) 50vw, 100vw" />
+              ) : (
+                <>
+                  <div class="shot" aria-hidden="true"><AppScreen screen={partnerScreens[item.screen]} bare /></div>
+                  <figcaption class="visually-hidden">{partnerScreens[item.screen].description}</figcaption>
+                </>
+              )}
+            </figure>
+          </section>
+        ))}
+      </Container>
+    </div>
+
+    <section id={partnerFormId} class="request" aria-labelledby="request-title" data-mobile-cta-blocker>
+      <Container wide class="request-inner">
+        <header class="request-intro" data-reveal>
+          <p class="oc-eyebrow">{partnerForm.eyebrow}</p>
+          <h2 id="request-title" class="oc-h2">{partnerForm.heading}</h2>
+          <p class="oc-lead">{partnerForm.lead}</p>
+          <p class="notice oc-small">{partnerForm.notice}</p>
+          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        </header>
+        <form class="form" data-partner-form method="post" novalidate>
+          <p class="visually-hidden" role="alert" data-error-summary></p>
+          <div class="span">
+            <Select id="partner-type" name="type" label={fields.type} options={typeOptions}
+              placeholder={partnerForm.choose} {...fieldProps} />
+          </div>
+          <div class="span">
+            <Field id="organization" name="organization" label={fields.organization} autocomplete="organization" {...fieldProps} />
+          </div>
+          <Field id="first-name" name="firstName" label={fields.firstName} autocomplete="given-name" {...fieldProps} />
+          <Field id="last-name" name="lastName" label={fields.lastName} autocomplete="family-name" {...fieldProps} />
+          <Field id="role" name="role" label={fields.role} autocomplete="organization-title" {...fieldProps} />
+          <Select id="governorate" name="governorate" label={fields.governorate}
+            options={governorateOptions} placeholder={partnerForm.choose} {...fieldProps} />
+          <Field id="email" name="email" label={fields.email} type="email" autocomplete="email" {...fieldProps} />
+          <Field id="phone" name="phone" label={fields.phone} type="tel" autocomplete="tel"
+            hint={partnerForm.phoneHint} pattern="\+216(?: *[0-9]){8} *" {...fieldProps} />
+          <div class="span">
+            <Textarea id="message" name="message" label={fields.message} />
+          </div>
+          <div class="span">
+            <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
+            <a class="privacy" href="/confidentialite/">{partnerForm.privacy}</a>
+          </div>
+          <div class="visually-hidden" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="span" data-turnstile-slot></div>
+          <div class="span submit">
+            <Button type="submit" disabled>{partnerForm.submit}</Button>
+            <p class="oc-small" role="status" data-preview-status></p>
+          </div>
+        </form>
+      </Container>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/partner-form';
+</script>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--oc-section-gap);
+    padding-block-start: var(--oc-section-gap);
+  }
+  @media (width >= 1024px) {
+    .sections {
+      position: relative;
+      z-index: var(--oc-z-base);
+      background: var(--oc-color-bg);
+    }
+  }
+  h2, h3 {
+    text-wrap: balance;
+  }
+  :is(.intro-section, .row, .request) {
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
+
+  /* Intro and the links to each partner. */
+  .intro {
+    display: grid;
+    gap: var(--oc-space-12);
+    max-inline-size: var(--oc-measure);
+  }
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--oc-space-8);
+    margin-block-start: var(--oc-space-32);
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-8);
+    min-block-size: var(--oc-tap-min);
+    padding-inline: var(--oc-space-16) var(--oc-space-20);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-pill);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-text);
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+  }
+  .jump a :global(.icon) {
+    color: var(--oc-color-on-soft);
+  }
+  .jump a:hover {
+    border-color: var(--oc-color-border-input);
+  }
+
+  /* One row per partner. One full-width size container for all rows scales the illustrations
+     (never one per row: a size container per item made layout slow on the home page). */
+  .rows-host {
+    container-type: inline-size;
+  }
+  .rows-host :global(.partner-rows) {
+    display: grid;
+    gap: var(--oc-section-gap);
+  }
+  .row {
+    display: grid;
+    align-items: center;
+    gap: var(--oc-space-32);
+  }
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-16);
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-12);
+  }
+  .copy .oc-lead {
+    color: var(--oc-color-text-secondary);
+  }
+  .points {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  .points li {
+    display: flex;
+    align-items: start;
+    gap: var(--oc-space-12);
+  }
+  .points :global(.icon) {
+    margin-block-start: var(--oc-icon-text-offset);
+    color: var(--oc-color-on-soft);
+  }
+  .ask {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-8);
+    min-block-size: var(--oc-tap-min);
+    margin-block-start: var(--oc-space-8);
+    color: var(--oc-color-action);
+    font-weight: var(--oc-weight-semibold);
+  }
+  .media {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: var(--oc-space-16);
+    order: -1;
+    aspect-ratio: var(--oc-partner-media-ratio);
+    padding: var(--oc-space-20);
+    border-radius: var(--oc-radius-panel);
+    background: radial-gradient(ellipse at center, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+  }
+  /* A photo fills the whole media; the badge stays on top of it. */
+  .media[data-photo] {
+    overflow: hidden;
+  }
+  .media .photo {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .badge {
+    position: relative;
+    z-index: var(--oc-z-raised);
+    align-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-8);
+    justify-self: start;
+    padding: var(--oc-space-8) var(--oc-space-16) var(--oc-space-8) var(--oc-space-12);
+    border-radius: var(--oc-radius-pill);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-on-soft);
+    font-size: var(--oc-pill-size);
+    font-weight: var(--oc-weight-bold);
+  }
+  .badge :global(.icon) {
+    inline-size: var(--oc-space-16);
+    block-size: var(--oc-space-16);
+  }
+  .shot {
+    inline-size: var(--oc-partner-shot-width);
+    font-size: var(--oc-partner-unit);
+  }
+  .visually-hidden {
+    position: absolute;
+    inline-size: var(--oc-border-width);
+    block-size: var(--oc-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ask :global(.icon) {
+      transition: transform var(--oc-duration-hover) var(--oc-ease);
+    }
+    .ask:hover :global(.icon) {
+      transform: translateX(var(--oc-space-4));
+    }
+  }
+  @media (width >= 1024px) {
+    .row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--oc-title-gap);
+    }
+    .media {
+      order: 0;
+    }
+    .row[data-media-start] > .media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .row[data-media-start] > .copy {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .shot {
+      inline-size: var(--oc-partner-shot-width-wide);
+      font-size: var(--oc-partner-unit-wide);
+    }
+  }
+
+  /* Collaboration request. */
+  .request {
+    padding-block: var(--oc-section-gap);
+    background: var(--oc-color-action-soft);
+  }
+  .request-inner {
+    display: grid;
+    align-items: start;
+    gap: var(--oc-title-gap);
+  }
+  .request-intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-16);
+  }
+  .notice {
+    padding: var(--oc-space-16);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-attention-soft);
+    color: var(--oc-color-attention);
+  }
+  .mail, .privacy {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .form {
+    display: grid;
+    align-items: start;
+    gap: var(--oc-space-16);
+    padding: var(--oc-space-24);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-surface);
+  }
+  .submit {
+    display: grid;
+    justify-items: start;
+  }
+  [data-preview-status]:not(:empty) {
+    margin-block-start: var(--oc-space-12);
+  }
+  [data-turnstile-slot]:empty {
+    display: none;
+  }
+  @media (width >= 768px) {
+    .form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--oc-space-20);
+      padding: var(--oc-space-32);
+    }
+    .span {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width >= 1024px) {
+    .request-inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .request-intro {
+      position: sticky;
+      inset-block-start: calc(var(--oc-header-capsule-height) + var(--oc-space-40));
+    }
+  }
+</style>

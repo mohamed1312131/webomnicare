@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import headerMark from '../assets/brand/header-mark.png';
+import appIcon from '../assets/brand/app-icon.png';
+import whiteMark from '../assets/brand/logo-white.svg?url';
+import { navigation } from '../content/navigation';
+import { site } from '../content/site';
+
+interface Props {
+  variant?: 'color' | 'white';
+  size?: 'sm' | 'md' | 'header';
+  adaptive?: boolean;
+}
+const { variant = 'color', size = 'sm', adaptive = false } = Astro.props;
+const imageSize = size === 'md' ? 64 : 48;
+---
+
+<a class="logo" data-logo={variant} data-size={size} href="/" aria-label={navigation.labels.logo}>
+  {size === 'header' ? (
+    <span class="header-mark">
+      <Image class="header-mark-color" src={headerMark} width={80} format="webp" alt="" />
+      {adaptive && <img class="header-mark-white" src={whiteMark} width="285" height="300" alt="" />}
+    </span>
+  ) : variant === 'color' ? (
+    <Image class="color-mark" src={appIcon} width={imageSize} height={imageSize} format="webp" alt="" />
+  ) : (
+    <span class="white-mark">
+      <img src={whiteMark} width="285" height="300" alt="" />
+    </span>
+  )}
+  <span class="wordmark">{site.name}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-4);
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-text);
+    font-size: var(--oc-label-size);
+    font-weight: var(--oc-weight-extrabold);
+    line-height: var(--oc-h3-line);
+    white-space: nowrap;
+  }
+  [data-size='header'] {
+    gap: var(--oc-space-12);
+    color: inherit;
+    font-size: var(--oc-header-wordmark-size);
+    font-weight: var(--oc-weight-bold);
+  }
+  .header-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--oc-header-mark-size);
+    block-size: var(--oc-header-mark-size);
+  }
+  .header-mark img {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+  .header-mark-white {
+    opacity: 0;
+  }
+  :global([data-over-hero]:not([data-scrolled]) .header-inner) .header-mark:has(.header-mark-white) .header-mark-color {
+    opacity: 0;
+  }
+  :global([data-over-hero]:not([data-scrolled]) .header-inner) .header-mark-white {
+    opacity: 1;
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global([data-over-hero]) .header-mark img {
+      transition: opacity var(--oc-duration-header) var(--oc-ease);
+    }
+  }
+  [data-size='md'] {
+    font-size: var(--oc-h3-size);
+  }
+  [data-logo='white'] {
+    color: var(--oc-color-on-band);
+  }
+  [data-logo='white']:focus-visible {
+    outline-color: var(--oc-color-on-band);
+  }
+  .color-mark {
+    flex: none;
+  }
+  .white-mark {
+    flex: none;
+    padding: var(--oc-space-8);
+  }
+  .white-mark img {
+    inline-size: var(--oc-space-32);
+    block-size: auto;
+  }
+  [data-size='md'] .white-mark {
+    padding: var(--oc-space-12);
+  }
+  [data-size='md'] .white-mark img {
+    inline-size: var(--oc-space-40);
+  }
+</style>

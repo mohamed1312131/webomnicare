@@ -1,0 +1,23 @@
+# Dependencies and build output: rebuilt by `npm ci` and `npm run build`
+node_modules/
+dist/
+.astro/
+
+# Local secrets: only .env.example is shared
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Working material, not part of the site
+# Screenshots of a third-party site (Neko Health) used as design reference
+docs/reference/
+# Verification captures (motion frames, page shots)
+docs/screens/
+# Temporary backup from before the situations rail
+.revert/
+# Separate prototype and skill notes
+OmniCare Journey Section/
+10k-websites/

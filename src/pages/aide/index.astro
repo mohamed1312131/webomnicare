@@ -1,0 +1,35 @@
+---
+import Accordion from '../../components/Accordion.astro';
+import Button from '../../components/Button.astro';
+import { doctors } from '../../content/doctors';
+import { visible } from '../../content/home';
+import { patients } from '../../content/patients';
+import { help } from '../../content/simple-pages';
+import SimplePage from '../../layouts/SimplePage.astro';
+---
+
+<SimplePage title={help.title} description={help.description} heading={help.heading}>
+  <section id="patients" aria-labelledby="patients-title">
+    <h2 class="oc-h3" id="patients-title">{help.patients}</h2>
+    <Accordion id="help-patients" items={visible(patients.faq)} />
+  </section>
+  <section id="medecins" aria-labelledby="medecins-title">
+    <h2 class="oc-h3" id="medecins-title">{help.doctors}</h2>
+    <Accordion id="help-doctors" items={doctors.faq} />
+  </section>
+  <section aria-labelledby="contact-title">
+    <h2 class="oc-h3" id="contact-title">{help.contactPrompt}</h2>
+    <Button href="/contact/">{help.contactLabel}</Button>
+  </section>
+</SimplePage>
+
+<style>
+  section {
+    display: grid;
+    justify-items: stretch;
+    gap: var(--oc-space-16);
+  }
+  section:last-child {
+    justify-items: start;
+  }
+</style>

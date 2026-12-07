@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  items: readonly { question: string; answer: string }[];
+  multiple?: boolean;
+}
+const { id, items, multiple = false } = Astro.props;
+---
+
+<div class="accordion" data-accordion={multiple ? 'multiple' : 'single'}>
+  {items.map(({ question, answer }, index) => (
+    <div class="item" data-accordion-item>
+      <h3>
+        <span data-question-fallback>{question}</span>
+        <button
+          type="button"
+          aria-expanded="true"
+          aria-controls={`${id}-answer-${index}`}
+          hidden
+        >
+          {question}<span class="disclosure"><Icon name="plus" /></span>
+        </button>
+      </h3>
+      <div class="answer oc-body" id={`${id}-answer-${index}`} data-answer>
+        <p>{answer}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  import '../scripts/accordion';
+</script>
+
+<style>
+  .accordion {
+    border-block-start: var(--oc-border-width) solid var(--oc-color-border);
+  }
+  .item {
+    border-block-end: var(--oc-border-width) solid var(--oc-color-border);
+    color: var(--oc-color-text);
+  }
+  h3 {
+    font-size: var(--oc-lead-size);
+    font-weight: var(--oc-weight-semibold);
+    line-height: var(--oc-lead-line);
+  }
+  button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oc-space-12);
+    inline-size: 100%;
+    min-block-size: var(--oc-accordion-question-min);
+    background: transparent;
+    color: inherit;
+    text-align: start;
+  }
+  button:focus-visible {
+    outline-color: var(--oc-color-focus);
+  }
+  button, [data-question-fallback]:not([hidden]) {
+    padding-block: var(--oc-space-12);
+  }
+  [data-question-fallback]:not([hidden]) {
+    display: block;
+  }
+  .disclosure {
+    flex: none;
+    transition: transform var(--oc-duration-toggle) var(--oc-ease);
+  }
+  button[aria-expanded='true'] .disclosure {
+    transform: rotate(var(--oc-disclosure-open));
+  }
+  .answer {
+    padding-block-end: var(--oc-space-16);
+    color: var(--oc-color-text-secondary);
+  }
+</style>

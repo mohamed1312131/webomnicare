@@ -1,0 +1,23 @@
+---
+import { journey } from '../content/home';
+
+interface Props {
+  headingId?: string;
+}
+const { headingId } = Astro.props;
+const Tag = headingId ? 'h2' : 'p';
+const sentence = journey.process.privacyTitle;
+---
+
+<Tag id={headingId} class="oc-display" data-scene="privacy">
+  <span class="visually-hidden">{sentence}</span>
+  <span aria-hidden="true">{sentence.split(' ').map((word, index) => (
+    <>{index > 0 && ' '}<span data-privacy-word>{word}</span></>
+  ))}</span>
+</Tag>
+
+<style>
+  .oc-display {
+    text-wrap: balance;
+  }
+</style>

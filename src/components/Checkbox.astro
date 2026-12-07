@@ -1,0 +1,98 @@
+---
+import FieldFeedback from './FieldFeedback.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  dynamicError?: boolean;
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+}
+const { id, label, hint, error, dynamicError, name, value, required, disabled } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="oc-form-field">
+  <label class="label oc-form-label">
+    <span>{label}</span>
+    <span class="hit-area">
+      <input
+        type="checkbox"
+        {id}
+        {name}
+        {value}
+        {required}
+        {disabled}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+      />
+      <span class="visual" aria-hidden="true"><Icon name="check" /></span>
+    </span>
+  </label>
+  <FieldFeedback {id} {hint} {error} {dynamicError} />
+</div>
+
+<style>
+  .label {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-8);
+    cursor: pointer;
+  }
+  .label:has(input:disabled) {
+    cursor: default;
+  }
+  .hit-area {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .visual {
+    display: grid;
+    place-items: center;
+    inline-size: var(--oc-space-24);
+    block-size: var(--oc-space-24);
+    border: var(--oc-border-width) solid var(--oc-color-border-input);
+    border-radius: var(--oc-space-4);
+    background: var(--oc-color-surface);
+    color: var(--oc-color-on-action);
+    pointer-events: none;
+  }
+  input:not(:checked) + .visual :global(svg) {
+    visibility: hidden;
+  }
+  input[aria-invalid='true'] + .visual {
+    border-color: var(--oc-color-danger);
+  }
+  input:checked + .visual {
+    border-color: var(--oc-color-action);
+    background: var(--oc-color-action);
+  }
+  input:focus + .visual {
+    border-color: var(--oc-color-focus);
+    box-shadow: inset 0 0 0 calc(var(--oc-border-focus-width) - var(--oc-border-width)) var(--oc-color-focus),
+      0 0 0 var(--oc-focus-width) var(--oc-color-focus-ring);
+  }
+  input:focus-visible + .visual {
+    outline: var(--oc-focus-width) solid var(--oc-color-focus);
+    outline-offset: var(--oc-focus-width);
+  }
+  input:disabled + .visual {
+    opacity: var(--oc-opacity-disabled);
+  }
+</style>

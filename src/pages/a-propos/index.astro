@@ -1,0 +1,8 @@
+---
+import { about } from '../../content/simple-pages';
+import SimplePage from '../../layouts/SimplePage.astro';
+---
+
+<SimplePage title={about.title} description={about.description} heading={about.heading} lead={about.lead}>
+  <p class="oc-body">{about.description}</p>
+</SimplePage>

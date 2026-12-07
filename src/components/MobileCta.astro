@@ -1,0 +1,49 @@
+---
+import Button from './Button.astro';
+import { navigation } from '../content/navigation';
+
+interface Props {
+  label?: string;
+  href?: string;
+}
+const { label = navigation.download.label, href = navigation.download.href } = Astro.props;
+---
+
+<div class="mobile-cta" data-mobile-cta>
+  <Button {href} pill>{label}</Button>
+</div>
+
+<script>
+  import '../scripts/mobile-cta';
+</script>
+
+<style>
+  .mobile-cta {
+    display: none;
+  }
+  @media (width < 768px) {
+    .mobile-cta[data-cta-ready] {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--oc-page-x);
+      padding-block-start: var(--oc-space-8);
+      padding-block-end: calc(var(--oc-space-8) + env(safe-area-inset-bottom, 0px));
+      border-block-start: var(--oc-border-width) solid var(--oc-color-border);
+      background: var(--oc-color-surface);
+      box-shadow: var(--oc-shadow-float);
+      z-index: var(--oc-z-sticky);
+    }
+    [data-cta-blocked] {
+      visibility: hidden;
+    }
+    :global(html[data-mobile-cta-ready] main) {
+      padding-block-end: var(--mobile-cta-reserve, 0px);
+    }
+    :global(html[data-mobile-cta-ready]) {
+      scroll-padding-block-end: var(--mobile-cta-reserve, 0px);
+    }
+  }
+</style>

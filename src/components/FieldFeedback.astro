@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  hint?: string;
+  error?: string;
+  dynamicError?: boolean;
+}
+const { id, hint, error, dynamicError } = Astro.props;
+---
+
+{hint && <p id={`${id}-hint`} class="hint oc-small">{hint}</p>}
+{(error || dynamicError) && (
+  <p id={`${id}-error`} class="error oc-small" hidden={!error}>
+    <Icon name="x" /><span data-field-error>{error}</span>
+  </p>
+)}
+
+<style>
+  .hint {
+    color: var(--oc-color-text-hint);
+  }
+  .error:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--oc-space-8);
+    color: var(--oc-color-danger);
+  }
+</style>

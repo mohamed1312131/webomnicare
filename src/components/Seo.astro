@@ -1,0 +1,46 @@
+---
+import { site, noindexPaths } from '../content/site';
+import { THEME_COLOR } from '../styles/token-values';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  isHome = false,
+  noindex = false,
+  ogImage = '/og-default.png',
+  ogImageAlt = 'OmniCare',
+} = Astro.props;
+
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const indexing = import.meta.env.PUBLIC_INDEXING === 'true';
+const blocked = noindex || !indexing || noindexPaths.some((p) => pathname.startsWith(p));
+const fullTitle = isHome ? title : `${title} | ${site.name}`;
+const canonical = new URL(pathname, site.url).href;
+const imageUrl = new URL(ogImage, site.url).href;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={blocked ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="theme-color" content={THEME_COLOR} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="sitemap" href="/sitemap-index.xml" />

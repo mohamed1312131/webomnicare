@@ -1,0 +1,55 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  titleLevel?: 2 | 3;
+  lead?: string;
+  tone?: 'white' | 'soft' | 'band';
+}
+const { id, eyebrow, title, titleLevel = 2, lead, tone = 'white' } = Astro.props;
+const Heading = titleLevel === 3 ? 'h3' : 'h2';
+---
+
+<section id={id} class="section" data-tone={tone}>
+  <Container>
+    {(eyebrow || title || lead) && (
+      <header>
+        {eyebrow && <p class="oc-eyebrow">{eyebrow}</p>}
+        {title && <Heading class={titleLevel === 3 ? 'oc-h3' : 'oc-h2'}>{title}</Heading>}
+        {lead && <p class="oc-lead">{lead}</p>}
+      </header>
+    )}
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--oc-section-gap);
+    background: var(--oc-color-bg);
+    color: var(--oc-color-text);
+  }
+  [data-tone='soft'] {
+    background: var(--oc-color-action-soft);
+  }
+  [data-tone='band'] {
+    background: var(--oc-color-band);
+    color: var(--oc-color-on-band);
+  }
+  [data-tone='band'] .oc-eyebrow {
+    color: inherit;
+  }
+  [data-tone='band'] :global(:focus-visible) {
+    outline-color: var(--oc-color-on-band);
+  }
+  header {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  header:has(+ *) {
+    margin-block-end: var(--oc-title-gap);
+  }
+</style>

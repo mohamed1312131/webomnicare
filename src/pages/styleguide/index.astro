@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../../components/Accordion.astro';
+import AnnouncementBar from '../../components/AnnouncementBar.astro';
+import AudienceToggle from '../../components/AudienceToggle.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import Checkbox from '../../components/Checkbox.astro';
+import Container from '../../components/Container.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import Field from '../../components/Field.astro';
+import Icon from '../../components/Icon.astro';
+import IconTile from '../../components/IconTile.astro';
+import Logo from '../../components/Logo.astro';
+import NavigationLink from '../../components/NavigationLink.astro';
+import Pill from '../../components/Pill.astro';
+import Section from '../../components/Section.astro';
+import Select from '../../components/Select.astro';
+import Step from '../../components/Step.astro';
+import Textarea from '../../components/Textarea.astro';
+import Timeline from '../../components/Timeline.astro';
+import { accountDeletionLink } from '../../content/navigation';
+import { styleguide as copy } from '../../content/styleguide';
+
+const { headings, forms } = copy;
+---
+
+<BaseLayout title={copy.title} description={copy.description} noindex>
+  <div class="intro-band">
+    <Container class="intro">
+      <h1 class="oc-display">{copy.title}</h1>
+      <p class="oc-lead">{copy.focus}</p>
+    </Container>
+  </div>
+
+  <Section title={headings.logo}>
+    <div class="row">
+      <Logo size="sm" />
+      <Logo size="md" />
+    </div>
+    <div class="band row">
+      <Logo variant="white" size="sm" />
+      <Logo variant="white" size="md" />
+    </div>
+  </Section>
+
+  <Section title={headings.header} tone="soft">
+    <div class="stack">
+      <p class="oc-body">{copy.chrome.headerOverHero}</p>
+      <p class="oc-body">{copy.chrome.headerDesktop}</p>
+      <p class="oc-body">{copy.chrome.headerMobile}</p>
+      <p class="oc-body">{copy.chrome.reducedMotion}</p>
+    </div>
+  </Section>
+
+  <Section title={headings.announcement}>
+    <AnnouncementBar />
+  </Section>
+
+  <Section title={headings.mobileCta}>
+    <p class="oc-body">{copy.chrome.mobileCta}</p>
+  </Section>
+
+  <Section title={headings.pending} tone="soft">
+    <ul class="row" role="list">
+      {[accountDeletionLink].map((link) => (
+        <li><NavigationLink {...link} /><p class="oc-small">{copy.chrome.pendingUrl}</p></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title={headings.container}>
+    <Container class="container-demo"><p class="oc-body">{copy.layout.container}</p></Container>
+  </Section>
+
+  <Section title={headings.section} eyebrow={copy.layout.eyebrow}>
+    <Section title={copy.layout.white} titleLevel={3} lead={copy.layout.lead} />
+    <Section title={copy.layout.soft} titleLevel={3} tone="soft" lead={copy.layout.lead} />
+    <Section title={copy.layout.band} titleLevel={3} tone="band" lead={copy.layout.lead} />
+  </Section>
+
+  <Section title={headings.button} tone="soft">
+    <div class="row">
+      <Button>{copy.buttons.primary}</Button>
+      <Button variant="secondary" type="reset">{copy.buttons.secondary}</Button>
+      <Button href="#icones" iconEnd="arrow">{copy.buttons.link}</Button>
+      <Button type="submit" disabled>{copy.buttons.disabled}</Button>
+      <Button href="#icones" variant="secondary" disabled>{copy.buttons.disabledLink}</Button>
+    </div>
+    <div class="band"><Button variant="onBand" href="#icones" iconEnd="arrow">{copy.buttons.onBand}</Button></div>
+  </Section>
+
+  <Section id="icones" title={headings.icon}>
+    <ul class="icons" role="list">
+      {copy.icons.map(([icon, label]) => <li><Icon name={icon} /><span>{label}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section title={headings.iconTile} tone="soft">
+    <ul class="icons" role="list">
+      {copy.icons.map(([icon, label]) => <li><IconTile icon={icon} /><span>{label}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section title={headings.pill}>
+    <div class="row">
+      <Pill label={copy.pills.neutral} />
+      <Pill tone="soft" label={copy.pills.soft} />
+      <Pill tone="attention" label={copy.pills.attention} />
+    </div>
+  </Section>
+
+  <Section title={headings.card} tone="soft">
+    <div class="grid">
+      <Card><p class="oc-body">{copy.cards.small}</p></Card>
+      <Card size="large"><p class="oc-body">{copy.cards.large}</p></Card>
+    </div>
+  </Section>
+
+  <Section title={headings.featureCard}>
+    <div class="stack">
+      <div class="grid">
+        <FeatureCard size="large" status="disponible" href="#parcours" {...copy.features.available} />
+        <FeatureCard size="large" status="bientot" {...copy.features.soon} />
+      </div>
+      <div class="grid">
+        <FeatureCard size="small" icon="users" status="disponible" href="#parcours" {...copy.features.available}>
+          <span class="feature-demo" slot="illustration"></span>
+        </FeatureCard>
+        <FeatureCard size="small" icon="clock" status="bientot" {...copy.features.soon}>
+          <span class="feature-demo" slot="illustration"></span>
+        </FeatureCard>
+        <FeatureCard icon="lock" status="masque" {...copy.features.hidden} />
+      </div>
+    </div>
+    <p class="example-note oc-small">{copy.features.hiddenNote}</p>
+  </Section>
+
+  <Section title={headings.audience} tone="soft">
+    <AudienceToggle id="exemple-profil">
+      <div slot="patient" class="stack">
+        <h3 class="oc-h3">{copy.audience.patient.title}</h3>
+        <p class="oc-body">{copy.audience.patient.text}</p>
+      </div>
+      <div slot="doctor" class="stack">
+        <h3 class="oc-h3">{copy.audience.doctor.title}</h3>
+        <p class="oc-body">{copy.audience.doctor.text}</p>
+      </div>
+    </AudienceToggle>
+  </Section>
+
+  <Section title={headings.step}>
+    <ol class="grid" role="list">
+      {copy.steps.map((step) => <Step {...step} />)}
+    </ol>
+  </Section>
+
+  <Section id="parcours" title={headings.timeline} tone="soft">
+    <Timeline label={headings.timeline} items={copy.steps} activeIndex={1} />
+  </Section>
+
+  <Section title={headings.device}>
+    <div class="grid devices">
+      <DeviceFrame kind="phone" label={copy.devices.phone} />
+      <DeviceFrame kind="laptop" label={copy.devices.laptop}>
+        <p class="screen-demo oc-small">{copy.devices.screen}</p>
+      </DeviceFrame>
+    </div>
+  </Section>
+
+  <Section title={headings.accordion} tone="soft">
+    <div class="stack">
+      <p class="oc-body">{copy.accordion.single}</p>
+      <Accordion id="accordeon-simple" items={copy.accordion.items} />
+      <p class="oc-body">{copy.accordion.multiple}</p>
+      <Accordion id="accordeon-multiple" items={copy.accordion.items} multiple />
+    </div>
+  </Section>
+
+  <Section title={headings.field}>
+    <div class="grid">
+      <Field id="prenom" name="prenom" label={forms.name} placeholder={forms.namePlaceholder} hint={forms.nameHint} />
+      <Field id="courriel" name="courriel" type="email" label={forms.email} error={forms.emailError} />
+      <Field id="telephone" name="telephone" type="tel" label={forms.tel} hint={forms.telHint} />
+      <Field id="champ-desactive" name="champ-desactive" label={forms.disabled} disabled />
+    </div>
+  </Section>
+
+  <Section title={headings.select} tone="soft">
+    <div class="grid">
+      <Select id="profil" name="profil" label={forms.profile} options={forms.options} value="amira" hint={forms.profileHint} />
+      <Select id="profil-erreur" name="profil-erreur" label={forms.profile} options={forms.options} placeholder={forms.profilePlaceholder} error={forms.profileError} />
+      <Select id="profil-desactive" name="profil-desactive" label={forms.disabled} options={forms.options} placeholder={forms.profilePlaceholder} disabled />
+    </div>
+  </Section>
+
+  <Section title={headings.textarea}>
+    <div class="grid">
+      <Textarea id="message" name="message" label={forms.message} hint={forms.messageHint} />
+      <Textarea id="message-erreur" name="message-erreur" label={forms.message} error={forms.messageError} />
+      <Textarea id="message-desactive" name="message-desactive" label={forms.disabled} disabled />
+    </div>
+  </Section>
+
+  <Section title={headings.checkbox} tone="soft">
+    <div class="grid">
+      <Checkbox id="consignes" name="consignes" label={forms.consent} hint={forms.consentHint} />
+      <Checkbox id="consignes-erreur" name="consignes-erreur" label={forms.consent} error={forms.consentError} />
+      <Checkbox id="consignes-desactive" name="consignes-desactive" label={forms.disabled} disabled />
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .intro-band {
+    background: var(--oc-color-action-soft);
+  }
+  .intro {
+    display: grid;
+    gap: var(--oc-space-16);
+    padding-block-start: var(--oc-section-gap);
+    padding-block-end: var(--oc-title-gap);
+  }
+  .container-demo {
+    padding-block: var(--oc-space-24);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-card);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--oc-space-16);
+  }
+  .band {
+    margin-block-start: var(--oc-space-24);
+    padding: var(--oc-space-24);
+    border-radius: var(--oc-radius-panel);
+    background: var(--oc-color-band);
+  }
+  .band :global(:focus-visible) {
+    outline-color: var(--oc-color-on-band);
+  }
+  .icons, .grid, .stack {
+    display: grid;
+    gap: var(--oc-space-24);
+  }
+  .icons {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-textarea-min)), 1fr));
+  }
+  .icons li {
+    display: flex;
+    align-items: center;
+    gap: var(--oc-space-8);
+    font-size: var(--oc-small-size);
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--oc-phone-max)), 1fr));
+  }
+  .devices {
+    align-items: start;
+  }
+  .screen-demo {
+    padding: var(--oc-space-16);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  .example-note {
+    margin-block-start: var(--oc-space-16);
+    color: var(--oc-color-text-secondary);
+  }
+  .feature-demo {
+    display: block;
+    inline-size: var(--oc-textarea-min);
+    block-size: var(--oc-tap-min);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+  }
+</style>

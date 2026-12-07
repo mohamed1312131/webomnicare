@@ -1,0 +1,29 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { legalNotice, legalPages } from '../content/legal';
+import SimplePage from '../layouts/SimplePage.astro';
+
+export function getStaticPaths() {
+  return legalPages.map(({ slug, ...page }) => ({ params: { legal: slug }, props: page }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { title, heading, description, lead, sections } = Astro.props;
+---
+
+<SimplePage {title} {description} {heading} lead={legalNotice} hideMobileCta>
+  {lead && <p class="oc-body">{lead}</p>}
+  {sections?.map(({ title, text }) => (
+    <section>
+      <h2 class="oc-h3">{title}</h2>
+      <p class="oc-body">{text}</p>
+    </section>
+  ))}
+</SimplePage>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--oc-space-8);
+  }
+</style>
