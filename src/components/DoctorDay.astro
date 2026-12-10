@@ -1,27 +1,25 @@
 ---
-import Button from './Button.astro';
-import Card from './Card.astro';
 import DoctorDevices from './DoctorDevices.astro';
 import Pill from './Pill.astro';
-import { illustrationLabel, journey, visible } from '../content/home';
+import { doctors } from '../content/doctors';
+import { journey, visible } from '../content/home';
 import { doctorScreens } from '../content/screens';
+import { doctorDayShots } from '../content/shots';
 import '../styles/doctor-journey.css';
 
-const { features, join, soon } = journey;
-const doctorDay = visible(features.day);
-const dayIllustration = illustrationLabel(features.dayTitle);
+const rows = visible(doctors.day);
 ---
 
 <div class="doctor-journey">
   <div class="split day" data-scene="doctor">
     <ol class="hours" role="list" data-scroll-track>
-      {doctorDay.map(({ time, title, text, status }) => (
+      {rows.map(({ time, title, text, status }) => (
         <li data-scroll-row>
           <time datetime={time} data-row-anchor>{time}</time>
           <div>
             <h3 class="oc-h3">{title}</h3>
             <p class="oc-small">{text}</p>
-            {status === 'bientot' && <Pill label={soon} tone="soft" />}
+            {status === 'bientot' && <Pill label={journey.soon} tone="soft" />}
           </div>
           <button type="button" data-row-jump aria-label={title} hidden />
         </li>
@@ -29,19 +27,13 @@ const dayIllustration = illustrationLabel(features.dayTitle);
     </ol>
     <div class="device-rail">
       <div class="device-zone">
-        <DoctorDevices label={dayIllustration} screens={doctorDay.map(({ screen }) => doctorScreens[screen])} />
+        <DoctorDevices
+          label={doctors.devicesLabel}
+          screens={rows.map(({ screen }) => doctorScreens[screen])}
+          web={rows.map(({ screen }) => doctorDayShots[screen]?.web)}
+          app={rows.map(({ screen }) => doctorDayShots[screen]?.app)}
+        />
       </div>
     </div>
   </div>
-  <ul class="doctor-cards" role="list">
-    {visible(features.doctor).map(({ title, status }, index) => (
-      <li data-reveal data-reveal-index={index < 5 ? index : 0}>
-        <Card>
-          <h3 class="oc-h3">{title}</h3>
-          {status === 'bientot' && <Pill label={soon} tone="soft" />}
-        </Card>
-      </li>
-    ))}
-  </ul>
-  <Button href="/medecins/rejoindre/">{join}</Button>
 </div>

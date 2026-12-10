@@ -1,4 +1,4 @@
-import type { DoctorScreenKey, PatientScreenKey, SituationScreenKey } from './screens';
+import type { PatientScreenKey, SituationScreenKey } from './screens';
 
 export const home = {
   title: 'OmniCare : médecin et rendez-vous en ligne en Tunisie',
@@ -54,13 +54,10 @@ interface JourneyCopy {
     eyebrow: string;
     patientTitle: string;
     doctorTitle: string;
-    dayTitle: string;
     patient: readonly (StepCopy & { id: string; bullets: readonly string[]; size: 'large' | 'small' })[];
     rail: { label: string; previous: string; next: string; more: string };
     // Home page: everyday situations. `features` = ids in `patient` whose details the panel lists.
     situations: readonly (StepCopy & { id: string; screen: SituationScreenKey; panel: PatientScreenKey; features: readonly string[] })[];
-    day: readonly (StepCopy & { time: string; screen: DoctorScreenKey })[];
-    doctor: readonly CardCopy[];
   };
   download: string;
   join: string;
@@ -191,7 +188,6 @@ export const journey: JourneyCopy = {
     eyebrow: "FONCTIONNALITÉS",
     patientTitle: "Toute votre santé, dans une seule application",
     doctorTitle: "Votre cabinet, plus simple chaque jour",
-    dayTitle: "Une journée avec OmniCare",
     patient: [
       {
         id: "feature-1",
@@ -342,104 +338,6 @@ export const journey: JourneyCopy = {
         screen: "accessLog",
         panel: "share",
         features: ["feature-7"],
-        status: "disponible"
-      }
-    ],
-    day: [
-      {
-        time: "07:45",
-        title: "Votre journée en un coup d'œil",
-        screen: "today",
-        text: "Sur votre téléphone : vos rendez-vous, vos demandes, vos imprévus.",
-        status: "disponible"
-      },
-      {
-        time: "08:00",
-        title: "Votre secrétaire prépare tout",
-        screen: "secretary",
-        text: "Elle gère l'agenda et l'accueil, avec les droits que vous choisissez.",
-        status: "disponible"
-      },
-      {
-        time: "09:00",
-        title: "Les patients arrivent",
-        screen: "waiting",
-        text: "Salle d'attente en file, en tableau ou en frise du jour.",
-        status: "disponible"
-      },
-      {
-        time: "10:00",
-        title: "Le dossier, avec l'accord du patient",
-        screen: "record",
-        text: "Accès par code QR, par code ou sur demande. Lecture seule, protégée.",
-        status: "disponible"
-      },
-      {
-        time: "10:15",
-        title: "Consultation en quelques minutes",
-        screen: "consultation",
-        text: "Médicaments de la liste officielle, analyses avec codes officiels, vos favoris.",
-        status: "disponible"
-      },
-      {
-        time: "10:30",
-        title: "Ordonnance prête",
-        screen: "prescription",
-        text: "Votre modèle ou le modèle OmniCare, avec code QR de vérification.",
-        status: "disponible"
-      },
-      {
-        time: "12:30",
-        title: "Une urgence près de vous",
-        screen: "urgent",
-        text: "Acceptez une demande urgente au cabinet ou à domicile.",
-        status: "disponible"
-      },
-      {
-        time: "14:00",
-        title: "Un imprévu ?",
-        screen: "delay",
-        text: "Retard ou absence : OmniCare vous aide à prévenir vos patients.",
-        status: "disponible"
-      },
-      {
-        time: "16:00",
-        title: "Les demandes arrivent",
-        screen: "requests",
-        text: "Accepter, proposer un autre créneau ou refuser, en un clic.",
-        status: "disponible"
-      },
-      {
-        time: "18:00",
-        title: "Votre activité",
-        screen: "activity",
-        text: "Vos patients, vos consultations et vos honoraires, en clair.",
-        status: "disponible"
-      }
-    ],
-    doctor: [
-      {
-        title: "Patients OmniCare et externes",
-        status: "disponible"
-      },
-      {
-        title: "Agenda jour, semaine, mois",
-        status: "disponible"
-      },
-      {
-        title: "Profil public et visibilité",
-        status: "disponible"
-      },
-      {
-        title: "Modèles de documents",
-        status: "disponible"
-      },
-      {
-        title: "Notifications",
-        status: "disponible"
-      },
-      {
-        title: "Sécurité du compte",
         status: "disponible"
       }
     ]

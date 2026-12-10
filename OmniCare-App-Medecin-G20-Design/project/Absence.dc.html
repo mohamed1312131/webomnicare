@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ajouter une absence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+</style>
+</helmet>
+<div class="scr" style="background: #FFFFFF">
+<div class="top" style="border-bottom: 1px solid #E4E7EC">
+<a href="Agenda-Jour.dc.html" class="ic" aria-label="Fermer et revenir à l'agenda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+<h1 class="h1" style="font-size: 18px">{{title}}</h1>
+</div>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 20px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; line-height: 1.4">{{offlineText}}</div></sc-if>
+<div class="body" style="gap: 18px; background: #FFFFFF">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div aria-label="Chargement" role="status" style="display: flex; flex-direction: column; gap: 16px"><div style="height: 16px; width: 80%; border-radius: 8px; background: #E9EDEC"></div><div style="height: 52px; border-radius: 12px; background: #E9EDEC"></div><div style="height: 40px; width: 70%; border-radius: 12px; background: #E9EDEC"></div><div style="height: 72px; border-radius: 16px; background: #E9EDEC"></div><div style="height: 120px; border-radius: 20px; background: #E9EDEC"></div><span style="font-size: 14px; color: #475467; text-align: center">{{loadingText}}</span></div></sc-if>
+
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasNotice}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; background: {{noticeBg}}; border: 1px solid {{noticeBorder}}"><span style="font-size: 15px; font-weight: 700; color: {{noticeFg}}">{{noticeTitle}}</span><span style="font-size: 14px; color: #475467; line-height: 1.5">{{noticeText}}</span><sc-if value="{{noticeHasAction}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="height: 40px; font-size: 14px; align-self: flex-start; margin-top: 6px" onClick="{{noticeAction}}">{{noticeActionLabel}}</button></sc-if></div></sc-if>
+
+<p style="margin: 0; font-size: 15px; color: #475467; line-height: 1.5">Pour un congé ou une formation : les patients ne pourront pas réserver ces jours-là. Les rendez-vous déjà pris ne sont jamais annulés sans votre choix.</p>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="fld">Du<button onClick="{{openFrom}}" aria-label="Changer : Du" style="display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 12px; border: 1px solid #7D8B86; border-radius: 12px; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #1D2939; text-align: left; box-sizing: border-box">{{fromLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
+<div class="fld">Au (inclus)<button onClick="{{openTo}}" aria-label="Changer : Au (inclus)" style="display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 12px; border: 1px solid #7D8B86; border-radius: 12px; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #1D2939; text-align: left; box-sizing: border-box">{{toLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #475467">Raison (visible par vous seul)</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><button class="chip {{r.cls}}" style="height: 40px" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
+</div>
+
+<label class="fld">Lieu<select class="inp"><option>Tous mes lieux</option><option>Cabinet El Menzah</option><option>Clinique Les Jasmins</option></select></label>
+
+<div style="border-radius: 16px; background: #F7F9F8; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 700">{{rangeText}}</span>
+<span style="font-size: 14px; color: #475467">{{daysText}}</span>
+</div>
+
+<sc-if value="{{hasConflicts}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">{{conflictTitle}}</h2><span style="font-size: 14px; color: #475467">Choisissez pour chacun.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button class="btn bs" style="height: 40px; font-size: 13px" onClick="{{keepAll}}">Tout garder</button>
+<button class="btn bs" style="height: 40px; font-size: 13px; color: #B91C1C" onClick="{{cancelAll}}">Tout annuler</button>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<span style="font-size: 13px; font-weight: 700; color: #475467; padding-top: 4px">{{g.day}}</span>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{g.items}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px 10px 16px; border-top: {{c.borderTop}}; background: {{c.bg}}">
+<span style="width: 46px; font-size: 15px; font-weight: 700; color: #176B5B">{{c.time}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: {{c.stateColor}}; font-weight: 600">{{c.stateText}}</span></span>
+<div role="radiogroup" aria-label="{{c.aria}}" style="display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: #F2F4F7">
+<button role="radio" aria-checked="{{c.keepSel}}" onClick="{{c.keep}}" style="height: 36px; padding: 0 10px; border: none; border-radius: 8px; background: {{c.keepBg}}; color: {{c.keepFg}}; font-size: 13px; font-weight: 700">Garder</button>
+<button role="radio" aria-checked="{{c.cancelSel}}" onClick="{{c.cancel}}" style="height: 36px; padding: 0 10px; border: none; border-radius: 8px; background: {{c.cancelBg}}; color: {{c.cancelFg}}; font-size: 13px; font-weight: 700">Annuler</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 14px; color: #92400E; font-weight: 600">{{missingText}}</span></sc-if>
+<button class="btn bp" style="height: 52px; background: {{ctaBg}}" disabled="{{ctaDisabled}}" onClick="{{confirm}}">{{ctaLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 12px 0 4px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Absence ajoutée</h2>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{doneText}}</span>
+</div>
+<sc-if value="{{hasNotify}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Patients prévenus</h2><span style="font-size: 14px; color: #475467; line-height: 1.5">Les patients OmniCare reçoivent une notification. Les patients externes sont informés par votre secrétariat.</span></div>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{notify}}" as="n" hint-placeholder-count="1">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-top: {{n.border}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{n.name}}</span><span style="font-size: 13px; color: #475467">{{n.when}} · annulé</span></span>
+<span class="pill {{n.tagCls}}">{{n.tag}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<a href="Agenda-Jour.dc.html" class="btn bp" style="height: 52px">Retour à l'agenda</a>
+<button class="btn bq" onClick="{{undo}}">Supprimer cette absence</button>
+</sc-if>
+
+</div>
+<sc-if value="{{pickOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{pickClose}}"></button>
+<section class="sheet" role="dialog" aria-label="{{pickTitle}}" style="gap: 12px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 20px; font-weight: 700">{{pickTitle}}</h2><button class="ic" style="border: 0" aria-label="Fermer" onClick="{{pickClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 136px; height: 52px; border-radius: 14px; background: #EEF9F5"></div>
+<div style="position: relative; display: grid; grid-template-columns: 1fr 1.5fr 1fr">
+<sc-for list="{{pickCols}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="height: 32px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #667085">{{c.head}}</span>
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="5"><button onClick="{{i.pick}}" aria-label="{{i.aria}}" style="height: 52px; width: 100%; border: 0; background: none; font-family: inherit; font-size: {{i.size}}; font-weight: {{i.weight}}; color: {{i.color}}">{{i.label}}</button></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<span role="status" style="text-align: center; font-size: 15px; font-weight: 600; color: {{pickHintColor}}">{{pickHint}}</span>
+<button class="btn bp" style="height: 52px; background: {{pickBtnBg}}" disabled="{{pickBad}}" onClick="{{pickOk}}">Valider</button>
+</section>
+</sc-if>
+<sc-if value="{{errSheet}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{errClose}}"></button>
+<section class="sheet" role="alertdialog" aria-label="{{errTitle}}">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<span style="width: 48px; height: 48px; border-radius: 24px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+<h2 class="h2" style="font-size: 18px">{{errTitle}}</h2>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5">{{errText}}</p>
+<span style="font-size: 13px; color: #667085">Référence pour le support : B4C2-17</span>
+<button class="btn bp" onClick="{{errRetry}}">Réessayer</button>
+<button class="btn bq" onClick="{{errClose}}">Fermer</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["formulaire","fait"],"default":"formulaire"},"etat":{"editor":"enum","options":["normal","chargement","envoi","erreur","hors-connexion","conflit","chevauche"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const done = (p.step ?? 'formulaire') === 'fait';
+this.state = { pick: null, from: { d: 27, m: 10, y: 2026 }, to: { d: 28, m: 10, y: 2026 }, reason: 'Congé', choice: done ? { a: 'cancel', b: 'cancel', c: 'keep' } : {}, done, notified: {}, etat: p.etat ?? 'normal', errOpen: (p.etat ?? 'normal') === 'erreur' };
+}
+renderVals() {
+const s = this.state;
+const WD = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const mk = (o) => new Date(o.y, o.m, o.d);
+const fmt = (o) => WD[mk(o).getDay()] + ' ' + o.d + ' ' + MO[o.m];
+const sf = (o) => WD[mk(o).getDay()] + ' ' + o.d + ' ' + MOS[o.m];
+const TODAY = { d: 26, m: 10, y: 2026 };
+const diff = (o) => Math.round((mk(o) - mk(TODAY)) / 86400000);
+const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+const pk = s.pick;
+let pickCols = [], pickHint = '', pickBad = false;
+if (pk) {
+const upd = (ch) => () => { const n = { ...pk, ...ch }; n.d = Math.min(n.d, dim(n.y, n.m)); this.setState({ pick: n }); };
+const col = (val, min, max, lab, key) => [-2, -1, 0, 1, 2].map((k) => { const v = val + k; const ok = v >= min && v <= max; const a = Math.abs(k);
+return { label: ok ? lab(v) : '', size: a === 0 ? '26px' : (a === 1 ? '20px' : '15px'), weight: a === 0 ? 800 : 500, color: a === 0 ? '#1D2939' : (a === 1 ? '#475467' : '#98A2B3'), pick: ok && k ? upd({ [key]: v }) : () => {}, aria: ok ? lab(v) : 'vide' }; });
+pickCols = [{ head: 'Jour', items: col(pk.d, 1, dim(pk.y, pk.m), (v) => String(v), 'd') }, { head: 'Mois', items: col(pk.m, 0, 11, (v) => MO[v], 'm') }, { head: 'Année', items: col(pk.y, 2026, 2027, (v) => String(v), 'y') }];
+const df = diff(pk);
+pickBad = df < 0;
+pickHint = df < 0 ? 'Date passée : choisissez aujourd’hui ou plus tard' : (df === 0 ? 'Aujourd’hui · ' + fmt(pk) : (df === 1 ? 'Demain · ' + fmt(pk) : fmt(pk) + ' · dans ' + df + ' jours'));
+}
+const pickVals = { pickOpen: !!pk, pickCols, pickHint, pickBad: pickBad ? 'true' : 'false', pickHintColor: pickBad ? '#B91C1C' : '#176B5B', pickBtnBg: pickBad ? '#D0D5DD' : '#0F826D', pickClose: () => this.setState({ pick: null }) };
+
+const DL = { 27: 'Vendredi 27 nov.', 28: 'Samedi 28 nov.', 30: 'Lundi 30 nov.', 1: 'Mardi 1 déc.', 2: 'Mercredi 2 déc.' };
+const DOBJ = { 27: { d: 27, m: 10, y: 2026 }, 28: { d: 28, m: 10, y: 2026 }, 30: { d: 30, m: 10, y: 2026 }, 1: { d: 1, m: 11, y: 2026 }, 2: { d: 2, m: 11, y: 2026 } };
+const dd = (k) => diff(DOBJ[k]);
+const et = s.etat;
+const APPTS = [{ id: 'a', day: 27, time: '09:00', name: 'Fares Riahi' }, { id: 'b', day: 27, time: '10:00', name: 'Salma Dridi' }, { id: 'c', day: 28, time: '15:00', name: 'Faten Mejri', ext: true }, { id: 'd', day: 30, time: '11:00', name: 'Hedi Trabelsi' }, { id: 'e', day: 1, time: '09:30', name: 'Rim Ben Ali' }].concat(et === 'conflit' ? [{ id: 'f', day: 28, time: '11:00', name: 'Hana Ben Youssef' }] : []);
+const bad = diff(s.to) < diff(s.from) || diff(s.from) < 0;
+const inRange = bad ? [] : APPTS.filter((a) => dd(a.day) >= diff(s.from) && dd(a.day) <= diff(s.to));
+const set = (id, v) => () => this.setState({ choice: { ...s.choice, [id]: v } });
+const days = [];
+inRange.forEach((a) => { if (!days.includes(a.day)) days.push(a.day); });
+const undecided = inRange.filter((a) => !s.choice[a.id]).length;
+const cancelled = inRange.filter((a) => s.choice[a.id] === 'cancel');
+const nDays = bad ? 0 : diff(s.to) - diff(s.from) + 1;
+const all = (v) => () => { const c = { ...s.choice }; inRange.forEach((a) => { c[a.id] = v; }); this.setState({ choice: c }); };
+const item = (a, i) => { const c = s.choice[a.id]; return { time: a.time, name: a.name, aria: 'Rendez-vous du ' + DL[a.day] + ' à ' + a.time, borderTop: i ? '1px solid #F0F2F4' : '0', bg: c ? '#FFFFFF' : '#FFFBF4',
+stateText: c === 'keep' ? 'Gardé' : (c === 'cancel' ? 'Sera annulé · patient prévenu' : 'À choisir'), stateColor: c === 'cancel' ? '#B91C1C' : (c === 'keep' ? '#0F6F73' : '#92400E'),
+keepSel: c === 'keep' ? 'true' : 'false', cancelSel: c === 'cancel' ? 'true' : 'false',
+keepBg: c === 'keep' ? '#FFFFFF' : 'transparent', keepFg: c === 'keep' ? '#0F6F73' : '#475467',
+cancelBg: c === 'cancel' ? '#FFFFFF' : 'transparent', cancelFg: c === 'cancel' ? '#B91C1C' : '#475467',
+keep: set(a.id, 'keep'), cancel: set(a.id, 'cancel') }; };
+return {
+title: s.done ? 'Absence ajoutée' : 'Ajouter une absence',
+isForm: !s.done && et !== 'chargement', isDone: s.done,
+fromLabel: sf(s.from), toLabel: sf(s.to), openFrom: () => this.setState({ pick: { ...s.from, t: 'from' } }), openTo: () => this.setState({ pick: { ...s.to, t: 'to' } }),
+...pickVals, pickTitle: pk ? (pk.t === 'from' ? 'Premier jour' : 'Dernier jour') : '', pickOk: () => { const o = { d: pk.d, m: pk.m, y: pk.y }; const ch = { [pk.t]: o, pick: null }; if (pk.t === 'from' && diff(o) > diff(s.to)) ch.to = o; if (pk.t === 'to' && diff(o) < diff(s.from)) ch.from = o; this.setState(ch); },
+reasons: ['Congé', 'Formation', 'Autre'].map((r) => ({ label: r, cls: s.reason === r ? 'on' : '', pick: () => this.setState({ reason: r }) })),
+rangeText: bad ? 'Dates à corriger' : (nDays === 1 ? sf(s.from) : 'Du ' + sf(s.from).toLowerCase() + ' au ' + sf(s.to).toLowerCase()),
+daysText: bad ? (diff(s.from) < 0 ? 'Le premier jour ne peut pas être passé.' : 'La date de fin doit être après la date de début.') : nDays + (nDays > 1 ? ' jours' : ' jour') + ' · toute la journée · aucune nouvelle réservation',
+hasConflicts: inRange.length > 0,
+conflictTitle: inRange.length + ' rendez-vous déjà pris',
+groups: days.map((d) => ({ day: DL[d], items: inRange.filter((a) => a.day === d).map(item) })),
+keepAll: all('keep'), cancelAll: all('cancel'),
+missing: undecided > 0, missingText: 'Choisissez « Garder » ou « Annuler » pour ' + undecided + ' rendez-vous.',
+ctaDisabled: undecided > 0 || bad || et === 'envoi' || et === 'hors-connexion' || et === 'chevauche', ctaBg: et === 'envoi' ? '#5FA897' : ((undecided > 0 || bad || et === 'hors-connexion' || et === 'chevauche') ? '#D0D5DD' : '#0F826D'),
+ctaLabel: et === 'envoi' ? 'Enregistrement…' : 'Ajouter l’absence',
+confirm: () => et === 'erreur' ? this.setState({ errOpen: true }) : this.setState({ done: true }),
+offline: et === 'hors-connexion', offlineText: 'Hors connexion · vous pourrez ajouter l’absence au retour du réseau', loading: et === 'chargement', loadingText: 'Chargement de vos rendez-vous…',
+hasNotice: et === 'conflit' || et === 'chevauche', noticeBg: et === 'conflit' ? '#FFF4E5' : '#FDECEC', noticeBorder: et === 'conflit' ? '#F8DDB4' : '#E8A3A3', noticeFg: et === 'conflit' ? '#92400E' : '#B91C1C',
+noticeTitle: et === 'conflit' ? 'Un rendez-vous vient d’être pris' : 'Une absence existe déjà sur ces dates',
+noticeText: et === 'conflit' ? 'Hana Ben Youssef a réservé samedi 28 nov. à 11:00 pendant que vous remplissiez. Choisissez pour elle aussi.' : 'Vous êtes déjà absent le samedi 28 nov. Choisissez d’autres dates ou modifiez l’absence existante.',
+noticeHasAction: et === 'chevauche', noticeActionLabel: 'Seulement le vendredi 27', noticeAction: () => this.setState({ to: { d: 27, m: 10, y: 2026 }, etat: 'normal' }),
+errSheet: et === 'erreur' && s.errOpen, errTitle: 'L’absence n’a pas été ajoutée', errText: 'Rien n’a changé : vos rendez-vous et vos horaires sont intacts. Réessayez dans un instant.',
+errClose: () => this.setState({ errOpen: false }), errRetry: () => this.setState({ errOpen: false, etat: 'normal', done: true }),
+doneText: (nDays === 1 ? sf(s.from) : 'Du ' + sf(s.from).toLowerCase() + ' au ' + sf(s.to).toLowerCase()) + ' · ' + s.reason + '.' + (cancelled.length ? ' ' + cancelled.length + ' rendez-vous annulés, patients prévenus.' : ''),
+hasNotify: cancelled.length > 0,
+notify: cancelled.map((a, i) => ({ name: a.name, when: DL[a.day] + ' ' + a.time, tag: a.ext ? 'Externe · secrétariat' : 'Notification envoyée', tagCls: a.ext ? 'neu' : 'pos', border: i ? '1px solid #F0F2F4' : '0', done: !!s.notified[a.id], toggle: () => this.setState({ notified: { ...s.notified, [a.id]: !s.notified[a.id] } }) })),
+undo: () => this.setState({ done: false })
+};
+}
+}
+</script>
+</body>
+</html>

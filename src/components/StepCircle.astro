@@ -3,6 +3,13 @@ import { journey, visible } from '../content/home';
 import Icon from './Icon.astro';
 import PhoneScreen from './PhoneScreen.astro';
 import { patientScreens } from '../content/screens';
+import type { AppShot } from '../content/shots';
+import type { PatientScreenKey } from '../content/screens';
+
+// `shots`: captures of the real app by screen key (patient page). Without one, the step
+// keeps its drawing.
+interface Props { shots?: Partial<Record<PatientScreenKey, AppShot>>; }
+const { shots = {} } = Astro.props;
 const chapters = visible(journey.process.chapters);
 const icons = ['lock', 'stethoscope', 'heart-pulse'] as const;
 ---
@@ -46,7 +53,7 @@ const icons = ['lock', 'stethoscope', 'heart-pulse'] as const;
             <div class="chapter-phones">
               {visible(steps).map((step, stepIndex) => (
                 <div class="chapter-phone" data-circle-phone={`${index}-${stepIndex}`}>
-                  <PhoneScreen screens={[patientScreens[step.screen]]} />
+                  <PhoneScreen screens={[patientScreens[step.screen]]} shot={shots[step.screen]} />
                   <p class="phone-caption" aria-hidden="true"><span>0{stepIndex + 1}</span> {step.title}</p>
                 </div>
               ))}

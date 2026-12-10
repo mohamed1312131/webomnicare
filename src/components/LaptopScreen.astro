@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import AppScreen from './AppScreen.astro';
+import type { Screen } from '../content/screens';
+import type { AppShot } from '../content/shots';
+
+// A laptop frame for the web dashboard. Each view is a capture of the real dashboard (`shots`,
+// sample data only) or, where a capture is missing, the illustrated screen of the same index.
+// With several views, the first one shows in static mode and the motion script crossfades
+// them ([data-device-screen]).
+interface Props {
+  screens?: readonly Screen[];
+  shots?: readonly (AppShot | undefined)[];
+  // `feature` = the larger laptop of the feature sections.
+  size?: 'default' | 'feature';
+}
+const { screens = [], shots = [], size = 'default' } = Astro.props;
+const count = Math.max(screens.length, shots.length);
+const views = Array.from({ length: count }, (_, index) => ({ shot: shots[index], screen: screens[index] }));
+const sizes = size === 'feature' ? '(min-width: 1024px) 720px, 92vw' : '(min-width: 1024px) 640px, 92vw';
+---
+
+<div class="laptop-wrap" data-size={size}>
+  <span class="visually-hidden">{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
+  <div class="lid" aria-hidden="true">
+    <div class="glass">
+      {views.map(({ shot, screen }) => (
+        <div class="view" data-device-screen>
+          {shot
+            ? <Image class="shot" src={shot.src} alt="" format="webp" quality={86} loading="lazy" decoding="async"
+                widths={[480, 720, 960, 1280, 1440]} {sizes} />
+            : screen && <AppScreen {screen} wide />}
+        </div>
+      ))}
+    </div>
+  </div>
+  <span class="base" aria-hidden="true"></span>
+</div>
+
+<style>
+  /* position: relative keeps the hidden description inside the frame, so it cannot widen the page. */
+  .laptop-wrap { position: relative; container-type: inline-size; display: grid; inline-size: 100%; max-inline-size: var(--oc-laptop-max); padding-inline: var(--oc-space-20); }
+  .laptop-wrap[data-size='feature'] { max-inline-size: var(--oc-doctor-devices-max); }
+  .visually-hidden { position: absolute; inline-size: var(--oc-border-width); block-size: var(--oc-border-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lid { aspect-ratio: var(--oc-laptop-ratio); padding: var(--oc-space-8); border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: var(--oc-radius-card); background: var(--oc-color-surface); box-shadow: var(--oc-shadow-float); }
+  .glass { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); block-size: 100%; overflow: hidden; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-field); font-size: var(--oc-laptop-unit); }
+  .view { grid-area: 1 / 1; min-block-size: 0; background: var(--oc-color-surface); }
+  .view ~ .view { display: none; }
+  :global(html[data-motion] [data-scene='doctor']) .view ~ .view { display: block; }
+  /* A capture is taken at the glass's own ratio, so it fills it edge to edge. */
+  .shot { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top left; }
+  .base { block-size: var(--oc-space-12); margin-inline: calc(-1 * var(--oc-space-20)); margin-block-start: calc(-1 * var(--oc-space-8)); border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: var(--oc-space-4) var(--oc-space-4) var(--oc-radius-field) var(--oc-radius-field); background: var(--oc-color-surface); }
+</style>

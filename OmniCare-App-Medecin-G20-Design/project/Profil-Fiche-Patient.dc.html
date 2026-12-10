@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ma fiche patient</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr" style="background: #F3F5F8"><div class="top"><a class="ic" aria-label="Retour" href="Profil.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800">Ma fiche patient</span><sc-if value="{{hasSub}}" hint-placeholder-val="{{ false }}"><span class="muted">Ce que voient les patients dans l’app</span></sc-if></div></div><div class="body scrl" style="padding: 16px 16px 40px; gap: 12px"><sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Chargement" style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{skel}}" as="k" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: #FFF; border: 1px solid #EEF0F3"><div style="width: 36px; height: 36px; border-radius: 10px; background: #E9EDEC; flex: none"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="height: 12px; width: {{k.w}}; border-radius: 6px; background: #E9EDEC"></div><div style="height: 10px; width: 40%; border-radius: 5px; background: #F0F2F4"></div></div></div></sc-for></div></sc-if><sc-if value="{{fullErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; border-radius: 20px; background: #FFF; border: 1px solid #E4E7EC; text-align: center"><span style="width: 52px; height: 52px; border-radius: 16px; background: #FDECEC; color: #B42318; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></svg></span><span style="font-size: 17px; font-weight: 800">{{errTitle}}</span><span class="muted" style="line-height: 1.45">{{errText}}</span><button class="btn bp" style="align-self: stretch" onClick="{{retry}}" aria-busy="{{retryBusy}}"><sc-if value="{{retrying}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span>Chargement…</sc-if><sc-if value="{{notRetrying}}" hint-placeholder-val="{{ true }}">Réessayer</sc-if></button><a href="Profil-Contact.dc.html" class="btn bq" style="align-self: stretch">Contacter le support</a><span class="hint">Référence pour le support : {{ref}}</span></div></sc-if><sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><sc-if value="{{nv}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #FFF8EB; border: 1px solid #F8DDA9"><span style="font-size: 15px; font-weight: 800; color: #7A2E0E">Les patients ne voient pas encore cette fiche</span><span style="font-size: 13px; color: #7A4A12; line-height: 1.45">Il manque vos horaires et votre tarif. Voici comment elle apparaîtra.</span></div></sc-if><div style="display: flex; align-items: center; gap: 8px; padding: 0 4px"><span class="pill neu"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Aperçu</span><span class="hint">Les boutons sont inactifs ici.</span></div><div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 22px; background: #FFF; border: 1px solid #E4E7EC; box-shadow: 0 6px 18px rgba(16,24,40,.06)"><div style="display: flex; gap: 14px; align-items: center"><span class="av" style="width: 64px; height: 64px; border-radius: 32px; font-size: 21px">SB</span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 19px; font-weight: 800">Dr Sami Ben Salem</span><span style="font-size: 14px; font-weight: 700; color: #0F6F73">Médecine générale</span><span class="muted">15 ans d’expérience</span></span></div><div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="pill neu">Arabe</span><span class="pill neu">Français</span></div><span style="font-size: 14px; line-height: 1.5; color: #344054">Médecin généraliste à El Menzah depuis 2011. Suivi des maladies chroniques, bilans de santé et vaccination des adultes et des enfants.</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>Cabinet El Menzah · 12 rue Exemple, El Menzah 6, Ariana</span><span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>{{feeLine}}</span><span style="display: flex; gap: 10px; align-items: center; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg>{{hoursLine}}</span></div><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px; border-top: 1px solid #F0F2F4"><span style="font-size: 13px; font-weight: 800; color: #475467; padding-top: 8px">Formation</span><span class="hint">Doctorat en médecine · Faculté de médecine de Tunis · 2009</span><span class="hint">Diplôme de médecine du sport · Faculté de médecine de Sousse · 2013</span></div><button class="btn bp" disabled="disabled" aria-disabled="true" style="opacity: .55">{{bookLabel}}</button></div><span style="padding: 6px 4px 0; font-size: 12px; font-weight: 800; letter-spacing: .6px; color: #667085">QUELQUE CHOSE À CORRIGER ?</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="more" href="Profil-Public.dc.html">Profil public</a><a class="more" href="Profil-Cabinet.dc.html">Cabinet</a><a class="more" href="{{feeHref}}">Tarif</a><a class="more" href="{{hoursHref}}">Horaires</a></div></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etat": {"editor": "enum", "options": ["visible", "pas-visible", "chargement", "erreur"], "default": "visible"}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { e: p.etat ?? 'visible', loaded: false, retrying: false }; }
+renderVals() {
+const s = this.state, e = s.e, nv = e === 'pas-visible';
+const loading = e === 'chargement' && !s.loaded, fullErr = e === 'erreur' && !s.loaded;
+return { subtitle: 'Ce que voient les patients dans l’app', hasSub: true, nv,
+loading, skel: ['70%', '55%', '62%', '48%', '66%'].map((w) => ({ w })), fullErr, ready: !loading && !fullErr,
+errTitle: 'Impossible d’afficher l’aperçu', errText: 'Votre fiche n’a pas changé pour les patients. Réessayez.', ref: 'PRF-8N2C',
+retry: () => { this.setState({ retrying: true }); setTimeout(() => this.setState({ retrying: false, loaded: true }), 900); }, retrying: s.retrying, notRetrying: !s.retrying, retryBusy: s.retrying ? 'true' : 'false',
+feeLine: nv ? 'Tarif non indiqué' : 'Consultation : 40 DT', hoursLine: nv ? 'Horaires non indiqués' : 'Lun–ven 08:30–12:30, 14:00–18:00 · sam. 08:30–13:00',
+bookLabel: nv ? 'Réservation indisponible' : 'Prendre rendez-vous',
+feeHref: nv ? 'Profil-Tarif-Vide.dc.html' : 'Profil-Tarif.dc.html', hoursHref: nv ? 'Profil-Horaires-Vide.dc.html' : 'Profil-Horaires.dc.html' };
+}
+}
+</script>
+</body>
+</html>

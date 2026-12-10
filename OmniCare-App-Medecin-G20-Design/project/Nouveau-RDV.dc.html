@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nouveau rendez-vous</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+</style>
+</helmet>
+<div class="scr">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Agenda" variant="jour" hint-size="390px,844px"></dc-import></div>
+<a href="Agenda-Jour.dc.html" class="sheetbg" aria-label="Fermer"></a>
+<section class="sheet" role="dialog" aria-label="Nouveau rendez-vous" style="height: 92%; max-height: none; gap: 14px; padding-bottom: 20px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+<div style="display: flex; align-items: center; gap: 8px; flex: none">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}"><button class="ic" style="border: 0" aria-label="Retour" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></sc-if>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 800">{{title}}</span><sc-if value="{{hasStepText}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #667085">{{stepText}}</span></sc-if></span>
+<a href="Agenda-Jour.dc.html" class="ic" style="border: 0" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+</div>
+<sc-if value="{{hasProgress}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: none"><sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><span style="height: 4px; border-radius: 2px; background: {{b.bg}}"></span></sc-for></div></sc-if>
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; flex: none">Hors connexion · vous pourrez confirmer au retour du réseau</div></sc-if>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px">
+<div style="display: contents">
+
+<sc-if value="{{isPatient}}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #7D8B86; border-radius: 12px; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input aria-label="Rechercher un patient" placeholder="Nom ou téléphone" value="{{q}}" onInput="{{setQ}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></label>
+<span style="font-size: 13px; font-weight: 700; color: #475467; flex: none">{{listLabel}}</span>
+<div class="card" style="overflow: hidden; flex: none">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 16px; box-sizing: border-box; border: 0; border-top: {{r.border}}; background: #FFFFFF; text-align: left; font-family: inherit">
+<span class="av" style="width: 40px; height: 40px; font-size: 13px">{{r.ini}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: #1D2939">{{r.name}}</span><span style="font-size: 13px; color: #475467">{{r.sub}}</span></span>
+<span class="pill {{r.tone}}">{{r.kind}}</span>
+</button>
+</sc-for>
+<sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}"><div style="padding: 16px; font-size: 14px; color: #475467">Aucun patient trouvé pour « {{q}} ».</div></sc-if>
+</div>
+<button class="btn bs" style="flex: none" onClick="{{goExterne}}">+ Nouveau patient externe</button>
+<span style="font-size: 13px; color: #667085; line-height: 1.5; flex: none">Patients OmniCare : ceux qui vous ont déjà consulté via l’application, trouvés par la recherche.</span>
+</sc-if>
+
+<sc-if value="{{isExterne}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14px; color: #475467; line-height: 1.5; flex: none">Pour un patient sans application. Il n’apparaît que chez vous. Tous les champs sont obligatoires.</span>
+<sc-if value="{{sumOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #FEF3F2; border: 1px solid #FECDCA; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span style="font-size: 14px; font-weight: 700; color: #912018">{{sumText}}</span></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: none; align-items: start">
+<label class="fld">Prénom<input class="inp" style="border-color: {{fnBorder}}; border-width: {{fnBw}}" aria-invalid="{{fnInv}}" aria-describedby="err-fn" autocomplete="off" value="{{fn}}" onInput="{{setFn}}" onBlur="{{blurFn}}" placeholder="Ex. Hedi"><sc-if value="{{eFnOn}}" hint-placeholder-val="{{ false }}"><span id="err-fn" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #B42318; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>{{eFn}}</span></sc-if></label>
+<label class="fld">Nom<input class="inp" style="border-color: {{lnBorder}}; border-width: {{lnBw}}" aria-invalid="{{lnInv}}" aria-describedby="err-ln" autocomplete="off" value="{{ln}}" onInput="{{setLn}}" onBlur="{{blurLn}}" placeholder="Ex. Trabelsi"><sc-if value="{{eLnOn}}" hint-placeholder-val="{{ false }}"><span id="err-ln" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #B42318; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>{{eLn}}</span></sc-if></label>
+</div>
+<div class="fld" style="flex: none">Date de naissance<button class="inp" aria-invalid="{{dobInv}}" aria-describedby="err-dob" onClick="{{openDob}}" style="display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; font-family: inherit; border-color: {{dobBorder}}; border-width: {{dobBw}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span style="flex: 1; color: {{dobColor}}; font-weight: {{dobWeight}}">{{dobText}}</span><span style="font-size: 13px; color: #176B5B; font-weight: 700">{{dobAge}}</span></button><sc-if value="{{eDobOn}}" hint-placeholder-val="{{ false }}"><span id="err-dob" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #B42318; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>{{eDob}}</span></sc-if></div>
+<div class="fld" style="flex: none" role="radiogroup" aria-label="Sexe" aria-describedby="err-sex">Sexe<div style="display: flex; gap: 8px"><button class="chip" role="radio" aria-checked="{{hOn}}" onClick="{{pickH}}" style="height: 44px; flex: 1; font-size: 15px; background: {{hBg}}; color: {{hFg}}; border-color: {{hBd}}">Homme</button><button class="chip" role="radio" aria-checked="{{fOn}}" onClick="{{pickF}}" style="height: 44px; flex: 1; font-size: 15px; background: {{fBg}}; color: {{fFg}}; border-color: {{fBd}}">Femme</button></div><sc-if value="{{eSexOn}}" hint-placeholder-val="{{ false }}"><span id="err-sex" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #B42318; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>{{eSex}}</span></sc-if></div>
+<label class="fld" style="flex: none">Téléphone<span class="inp" style="display: flex; align-items: center; gap: 10px; border-color: {{telBorder}}; border-width: {{telBw}}"><span style="font-weight: 700; color: #475467; padding-right: 10px; border-right: 1px solid #E4E7EC">+216</span><input inputmode="numeric" autocomplete="off" aria-label="Téléphone" aria-invalid="{{telInv}}" aria-describedby="err-tel" value="{{telText}}" onInput="{{setTel}}" onBlur="{{blurTel}}" placeholder="22 45 18 07" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none; letter-spacing: 0.5px"></span><sc-if value="{{eTelOn}}" hint-placeholder-val="{{ false }}"><span id="err-tel" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #B42318; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>{{eTel}}</span></sc-if><span style="font-size: 12px; color: #667085; font-weight: 500">Le secrétariat utilisera ce numéro pour le prévenir.</span></label>
+<sc-if value="{{dupe}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #FFF4E5; border: 1px solid #F8DDB4; flex: none">
+<span style="font-size: 15px; font-weight: 700; color: #92400E">Ce patient existe peut-être déjà</span>
+<span style="font-size: 14px; color: #475467; line-height: 1.5">{{dupeText}} Choisissez-le pour éviter un doublon.</span>
+<button class="btn bp" style="height: 44px" onClick="{{pickDupe}}">C’est lui, le choisir</button>
+<button class="btn bq" style="height: 40px" onClick="{{forceNew}}">Non, créer un nouveau patient</button>
+</div>
+</sc-if>
+<sc-if value="{{noDupe}}" hint-placeholder-val="{{ true }}"><button class="btn bp" style="height: 52px; flex: none" onClick="{{createExt}}">Continuer</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isType}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #F7F9F8; flex: none"><span class="av" style="width: 40px; height: 40px; font-size: 13px">{{pIni}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{pName}}</span><span style="font-size: 13px; color: #475467">{{pSub}}</span></span><span class="pill {{pTone}}">{{pKind}}</span></div>
+<span style="font-size: 13px; font-weight: 700; color: #475467; flex: none">Type de rendez-vous</span>
+<div class="card" style="overflow: hidden; flex: none">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px; box-sizing: border-box; border: 0; border-top: {{t.border}}; background: {{t.bg}}; text-align: left; font-family: inherit">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: #1D2939">{{t.label}}</span><span style="font-size: 13px; color: #475467">{{t.dur}}</span></span>
+<span style="width: 22px; height: 22px; border-radius: 11px; border: 2px solid {{t.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{t.dot}}"></span></span>
+</button>
+</sc-for>
+</div>
+<label class="fld" style="flex: none">Lieu<select class="inp"><option>Cabinet El Menzah</option><option>Clinique Les Jasmins</option></select></label>
+<button class="btn bp" style="height: 52px; flex: none" onClick="{{goCreneau}}">Choisir le jour et l’heure</button>
+</sc-if>
+
+<sc-if value="{{isCreneau}}" hint-placeholder-val="{{ false }}">
+<div class="fld" style="flex: none">Jour<button onClick="{{openDay}}" aria-label="Changer le jour" style="display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 16px; border: 1px solid #7D8B86; border-radius: 12px; background: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; color: #1D2939; text-align: left">{{dayLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
+<sc-if value="{{slotsLoading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Chargement des créneaux" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: none"><sc-for list="{{skel}}" as="k" hint-placeholder-count="6"><div style="height: 48px; border-radius: 12px; background: #E9EDEC"></div></sc-for></div></sc-if>
+<sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #F7F9F8; flex: none">
+<span style="font-size: 15px; font-weight: 700">Aucun créneau libre ce jour-là</span>
+<span style="font-size: 14px; color: #475467">Prochain créneau libre : lundi 30 novembre à 09:00.</span>
+<button class="btn bs" style="height: 44px" onClick="{{goNextFree}}">Choisir lundi 30 novembre</button>
+</div>
+</sc-if>
+<sc-if value="{{hasSlots}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{slotTaken}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F8DDB4; font-size: 14px; color: #92400E; font-weight: 600; line-height: 1.4; flex: none">Le créneau de {{takenSlot}} vient d’être pris par un autre patient. Choisissez-en un autre.</div></sc-if>
+<span style="font-size: 13px; font-weight: 700; color: #475467; flex: none">{{slotsLabel}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: none">
+<sc-for list="{{slots}}" as="t" hint-placeholder-count="6"><button class="chip {{t.cls}}" style="height: 48px; font-size: 15px; {{t.style}}" aria-pressed="{{t.pressed}}" disabled="{{t.dis}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<button class="btn bp" style="height: 52px; flex: none; background: {{slotBg}}" disabled="{{slotDis}}" onClick="{{goConfirm}}">Continuer</button>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow: hidden; flex: none">
+<sc-for list="{{summary}}" as="m" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; min-height: 52px; align-items: center; padding: 8px 16px; border-top: {{m.border}}"><span style="font-size: 14px; color: #475467">{{m.k}}</span><span style="font-size: 15px; font-weight: 700; text-align: right">{{m.v}}</span></div></sc-for>
+</div>
+<span style="font-size: 14px; color: #475467; line-height: 1.5; flex: none">{{notifText}}</span>
+<button class="btn bp" style="height: 52px; flex: none; background: {{confBg}}" disabled="{{confDis}}" onClick="{{confirm}}">{{confLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isFait}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px 0 8px; flex: none">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="font-size: 20px; font-weight: 700">Rendez-vous ajouté</span>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{doneText}}</span>
+</div>
+<a href="Agenda-Jour.dc.html" class="btn bp" style="flex: none">Voir dans l’agenda</a>
+<button class="btn bq" style="flex: none" onClick="{{again}}">Ajouter un autre rendez-vous</button>
+</sc-if>
+
+</div>
+</div>
+</section>
+
+<sc-if value="{{pickOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{pickClose}}"></button>
+<section class="sheet" role="dialog" aria-label="{{pickTitle}}" style="gap: 12px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 20px; font-weight: 700">{{pickTitle}}</h2><button class="ic" style="border: 0" aria-label="Fermer" onClick="{{pickClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 136px; height: 52px; border-radius: 14px; background: #EEF9F5"></div>
+<div style="position: relative; display: grid; grid-template-columns: 1fr 1.5fr 1fr">
+<sc-for list="{{pickCols}}" as="c" hint-placeholder-count="3">
+<div onWheel="{{c.wheel}}" style="display: flex; flex-direction: column; align-items: center">
+<span style="height: 32px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #667085">{{c.head}}</span>
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="5"><button onClick="{{i.pick}}" aria-label="{{i.aria}}" style="height: 52px; width: 100%; border: 0; background: none; font-family: inherit; font-size: {{i.size}}; font-weight: {{i.weight}}; color: {{i.color}}">{{i.label}}</button></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<span role="status" style="text-align: center; font-size: 15px; font-weight: 600; color: {{pickHintColor}}">{{pickHint}}</span>
+<button class="btn bp" style="height: 52px; background: {{pickBtnBg}}" disabled="{{pickBad}}" onClick="{{pickOk}}">Valider</button>
+</section>
+</sc-if>
+
+
+<sc-if value="{{errSheet}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" style="z-index: 7" aria-label="Fermer" onClick="{{errClose}}"></button>
+<section class="sheet" style="z-index: 8" role="alertdialog" aria-label="Le rendez-vous n'a pas été ajouté">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<h2 class="h2" style="font-size: 18px">Le rendez-vous n'a pas été ajouté</h2>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5">Rien n'a changé dans votre agenda. Réessayez dans un instant.</p>
+<span style="font-size: 13px; color: #667085">Référence pour le support : C9D1-40</span>
+<button class="btn bp" onClick="{{errRetry}}">Réessayer</button>
+<button class="btn bq" onClick="{{errClose}}">Fermer</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etape":{"editor":"enum","options":["patient","externe","type","creneau","confirmer","fait"],"default":"patient"},"etat":{"editor":"enum","options":["normal","doublon","formulaire-erreurs","chargement-creneaux","aucun-creneau","creneau-pris","erreur","hors-connexion"],"default":"normal"},"suivi":{"editor":"enum","options":["non","oui"],"default":"non"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const et = p.etat ?? 'normal';
+const st = p.etape ?? 'patient';
+const suivi = (p.suivi ?? 'non') === 'oui';
+const preset = (st !== 'patient' && st !== 'externe') || suivi ? 'sarra' : null;
+this.state = { step: suivi ? 'type' : st, etat: et, q: '', fn: et === 'doublon' ? 'Hedi' : (et === 'formulaire-erreurs' ? 'H3di' : ''), ln: et === 'doublon' ? 'Trabelsi' : '', dob: et === 'doublon' ? { d: 4, m: 1, y: 1965 } : null, sex: et === 'doublon' ? 'H' : null, tel: et === 'doublon' ? '22451807' : (et === 'formulaire-erreurs' ? '1234' : ''), tried: et === 'formulaire-erreurs' || et === 'doublon', touched: {}, dupeHit: et === 'doublon' ? 'hedi' : null, patient: preset, type: suivi ? 'suivi' : 'consult', date: { d: 26, m: 10, y: 2026 }, slot: st === 'confirmer' ? '15:30' : null, pick: null, taken: et === 'creneau-pris' && st !== 'creneau', takenSlot: et === 'creneau-pris' && st === 'creneau' ? '16:00' : null, errOpen: false, history: [], suivi };
+}
+renderVals() {
+const s = this.state;
+const WD = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const mk = (o) => new Date(o.y, o.m, o.d);
+const fmt = (o) => WD[mk(o).getDay()] + ' ' + o.d + ' ' + MO[o.m];
+const pad = (n) => String(n).padStart(2, '0');
+const fmtDob = (o) => pad(o.d) + '/' + pad(o.m + 1) + '/' + o.y;
+const TODAY = { d: 26, m: 10, y: 2026 };
+const diff = (o) => Math.round((mk(o) - mk(TODAY)) / 86400000);
+const ageOf = (o) => { let a = TODAY.y - o.y; if (TODAY.m < o.m || (TODAY.m === o.m && TODAY.d < o.d)) a -= 1; return a; };
+const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+const pk = s.pick;
+const dobMode = !!pk && pk.t === 'dob';
+let pickCols = [], pickHint = '', pickBad = false;
+if (pk) {
+const upd = (ch) => { const n = { ...pk, ...ch }; n.d = Math.min(n.d, dim(n.y, n.m)); this.setState({ pick: n }); };
+const yMin = dobMode ? 1900 : 2026, yMax = dobMode ? 2026 : 2027;
+const col = (val, min, max, lab, key) => [-2, -1, 0, 1, 2].map((k) => { const v = val + k; const ok = v >= min && v <= max; const a = Math.abs(k);
+return { label: ok ? lab(v) : '', size: a === 0 ? '26px' : (a === 1 ? '20px' : '15px'), weight: a === 0 ? 800 : 500, color: a === 0 ? '#1D2939' : (a === 1 ? '#475467' : '#98A2B3'), pick: ok && k ? () => upd({ [key]: v }) : () => {}, aria: ok ? lab(v) : 'vide' }; });
+const wheel = (val, min, max, key) => (e) => { if (e && e.preventDefault) e.preventDefault(); const st = e && e.deltaY > 0 ? 1 : -1; const v = Math.min(max, Math.max(min, val + st)); upd({ [key]: v }); };
+pickCols = [{ head: 'Jour', items: col(pk.d, 1, dim(pk.y, pk.m), (v) => String(v), 'd'), wheel: wheel(pk.d, 1, dim(pk.y, pk.m), 'd') }, { head: 'Mois', items: col(pk.m, 0, 11, (v) => MO[v], 'm'), wheel: wheel(pk.m, 0, 11, 'm') }, { head: 'Année', items: col(pk.y, yMin, yMax, (v) => String(v), 'y'), wheel: wheel(pk.y, yMin, yMax, 'y') }];
+const df = diff(pk);
+if (dobMode) { pickBad = df > 0 || ageOf(pk) > 120; pickHint = df > 0 ? 'La date ne peut pas être dans le futur' : (ageOf(pk) > 120 ? 'Vérifiez l’année' : (ageOf(pk) === 0 ? 'Moins d’un an' : ageOf(pk) + ' ans')); }
+else { pickBad = df < 0; pickHint = df < 0 ? 'Date passée : choisissez aujourd’hui ou plus tard' : (df === 0 ? 'Aujourd’hui · ' + fmt(pk) : (df === 1 ? 'Demain · ' + fmt(pk) : fmt(pk) + ' · dans ' + df + ' jours')); }
+}
+const pickVals = { pickOpen: !!pk, pickCols, pickHint, pickBad: pickBad ? 'true' : 'false', pickHintColor: pickBad ? '#B91C1C' : '#176B5B', pickBtnBg: pickBad ? '#D0D5DD' : '#0F826D', pickClose: () => this.setState({ pick: null }) };
+
+const PAT = [
+{ id: 'sarra', name: 'Sarra Gharbi', sub: '8 ans · 4 visites', kind: 'OmniCare', tone: 'pos', ini: 'SG', omni: true, tel: '98123456' },
+{ id: 'hedi', name: 'Hedi Trabelsi', sub: '61 ans · 22 45 •• 07', kind: 'Externe', tone: 'neu', ini: 'HT', omni: false, tel: '22451807' },
+{ id: 'amira', name: 'Amira Kefi', sub: '34 ans · 2 visites', kind: 'OmniCare', tone: 'pos', ini: 'AK', omni: true, tel: '55667788' },
+{ id: 'karim', name: 'Karim Zouari', sub: '52 ans · 20 11 •• 33', kind: 'Externe', tone: 'neu', ini: 'KZ', omni: false, tel: '20114433' },
+{ id: 'mohamed', name: 'Mohamed Jlassi', sub: '45 ans · 7 visites', kind: 'OmniCare', tone: 'pos', ini: 'MJ', omni: true, tel: '50998877' },
+{ id: 'ines', name: 'Inès Saidi', sub: '19 ans · 1 visite', kind: 'OmniCare', tone: 'pos', ini: 'IS', omni: true, tel: '29334455' },
+{ id: 'walid', name: 'Walid Hammami', sub: '47 ans · 24 00 •• 61', kind: 'Externe', tone: 'neu', ini: 'WH', omni: false, tel: '24009961' },
+{ id: 'nour', name: 'Nour Ayari', sub: '27 ans · 3 visites', kind: 'OmniCare', tone: 'pos', ini: 'NA', omni: true, tel: '93556677' },
+{ id: 'leila', name: 'Leila Ben Amor', sub: '58 ans · 9 visites', kind: 'OmniCare', tone: 'pos', ini: 'LB', omni: true, tel: '97221144' },
+{ id: 'fares', name: 'Fares Riahi', sub: '30 ans · 27 13 •• 90', kind: 'Externe', tone: 'neu', ini: 'FR', omni: false, tel: '27135590' },
+{ id: 'salma', name: 'Salma Dridi', sub: '27 ans · 5 visites', kind: 'OmniCare', tone: 'pos', ini: 'SD', omni: true, tel: '52778899' },
+{ id: 'hana', name: 'Hana Ben Youssef', sub: '29 ans · 1 visite', kind: 'OmniCare', tone: 'pos', ini: 'HB', omni: true, tel: '96443322' }];
+if (s.newExt) PAT.push(s.newExt);
+const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const q = norm(s.q.trim());
+const qd = s.q.replace(/\D/g, '');
+const res = q ? PAT.filter((x) => norm(x.name).split(' ').some((w) => w.startsWith(q)) || norm(x.name).includes(q) || (qd.length >= 2 && x.tel.includes(qd))) : PAT.slice(0, 5);
+const P = PAT.find((x) => x.id === s.patient) || PAT[0];
+const go = (step) => this.setState({ step, history: [...s.history, s.step] });
+const ORDER = ['patient', 'type', 'creneau', 'confirmer'];
+const idx = s.step === 'externe' ? 0 : ORDER.indexOf(s.step);
+const TY = [['consult', 'Consultation', '20 min'], ['suivi', 'Suivi', '15 min'], ['resultats', 'Lecture de résultats', '15 min']];
+const T = TY.find((t) => t[0] === s.type);
+const isToday = diff(s.date) === 0;
+const SL = isToday ? ['15:30', '16:00', '16:30', '17:00', '17:30'] : ['09:00', '09:30', '10:00', '10:30', '11:00', '14:00', '14:30', '15:00', '16:00'];
+const et = s.etat;
+const noSlots = et === 'aucun-creneau' && isToday;
+const blocked = et === 'hors-connexion';
+const NAME_RE = /^[\p{L}][\p{L}\s'’-]*$/u;
+const vName = (v, w) => { const t = v.trim(); if (!t) return 'Indiquez le ' + w + '.'; if (!NAME_RE.test(t)) return 'Le ' + w + ' ne doit contenir que des lettres.'; if (t.length < 2) return 'Le ' + w + ' doit avoir au moins 2 lettres.'; if (t.length > 40) return 'Le ' + w + ' est trop long (40 lettres maximum).'; return ''; };
+const vTel = (t) => { if (!t) return 'Indiquez le numéro de téléphone.'; if (t.length !== 8) return 'Le numéro doit avoir 8 chiffres (ex. 22 45 18 07).'; if (!'234579'.includes(t[0])) return 'Ce numéro ne semble pas tunisien.'; return ''; };
+const E = { Fn: vName(s.fn, 'prénom'), Ln: vName(s.ln, 'nom'), Dob: s.dob ? '' : 'Choisissez la date de naissance.', Sex: s.sex ? '' : 'Choisissez Homme ou Femme.', Tel: vTel(s.tel) };
+const show = (k) => !!E[k] && (s.tried || !!s.touched[k]);
+const nErr = Object.values(E).filter(Boolean).length;
+const extOk = nErr === 0;
+const dupe = s.step === 'externe' && !!s.dupeHit && !s.forced && !s.loadingExt;
+const DP = s.dupeHit ? PAT.find((x) => x.id === s.dupeHit) : null;
+const grp = (t) => t.replace(/(\d{2})(?=\d)/g, '$1 ');
+const fld = (k) => ({ b: show(k) ? '#B42318' : '#7D8B86', w: show(k) ? '2px' : '1px', inv: show(k) ? 'true' : 'false' });
+const fF = fld('Fn'), fL = fld('Ln'), fD = fld('Dob'), fT = fld('Tel');
+const sexV = (v) => ({ on: s.sex === v ? 'true' : 'false', bg: s.sex === v ? '#E7F6F1' : '#FFFFFF', fg: s.sex === v ? '#0F5F50' : '#1D2939', bd: s.sex === v ? '#0F826D' : (show('Sex') ? '#B42318' : '#98A2B3') });
+const sH = sexV('H'), sF = sexV('F');
+const touch = (k) => () => this.setState({ touched: { ...s.touched, [k]: true } });
+return {
+...pickVals, pickTitle: dobMode ? 'Date de naissance' : 'Jour', pickOk: () => dobMode ? this.setState({ dob: { d: pk.d, m: pk.m, y: pk.y }, pick: null, touched: { ...s.touched, dob: true } }) : this.setState({ date: { d: pk.d, m: pk.m, y: pk.y }, pick: null, slot: null, etat: et === 'aucun-creneau' ? 'normal' : et }),
+title: s.step === 'fait' ? 'C’est fait' : (s.suivi ? 'Prochain rendez-vous' : 'Nouveau rendez-vous'),
+hasStepText: s.step !== 'fait', stepText: s.step === 'externe' ? 'Étape 1 sur 4 · Nouveau patient externe' : 'Étape ' + (idx + 1) + ' sur 4 · ' + ['Patient', 'Type de rendez-vous', 'Jour et heure', 'Vérifier'][idx],
+hasProgress: s.step !== 'fait', bars: [0, 1, 2, 3].map((i) => ({ bg: i <= idx ? '#0F826D' : '#E4E7EC' })),
+hasBack: s.history.length > 0 && s.step !== 'fait', back: () => { const h = [...s.history]; const l = h.pop(); this.setState({ step: l, history: h }); },
+offline: blocked,
+isPatient: s.step === 'patient', isExterne: s.step === 'externe', isType: s.step === 'type', isCreneau: s.step === 'creneau', isConfirm: s.step === 'confirmer', isFait: s.step === 'fait',
+q: s.q, setQ: (e) => this.setState({ q: e.target.value }), listLabel: q ? (res.length + (res.length > 1 ? ' patients trouvés' : ' patient trouvé')) : 'Récents',
+results: res.map((r, i) => ({ ...r, border: i ? '1px solid #F0F2F4' : '0', pick: () => { this.setState({ patient: r.id }); go('type'); } })), noResult: !!q && res.length === 0,
+goExterne: () => go('externe'),
+fn: s.fn, ln: s.ln, setFn: (e) => this.setState({ fn: e.target.value, dupeHit: null, forced: false }), setLn: (e) => this.setState({ ln: e.target.value, dupeHit: null, forced: false }), blurFn: touch('Fn'), blurLn: touch('Ln'), blurTel: touch('Tel'),
+fnBorder: fF.b, fnBw: fF.w, fnInv: fF.inv, lnBorder: fL.b, lnBw: fL.w, lnInv: fL.inv, dobBorder: fD.b, dobBw: fD.w, dobInv: fD.inv, telBorder: fT.b, telBw: fT.w, telInv: fT.inv,
+eFn: E.Fn, eFnOn: show('Fn'), eLn: E.Ln, eLnOn: show('Ln'), eDob: E.Dob, eDobOn: show('Dob'), eSex: E.Sex, eSexOn: show('Sex'), eTel: E.Tel, eTelOn: show('Tel'),
+sumOn: s.tried && nErr > 0, sumText: nErr === 1 ? '1 champ à corriger' : nErr + ' champs à corriger',
+dobText: s.dob ? fmtDob(s.dob) : 'Choisir la date', dobAge: s.dob ? (ageOf(s.dob) === 0 ? 'moins d’un an' : ageOf(s.dob) + ' ans') : '', dobColor: s.dob ? '#1D2939' : '#667085', dobWeight: s.dob ? 600 : 400,
+openDob: () => { const b = s.dob || { d: 1, m: 0, y: 1990 }; this.setState({ pick: { t: 'dob', ...b } }); },
+hOn: sH.on, hBg: sH.bg, hFg: sH.fg, hBd: sH.bd, fOn: sF.on, fBg: sF.bg, fFg: sF.fg, fBd: sF.bd, pickH: () => this.setState({ sex: 'H' }), pickF: () => this.setState({ sex: 'F' }),
+telText: grp(s.tel), setTel: (e) => this.setState({ tel: e.target.value.replace(/\D/g, '').replace(/^216(?=\d{8})/, '').slice(0, 8), dupeHit: null, forced: false }),
+dupe, noDupe: !dupe, dupeText: DP ? DP.name + ' · ' + DP.sub.split(' · ')[0] + ' · même téléphone.' : '',
+createExt: () => { if (!extOk) { this.setState({ tried: true }); return; } const hit = PAT.find((x) => x.tel === s.tel && x.id !== 'new'); if (hit && !s.forced) { this.setState({ dupeHit: hit.id }); return; } const nm = s.fn.trim() + ' ' + s.ln.trim(); const ne = { id: 'new', name: nm, sub: ageOf(s.dob) + ' ans · ' + grp(s.tel).slice(0, 5) + ' •• ' + s.tel.slice(6), kind: 'Externe', tone: 'neu', ini: (s.fn.trim()[0] + s.ln.trim()[0]).toUpperCase(), omni: false, tel: s.tel }; this.setState({ newExt: ne, patient: 'new', tried: false }); go('type'); },
+pickDupe: () => { this.setState({ patient: s.dupeHit, etat: 'normal', dupeHit: null }); go('type'); },
+forceNew: () => this.setState({ forced: true, dupeHit: null }),
+pName: P.name, pSub: P.sub, pKind: P.kind, pTone: P.tone, pIni: P.ini,
+types: TY.map((t, i) => ({ label: t[1], dur: t[2], pressed: s.type === t[0] ? 'true' : 'false', bg: s.type === t[0] ? '#F2FBF8' : '#FFFFFF', ring: s.type === t[0] ? '#0F826D' : '#98A2B3', dot: s.type === t[0] ? '#0F826D' : 'transparent', border: i ? '1px solid #F0F2F4' : '0', pick: () => this.setState({ type: t[0] }) })),
+goCreneau: () => go('creneau'),
+dayLabel: fmt(s.date), openDay: () => this.setState({ pick: { ...s.date } }),
+slotsLoading: et === 'chargement-creneaux', skel: [1, 2, 3, 4, 5, 6].map(() => ({})),
+noSlots, hasSlots: !noSlots && et !== 'chargement-creneaux',
+goNextFree: () => this.setState({ date: { d: 30, m: 10, y: 2026 }, etat: 'normal', slot: '09:00' }),
+slotTaken: !!s.takenSlot && s.step === 'creneau', takenSlot: s.takenSlot || '', slotsLabel: SL.length + ' créneaux libres · ' + T[2],
+slots: SL.map((h) => { const gone = s.takenSlot === h; return { label: h, cls: s.slot === h ? 'on' : '', pressed: s.slot === h ? 'true' : 'false', dis: gone ? 'true' : 'false', style: gone ? 'text-decoration: line-through; color: #98A2B3' : '', pick: () => this.setState({ slot: h }) }; }),
+slotBg: s.slot ? '#0F826D' : '#D0D5DD', slotDis: s.slot ? 'false' : 'true', goConfirm: () => go('confirmer'),
+summary: [['Patient', P.name], ['Type', T[1] + ' · ' + T[2]], ['Jour', fmt(s.date)], ['Heure', s.slot || '—'], ['Lieu', 'Cabinet El Menzah']].map((m, i) => ({ k: m[0], v: m[1], border: i ? '1px solid #F0F2F4' : '0' })),
+notifText: P.omni ? 'Patient OmniCare : il reçoit une notification avec le jour et l’heure.' : 'Patient externe : pas de notification. Votre secrétariat l’informe.',
+confLabel: blocked ? 'Indisponible hors connexion' : 'Confirmer le rendez-vous', confBg: blocked ? '#D0D5DD' : '#0F826D', confDis: blocked ? 'true' : 'false',
+confirm: () => {
+if (et === 'creneau-pris' && s.taken) { this.setState({ step: 'creneau', taken: false, takenSlot: s.slot, slot: null, history: [...s.history, 'confirmer'] }); return; }
+if (et === 'erreur' && !s.errDone) { this.setState({ errOpen: true }); return; }
+this.setState({ step: 'fait' });
+},
+errSheet: s.errOpen, errClose: () => this.setState({ errOpen: false }), errRetry: () => this.setState({ errOpen: false, errDone: true, step: 'fait' }),
+doneText: P.name + ' · ' + fmt(s.date) + ' à ' + (s.slot || '') + (P.omni ? '. Le patient a reçu une notification.' : '.'),
+again: () => this.setState({ step: 'patient', history: [], patient: null, slot: null, q: '', suivi: false })
+};
+}
+}
+</script>
+</body>
+</html>

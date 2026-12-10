@@ -1,19 +1,38 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import AppScreen from './AppScreen.astro';
 import type { Screen } from '../content/screens';
 
-// A phone frame holding one or several illustrated screens. With several, the first one
-// shows in static mode and the motion script crossfades them ([data-device-screen]).
-interface Props { screens: readonly Screen[]; }
-const { screens } = Astro.props;
+// A phone frame. Each view is a capture (`shot`, or `shots` by index; sample data only) or,
+// where there is none, the illustrated screen of the same index. With several views, the
+// first one shows in static mode and the motion script crossfades them ([data-device-screen]).
+interface Props {
+  screens?: readonly Screen[];
+  shot?: { src: ImageMetadata; description: string };
+  shots?: readonly ({ src: ImageMetadata; description: string } | undefined)[];
+  // `feature` = the larger phone of the feature sections.
+  size?: 'default' | 'feature';
+  loading?: 'lazy' | 'eager';
+}
+const { screens = [], shot, shots = shot ? [shot] : [], size = 'default', loading = 'lazy' } = Astro.props;
+const count = Math.max(screens.length, shots.length);
+const views = Array.from({ length: count }, (_, index) => ({ shot: shots[index], screen: screens[index] }));
 ---
 
-<div class="phone-wrap">
-  <span class="visually-hidden">{screens[0]?.description}</span>
+<div class="phone-wrap" data-size={size}>
+  <span class="visually-hidden">{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
   <div class="phone" aria-hidden="true">
     <span class="speaker"></span>
     <div class="glass">
-      {screens.map((screen) => <div class="view" data-device-screen><AppScreen {screen} /></div>)}
+      {views.map(({ shot, screen }) => (
+        <div class="view" data-device-screen={count > 1 || !shot || undefined}>
+          {shot
+            ? <Image class="shot" src={shot.src} alt="" format="webp" quality={86} {loading} decoding="async"
+                widths={[280, 420, 560, 640, 840, 960]} sizes="(min-width: 1024px) 320px, 280px" />
+            : screen && <AppScreen {screen} />}
+        </div>
+      ))}
     </div>
   </div>
 </div>
@@ -22,11 +41,14 @@ const { screens } = Astro.props;
   /* The frame is sized in em from its own width, so any phone width keeps the same drawing. */
   /* position: relative keeps the hidden description inside a sideways strip, so it cannot widen the page. */
   .phone-wrap { position: relative; container-type: inline-size; inline-size: 100%; max-inline-size: var(--oc-phone-max); }
+  .phone-wrap[data-size='feature'] { max-inline-size: var(--oc-feature-phone-max); }
   .visually-hidden { position: absolute; inline-size: var(--oc-border-width); block-size: var(--oc-border-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .phone { position: relative; inline-size: 100%; aspect-ratio: var(--oc-figma-phone-ratio); padding: 0.67em; border: var(--oc-border-width) solid var(--oc-color-border-input); border-radius: 3.67em; background: var(--oc-color-surface); box-shadow: var(--oc-shadow-float); font-size: var(--oc-phone-unit); }
   .speaker { position: absolute; z-index: 3; inset-block-start: 1.33em; inset-inline-start: 50%; inline-size: 5.33em; block-size: 0.5em; border-radius: var(--oc-radius-pill); background: var(--oc-color-border-input); transform: translateX(-50%); }
-  .glass { display: grid; block-size: 100%; overflow: hidden; border-radius: 3em; }
-  .view { grid-area: 1 / 1; min-block-size: 0; }
+  .glass { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); block-size: 100%; overflow: hidden; border-radius: 3em; }
+  .view { grid-area: 1 / 1; min-block-size: 0; background: var(--oc-color-surface); }
   .view ~ .view { display: none; }
+  /* A capture is taken at the glass's own ratio, so it fills it edge to edge. */
+  .shot { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
   :global(html[data-motion] [data-scene='doctor']) .view ~ .view { display: block; }
 </style>

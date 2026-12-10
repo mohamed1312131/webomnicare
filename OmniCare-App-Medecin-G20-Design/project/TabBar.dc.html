@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Barre d'onglets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Navigation principale" style="width: 390px; height: {{outerH}}; flex: none; box-sizing: border-box; padding: {{outerPad}}; background: {{outerBg}}; border-top: {{outerBorder}}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<div style="height: {{innerH}}; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: {{innerPad}}; box-sizing: border-box; border-radius: {{innerRadius}}; background: {{innerBg}}; border: {{innerBorder}}; box-shadow: {{innerShadow}}; -webkit-backdrop-filter: {{blur}}; backdrop-filter: {{blur}}">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.cur}}" aria-label="{{t.aria}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: {{t.itemRadius}}; background: {{t.itemBg}}; color: {{t.col}}; font-size: 11px; font-weight: {{t.w}}; text-decoration: none; min-height: 44px">
+<span style="display: flex; align-items: center; justify-content: center; width: {{t.indW}}; height: 30px; border-radius: 15px; background: {{t.indBg}}">
+<sc-if value="{{t.home}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></sc-if>
+<sc-if value="{{t.cal}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></sc-if>
+<sc-if value="{{t.inbox}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></sc-if>
+<sc-if value="{{t.users}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></sc-if>
+<sc-if value="{{t.user}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></sc-if>
+</span>
+<span>{{t.label}}</span>
+<sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 4px; left: 50%; margin-left: 8px; min-width: 16px; height: 16px; border-radius: 8px; background: #B91C1C; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.badgeN}}</span></sc-if>
+</a>
+</sc-for>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["accueil","agenda","demandes","patients","profil"],"default":"accueil"},"look":{"editor":"enum","options":["actuelle","flottante","flexible"],"default":"flottante"},"demandes":{"editor":"int","default":2,"min":0,"max":99},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+renderVals() {
+const nb = this.props.demandes === undefined || this.props.demandes === null || this.props.demandes === '' ? 2 : Number(this.props.demandes);
+const a = this.props.active ?? 'accueil';
+const look = this.props.look ?? 'flottante';
+const T = [['accueil', 'Accueil', 'Main.dc.html', 'home'], ['agenda', 'Agenda', 'Agenda-Jour.dc.html', 'cal'], ['demandes', 'Demandes', 'Demandes.dc.html', 'inbox'], ['patients', 'Patients', 'Patients.dc.html', 'users'], ['profil', 'Profil', 'Profil.dc.html', 'user']];
+const fl = look === 'flottante', fx = look === 'flexible', lq = look === 'flottante';
+const tabs = T.map((t) => {
+const on = a === t[0];
+return {
+label: t[1], href: t[2], cur: on ? 'page' : 'false', aria: t[0] === 'demandes' && nb > 0 ? 'Demandes, ' + nb + ' en attente' : t[1], badgeN: String(nb),
+home: t[3] === 'home', cal: t[3] === 'cal', inbox: t[3] === 'inbox', users: t[3] === 'users', user: t[3] === 'user', badge: t[0] === 'demandes' && nb > 0,
+col: on ? (fx ? '#0F6F73' : (lq ? '#0B6E5C' : '#0F826D')) : (lq ? '#344054' : '#475467'), w: on ? 700 : 600,
+itemRadius: fl || lq ? '24px' : '0', itemBg: fl && on ? '#E6F8F3' : (lq && on ? 'rgba(15,130,109,0.16)' : 'transparent'),
+indW: fx ? '56px' : '30px', indBg: fx && on ? '#D3F2E8' : 'transparent'
+};
+});
+return {
+tabs,
+outerH: fl || lq ? '92px' : (fx ? '80px' : '84px'),
+outerPad: lq ? '8px 16px 20px' : (fl ? '0 14px 22px' : (fx ? '6px 8px 14px' : '0 0 16px')),
+outerBg: lq ? 'linear-gradient(to top, rgba(247,249,248,0.45) 0%, rgba(247,249,248,0) 70%)' : (fl ? 'transparent' : '#FFFFFF'),
+outerBorder: fl || lq ? '0' : (fx ? '0' : '1px solid #E4E7EC'),
+innerH: lq ? '64px' : (fl ? '70px' : '100%'),
+innerPad: lq ? '5px' : (fl ? '6px' : '0'),
+innerRadius: lq ? '32px' : (fl ? '35px' : '0'),
+innerBg: lq ? 'linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.12) 100%)' : (fl ? 'rgba(255,255,255,0.86)' : 'transparent'),
+innerBorder: lq ? '1px solid rgba(255,255,255,0.65)' : (fl ? '1px solid rgba(228,231,236,0.9)' : '0'),
+innerShadow: lq ? 'inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(255,255,255,0.35), inset 0 0 0 0.5px rgba(16,24,40,0.08), 0 8px 24px rgba(16,24,40,0.12)' : (fl ? '0 10px 30px rgba(16,24,40,0.14)' : (fx ? '0 -1px 0 #EEF1F3' : 'none')),
+blur: lq ? 'blur(6px) saturate(1.8) brightness(1.04)' : (fl ? 'blur(18px) saturate(1.4)' : 'none')
+};
+}
+}
+</script>
+</body>
+</html>

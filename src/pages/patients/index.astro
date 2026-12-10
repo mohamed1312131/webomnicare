@@ -4,10 +4,12 @@ import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
 import DeviceFrame from '../../components/DeviceFrame.astro';
 import HomeHero from '../../components/HomeHero.astro';
+import PhoneScreen from '../../components/PhoneScreen.astro';
 import Pill from '../../components/Pill.astro';
 import StepCircle from '../../components/StepCircle.astro';
 import { illustrationLabel, journey, visible } from '../../content/home';
 import { patients } from '../../content/patients';
+import { patientFeatureShots, patientStepShots } from '../../content/shots';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import heroImage from '../../assets/brand/WhatsApp Image 2026-12-07 at 16.00.11.jpeg';
 ---
@@ -18,12 +20,12 @@ import heroImage from '../../assets/brand/WhatsApp Image 2026-12-07 at 16.00.11.
     <section id="comment-ca-marche" data-scene="handoff" aria-labelledby="process-title">
       <Container>
         <h2 id="process-title" class="oc-h2 section-title" data-handoff-intro>{patients.processTitle}</h2>
-        <div data-handoff-media><StepCircle /></div>
+        <div data-handoff-media><StepCircle shots={patientStepShots} /></div>
       </Container>
     </section>
     <div id="fonctionnalites" class="features">
-      {visible(journey.features.patient).map(({ id, title, text, bullets, status }, index) => (
-        <section id={id === 'feature-2' ? 'ma-sante' : undefined} aria-labelledby={`${id}-title`}>
+      {visible(patients.features).map(({ id, title, text, bullets, status }, index) => (
+        <section id={id} aria-labelledby={`${id}-title`}>
           <Container wide class="feature" data-media-start={index % 2 === 0 || undefined}>
             <div class="feature-copy" data-reveal>
               <h2 id={`${id}-title`} class="oc-h2">{title}</h2>
@@ -34,7 +36,9 @@ import heroImage from '../../assets/brand/WhatsApp Image 2026-12-07 at 16.00.11.
               </ul>
             </div>
             <div class="media">
-              <DeviceFrame kind="phone" label={illustrationLabel(title)} />
+              {patientFeatureShots[id]
+                ? <PhoneScreen shot={patientFeatureShots[id]} size="feature" />
+                : <DeviceFrame kind="phone" label={illustrationLabel(title)} />}
             </div>
           </Container>
         </section>

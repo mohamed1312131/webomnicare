@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ajouter un patient</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Patients" hint-size="390px,844px"></dc-import></div>
+<a href="Patients.dc.html" class="sheetbg" aria-label="Fermer"></a>
+<section class="sheet" role="dialog" aria-label="Ajouter un patient" style="height: 92%; max-height: none; padding: 10px 16px 0; gap: 12px; overflow: hidden">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex: none"><h2 style="margin: 0; flex: 1; font-size: 20px; font-weight: 800">Ajouter un patient</h2><a href="Patients.dc.html" class="ic" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a></div>
+<sc-if value="{{showSeg}}" hint-placeholder-val="{{ true }}"><div class="seg" role="radiogroup" aria-label="Type de patient" style="flex: none"><button class="{{sExt}}" role="radio" onClick="{{toExt}}">Nouveau patient externe</button><button class="{{sOmni}}" role="radio" onClick="{{toOmni}}">Patient OmniCare</button></div></sc-if>
+
+<div class="scrl" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin: 0 -16px; padding: 2px 16px 130px">
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<span class="hint" style="font-size: 14px">Pour un patient sans l'app OmniCare. Vous aurez accès à tout son dossier.</span>
+<sc-if value="{{sumErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FDECEC; color: #B91C1C; font-size: 13px; font-weight: 700">{{sumErrText}}</div></sc-if>
+<div style="display: flex; gap: 10px"><label class="fld" style="flex: 1">Prénom<input class="inp" autocomplete="off" placeholder="Ex. Karim" value="{{fn}}" onInput="{{setFn}}" style="border-color: {{fnBd}}; border-width: {{fnBw}}"></label><label class="fld" style="flex: 1">Nom<input class="inp" autocomplete="off" placeholder="Ex. Zouari" value="{{ln}}" onInput="{{setLn}}" style="border-color: {{lnBd}}; border-width: {{lnBw}}"></label></div>
+<sc-if value="{{nameErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -6px">Prénom et nom : lettres uniquement, 2 à 40 caractères</span></sc-if>
+<label class="fld">Date de naissance<button onClick="{{pickDob}}" class="inp" style="display: flex; align-items: center; justify-content: space-between; text-align: left; border-color: {{dobBd}}; border-width: {{dobBw}}; font-size: 15px; color: {{dobFg}}"><span>{{dobText}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button></label>
+<sc-if value="{{dobErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -6px">Choisissez la date de naissance</span></sc-if>
+<div class="fld">Sexe<div class="seg" role="radiogroup" aria-label="Sexe" style="border: {{sexBd}}"><button class="{{sexH}}" role="radio" onClick="{{setH}}">Homme</button><button class="{{sexF}}" role="radio" onClick="{{setF}}">Femme</button></div></div>
+<sc-if value="{{sexErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -6px">Choisissez le sexe</span></sc-if>
+<label class="fld">Téléphone<span class="inp" style="display: flex; align-items: center; gap: 10px; border-color: {{telBd}}; border-width: {{telBw}}"><span style="font-weight: 700; color: #475467; padding-right: 10px; border-right: 1px solid #E4E7EC">+216</span><input inputmode="numeric" autocomplete="off" aria-label="Téléphone" placeholder="98 11 24 56" value="{{telText}}" onInput="{{setTel}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></span></label>
+<sc-if value="{{telErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -6px">8 chiffres commençant par 2, 3, 4, 5, 7 ou 9</span></sc-if>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FDECEC; color: #B91C1C; font-size: 13px; line-height: 1.4"><b>Le patient n'a pas été créé.</b> Rien n'est perdu : vos saisies sont gardées. Réessayez dans un instant.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isDup}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: #FFF4E5; border: 1px solid #F5D9A8">
+<span style="font-size: 16px; font-weight: 800; color: #92400E">Patient similaire trouvé</span>
+<span style="font-size: 14px; color: #475467; line-height: 1.45">Même téléphone et même date de naissance qu'un patient déjà dans votre liste :</span>
+<a href="Patient-Fiche-Externe.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: #FFF"><span class="av" style="background: #E9EDEC; color: #344054">KZ</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Karim Zouari</span><span class="hint">52 ans · né le 21/09/1974 · 98 11 24 56</span></span></a>
+<a href="Patient-Fiche-Externe.dc.html" class="btn bp hero">C'est lui · ouvrir sa fiche</a>
+<button class="btn bs" onClick="{{forceCreate}}">Non, c'est une autre personne</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px 0"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size: 19px; font-weight: 800">{{doneTitle}}</span><span style="font-size: 15px; color: #475467; line-height: 1.5">{{doneText}}</span></div>
+<a href="{{doneHref}}" class="btn bp hero">Ouvrir sa fiche</a>
+<a href="Nouveau-RDV.dc.html" class="btn bs hero">Planifier un rendez-vous</a>
+</sc-if>
+
+<sc-if value="{{isOmni}}" hint-placeholder-val="{{ false }}">
+<span class="hint" style="font-size: 14px">Pour un patient qui a l'app OmniCare. Son dossier médical reste privé : vous le lirez seulement pendant une consultation, avec son accord.</span>
+<label class="fld">Téléphone du patient<span class="inp" style="display: flex; align-items: center; gap: 10px; border-color: {{oTelBd}}; border-width: {{oTelBw}}"><span style="font-weight: 700; color: #475467; padding-right: 10px; border-right: 1px solid #E4E7EC">+216</span><input inputmode="numeric" autocomplete="off" aria-label="Téléphone du patient" placeholder="22 45 18 07" value="{{oTelText}}" onInput="{{setOTel}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></span></label>
+<sc-if value="{{oTelErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -6px">8 chiffres commençant par 2, 3, 4, 5, 7 ou 9</span></sc-if>
+<sc-if value="{{oFound}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid #B7E4D8; background: #F6FBFA"><span class="av">HT</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Hedi T.</span><span class="hint">46 ans · né le 12/03/1980 · compte OmniCare</span></span></div><span class="hint">Vérifiez avec le patient que c'est bien lui avant d'ajouter.</span></sc-if>
+<sc-if value="{{oNone}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F2F4F7"><span style="font-size: 15px; font-weight: 700">Aucun compte OmniCare avec ce numéro</span><span class="hint" style="font-size: 14px">Le patient utilise peut-être un autre numéro. Sinon, ajoutez-le comme patient externe.</span><button class="btn bs" onClick="{{toExt}}">Créer un patient externe</button></div></sc-if>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #FFF; border-top: 1px solid #E4E7EC; z-index: 2; display: {{footDisp}}">
+<button class="btn bp hero" style="width: 100%" onClick="{{primary}}" aria-busy="{{busyAttr}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>{{busyText}}</span></sc-if><sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><span>{{primaryLabel}}</span></sc-if></button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etape":{"editor":"enum","options":["externe","externe-erreurs","doublon","creation","cree","erreur","omnicare","omnicare-trouve","omnicare-introuvable","omnicare-ajoute"],"default":"externe"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const e = p.etape ?? 'externe';
+const filled = ['doublon', 'creation', 'cree', 'erreur'].includes(e);
+const om = e.startsWith('omnicare');
+this.state = { mode: om ? 'omni' : 'ext', step: e === 'doublon' ? 'dup' : e === 'cree' ? 'done' : e === 'omnicare-ajoute' ? 'odone' : 'form',
+fn: filled ? 'Karim' : e === 'externe-erreurs' ? 'K' : '', ln: filled ? 'Zouari' : '', dob: filled ? '21/09/1974' : '', sex: filled ? 'H' : null, tel: filled ? '98112456' : e === 'externe-erreurs' ? '1234' : '',
+tried: e === 'externe-erreurs', srvErr: e === 'erreur', busy: e === 'creation' ? 'Création…' : null,
+otel: ['omnicare-trouve', 'omnicare-ajoute'].includes(e) ? '22451807' : e === 'omnicare-introuvable' ? '50998877' : '', ores: e === 'omnicare-trouve' ? 'found' : e === 'omnicare-introuvable' ? 'none' : null, otried: false };
+}
+renderVals() {
+const s = this.state;
+const later = (txt, o) => { if (s.busy) return; this.setState({ busy: txt }); setTimeout(() => this.setState({ busy: null, ...o }), 800); };
+const letters = /^[A-Za-zÀ-ÿ' -]{2,40}$/;
+const fnB = !letters.test(s.fn.trim()), lnB = !letters.test(s.ln.trim()), dobB = !s.dob, sexB = !s.sex, telB = !/^[234579]\d{7}$/.test(s.tel);
+const sh = s.tried, n = sh ? [fnB || lnB, dobB, sexB, telB].filter(Boolean).length : 0;
+const bd = (b) => (sh && b ? '#B91C1C' : '#7D8B86'), bw = (b) => (sh && b ? '2px' : '1px');
+const fmt = (t) => t.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+const oB = !/^[234579]\d{7}$/.test(s.otel);
+const isForm = s.mode === 'ext' && s.step === 'form';
+const submitExt = () => { if (fnB || lnB || dobB || sexB || telB) { this.setState({ tried: true }); return; } later('Vérification des doublons…', s.tel === '98112456' && !s.force ? { step: 'dup', srvErr: false } : { step: 'done', srvErr: false }); };
+const primary = s.mode === 'omni' ? (s.ores === 'found' ? () => later('Ajout…', { step: 'odone' }) : () => { if (oB) { this.setState({ otried: true }); return; } later('Recherche…', { ores: s.otel === '22451807' ? 'found' : 'none' }); }) : submitExt;
+return {
+showSeg: s.step === 'form', sExt: s.mode === 'ext' ? 'sel' : '', sOmni: s.mode === 'omni' ? 'sel' : '',
+toExt: () => this.setState({ mode: 'ext', step: 'form' }), toOmni: () => this.setState({ mode: 'omni', step: 'form' }),
+isForm, isDup: s.step === 'dup', isDone: s.step === 'done' || s.step === 'odone', isOmni: s.mode === 'omni' && s.step === 'form',
+fn: s.fn, ln: s.ln, setFn: (ev) => this.setState({ fn: ev.target.value }), setLn: (ev) => this.setState({ ln: ev.target.value }),
+fnBd: bd(fnB), fnBw: bw(fnB), lnBd: bd(lnB), lnBw: bw(lnB), nameErr: sh && (fnB || lnB),
+dobText: s.dob ? s.dob + ' · ' + (2026 - Number(s.dob.slice(6)) - (s.dob === '21/09/1974' ? 0 : 0)) + ' ans' : 'Choisir', dobFg: s.dob ? '#1D2939' : '#667085', dobBd: bd(dobB), dobBw: bw(dobB), dobErr: sh && dobB,
+pickDob: () => this.setState({ dob: '21/09/1974' }),
+sexH: s.sex === 'H' ? 'sel' : '', sexF: s.sex === 'F' ? 'sel' : '', setH: () => this.setState({ sex: 'H' }), setF: () => this.setState({ sex: 'F' }), sexErr: sh && sexB, sexBd: sh && sexB ? '2px solid #B91C1C' : '0',
+telText: fmt(s.tel), setTel: (ev) => this.setState({ tel: ev.target.value.replace(/\D/g, '').slice(0, 8) }), telBd: bd(telB), telBw: bw(telB), telErr: sh && telB,
+sumErr: n > 0, sumErrText: n + (n > 1 ? ' champs à corriger' : ' champ à corriger'), srvErr: s.srvErr,
+forceCreate: () => { this.setState({ force: true }); later('Création…', { step: 'done' }); },
+doneTitle: s.step === 'odone' ? 'Hedi Trabelsi est dans vos patients' : 'Karim Zouari est ajouté', doneText: s.step === 'odone' ? 'Vous voyez son identité et vos rendez-vous. Son dossier médical reste privé.' : 'Patient externe créé par vous : vous avez accès à tout son dossier.', doneHref: s.step === 'odone' ? 'Patient-Fiche.dc.html' : 'Patient-Fiche-Externe.dc.html',
+oTelText: fmt(s.otel), setOTel: (ev) => this.setState({ otel: ev.target.value.replace(/\D/g, '').slice(0, 8), ores: null }), oTelBd: s.otried && oB ? '#B91C1C' : '#7D8B86', oTelBw: s.otried && oB ? '2px' : '1px', oTelErr: s.otried && oB,
+oFound: s.ores === 'found', oNone: s.ores === 'none',
+footDisp: (s.step === 'form' && !(s.mode === 'omni' && s.ores === 'none')) ? 'block' : 'none',
+primary, primaryLabel: s.mode === 'omni' ? (s.ores === 'found' ? 'Ajouter à mes patients' : 'Chercher') : 'Ajouter le patient',
+busy: !!s.busy, idle: !s.busy, busyText: s.busy || '', busyAttr: s.busy ? 'true' : 'false'
+};
+}
+}
+</script>
+</body>
+</html>

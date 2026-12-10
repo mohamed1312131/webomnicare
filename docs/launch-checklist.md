@@ -1,11 +1,11 @@
 # Checklist de lancement OmniCare
 
-47 éléments. Généré par `node scripts/list-placeholders.mjs`.
+51 éléments. Généré par `node scripts/list-placeholders.mjs`.
 
 ## Textes et valeurs à confirmer
 
 - [ ] /medecins/, /aide/ — Combien ça coûte ? · [À confirmer] · `src/content/doctors.ts` (doctors.faq.0.answer)
-- [ ] /medecins/, /aide/ — Combien de temps prend la vérification ? · [À confirmer] · `src/content/doctors.ts` (doctors.faq.2.answer)
+- [ ] /medecins/, /aide/ — Combien de temps prend la vérification ? · [À confirmer] · `src/content/doctors.ts` (doctors.faq.3.answer)
 - [ ] /medecins/rejoindre/ — Demande d'inscription médecin · [À confirmer] · `src/content/doctors.ts` (doctorJoin.pending)
 - [ ] /, /patients/, /aide/ — Dans quelles villes ? · [À confirmer] · `src/content/home.ts` (homeClosing.faq.items.3.answer)
 - [ ] /confidentialite/ — Responsable du traitement · [À compléter par le juriste] · `src/content/legal.ts` (legalPages.0.sections.0.text)
@@ -34,13 +34,18 @@
 - [ ] /conditions-professionnels/ — Droit applicable · [À compléter par le juriste] · `src/content/legal.ts` (legalPages.2.sections.7.text)
 - [ ] /mentions-legales/ — Éditeur · [À confirmer] · `src/content/legal.ts` (legalPages.3.sections.0.text)
 - [ ] /mentions-legales/ — Hébergeur · [À confirmer] · `src/content/legal.ts` (legalPages.3.sections.1.text)
-- [ ] Toutes les pages — Espace médecin · [À confirmer] · `src/content/navigation.ts` (navigation.doctor.href)
 - [ ] Toutes les pages — Supprimer mon compte · [À confirmer] · `src/content/navigation.ts` (navigation.footer.columns.3.links.5.href)
+- [ ] /partenaires/ — [À confirmer] · `src/content/partners.ts` (partnerForm.pending)
 - [ ] /contact/ — Contacter OmniCare · [À confirmer] · `src/content/simple-pages.ts` (contact.pending)
 - [ ] /verifier/ — Vérifier une ordonnance · [À confirmer] · `src/content/simple-pages.ts` (verify.pending)
 
 ## Contenus à vérifier
 
+- [ ] /medecins/ — Prévenir vos patients d’un retard · `bientot` · `src/content/doctors.ts`
+- [ ] /medecins/ — Les demandes urgentes · `bientot` · `src/content/doctors.ts`
+- [ ] /medecins/, /aide/ — Combien ça coûte ? · `masque` · `src/content/doctors.ts`
+- [ ] /medecins/, /aide/ — Combien de temps prend la vérification ? · `masque` · `src/content/doctors.ts`
+- [ ] / — Vos traitements, sans rien oublier · `masque` · `src/content/home.ts`
 - [ ] / — homeClosing.trust · `masque` · `src/content/home.ts`
 - [ ] / — homeClosing.testimonials · `masque` · `src/content/home.ts`
 - [ ] /securite/ — Vous voyez qui a consulté · `bientot` · `src/content/securite.ts`
@@ -48,7 +53,6 @@
 
 ## Liens désactivés
 
-- [ ] Toutes les pages — Espace médecin · `aria-disabled="true"` · `src/content/navigation.ts`
 - [ ] Toutes les pages — Supprimer mon compte · `aria-disabled="true"` · `src/content/navigation.ts`
 
 ## Validation et publication

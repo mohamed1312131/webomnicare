@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Consultation — ajouter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Consultation" etat="erreurs" hint-size="390px,844px"></dc-import></div>
+<div class="sheetbg" aria-hidden="true"></div>
+<section class="sheet" role="dialog" aria-label="{{title}}" style="height: 94%; max-height: none; padding: 10px 16px 0; gap: 12px; overflow: hidden">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex: none">
+<sc-if value="{{isLine}}" hint-placeholder-val="{{ false }}"><button class="ic" style="border: 0" aria-label="Retour à la recherche" onClick="{{backToSearch}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></sc-if>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800; flex: 1">{{title}}</h2>
+<a href="{{doneHref}}" class="ic" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+</div>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; flex: none">Hors connexion · la recherche reviendra avec le réseau</div></sc-if>
+
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isExamType}}" hint-placeholder-val="{{ false }}"><div class="seg" role="radiogroup" aria-label="Type d'examen" style="flex: none"><sc-for list="{{types}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" role="radio" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></sc-if>
+
+<sc-if value="{{catalog}}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 2px solid #0F826D; border-radius: 14px; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input aria-label="{{searchLabel}}" placeholder="{{searchPh}}" autocomplete="off" autocorrect="off" enterkeyhint="search" value="{{q}}" onInput="{{setQ}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 16px; background: none"><sc-if value="{{hasQ}}" hint-placeholder-val="{{ true }}"><button aria-label="Effacer" onClick="{{clearQ}}" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: #F2F4F7; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></sc-if></label>
+
+<sc-if value="{{hasAdded}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #E6F8F3; color: #0F6F73; font-size: 13px; font-weight: 700; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span style="flex: 1">{{addedText}}</span></div></sc-if>
+
+<div class="scrl" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; margin: 0 -16px; padding: 0 16px 120px">
+<sc-if value="{{loadingRes}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Recherche en cours" style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px"><div style="height: 58px; border-radius: 12px; background: #F2F4F7"></div><div style="height: 58px; border-radius: 12px; background: #F2F4F7"></div><div style="height: 58px; border-radius: 12px; background: #F2F4F7"></div></div></sc-if>
+<sc-if value="{{searchErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 8px; text-align: center"><span style="font-size: 16px; font-weight: 700">La recherche n'a pas répondu</span><span class="hint">Ce n'est pas de votre faute.</span><button class="btn bs" onClick="{{retrySearch}}">Réessayer</button></div></sc-if>
+<sc-if value="{{tooShort}}" hint-placeholder-val="{{ false }}"><span class="hint" style="padding: 16px 4px">{{shortHint}}</span></sc-if>
+<sc-if value="{{noRes}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 4px"><span style="font-size: 16px; font-weight: 700">{{noResTitle}}</span><span class="hint">{{noResHint}}</span></div></sc-if>
+<sc-if value="{{showRes}}" hint-placeholder-val="{{ true }}">
+<span class="hint" style="padding: 4px 2px 6px">{{resCount}}</span>
+<sc-for list="{{res}}" as="r" hint-placeholder-count="5">
+<button onClick="{{r.pick}}" aria-label="{{r.aria}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 4px; border: 0; border-bottom: 1px solid #F0F2F4; background: none; text-align: left; width: 100%">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 800; color: #1D2939">{{r.n}}<span style="font-weight: 500; color: #475467"> {{r.f}}</span></span><span style="font-size: 13px; color: #475467">{{r.sub}}</span></span>
+<sc-if value="{{r.isTag}}" hint-placeholder-val="{{ true }}"><span class="pill neu" style="font-size: 11px">{{r.tag}}</span></sc-if>
+<sc-if value="{{r.isAdd}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 18px; background: {{r.addBg}}; color: {{r.addFg}}; font-size: 13px; font-weight: 800; flex: none">{{r.addLabel}}</span></sc-if>
+</button>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{freeText}}" hint-placeholder-val="{{ false }}">
+<label class="fld" style="flex: none">{{freeLabel}}<input class="inp" placeholder="{{freePh}}" value="{{free}}" onInput="{{setFree}}" enterkeyhint="done"></label>
+<span class="hint" style="flex: none">{{freeHint}}</span>
+<button class="btn bp hero" style="flex: none; opacity: {{freeOp}}" onClick="{{addFree}}">Ajouter</button>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #FFF; border-top: 1px solid #E4E7EC; z-index: 2">
+<a href="{{doneHref}}" class="btn {{doneCls}} hero">{{doneLabel}}</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isLine}}" hint-placeholder-val="{{ false }}">
+<div class="scrl" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin: 0 -16px; padding: 0 16px 140px">
+<sc-if value="{{dup}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: #FFF4E5; color: #92400E"><span style="font-size: 14px; font-weight: 800">Déjà dans l'ordonnance</span><span style="font-size: 13px; color: #475467; line-height: 1.4">{{pick.n}} : 1 comprimé · 3 fois par jour · 5 jours. Vous pouvez quand même ajouter une 2e ligne, ou revenir pour modifier la ligne existante.</span><a href="Consultation-Remplie.dc.html" class="btn bs" style="height: 40px; font-size: 14px">Revenir à l'ordonnance</a></div></sc-if>
+<div class="line" style="align-items: center"><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 800">{{pick.n}} <span style="font-weight: 500; color: #475467">· {{pick.f}}</span></span><span style="font-size: 13px; color: #475467">{{pick.dci}}</span></span><button class="btn bq" style="height: 36px; font-size: 14px; padding: 0 8px" onClick="{{backToSearch}}">Changer</button></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Par prise</span>
+<div style="display: flex; align-items: center; gap: 14px">
+<button class="ic" aria-label="Moins" onClick="{{minus}}" style="width: 48px; height: 48px; border-radius: 24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<span role="status" style="min-width: 110px; text-align: center; font-size: 20px; font-weight: 800">{{qtyText}}</span>
+<button class="ic" aria-label="Plus" onClick="{{plus}}" style="width: 48px; height: 48px; border-radius: 24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Combien de fois par jour <span style="color: #B91C1C">*</span></span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{freqs}}" as="c" hint-placeholder-count="5"><button class="chip {{c.cls}}" style="height: 44px; min-width: 56px; font-size: 15px" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<sc-if value="{{freqErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Choisissez combien de fois par jour</span></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">Pendant <span style="color: #B91C1C">*</span></span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{durs}}" as="c" hint-placeholder-count="7"><button class="chip {{c.cls}}" style="height: 44px; min-width: 56px; font-size: 15px" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<sc-if value="{{durErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Choisissez la durée</span></sc-if>
+</div>
+
+<sc-if value="{{instOpen}}" hint-placeholder-val="{{ false }}"><label class="fld">Instruction (facultatif)<input class="inp" maxlength="200" placeholder="Ex. après les repas" value="{{inst}}" onInput="{{setInst}}" enterkeyhint="done"></label></sc-if>
+<sc-if value="{{instClosed}}" hint-placeholder-val="{{ true }}"><div><button class="more" onClick="{{openInst}}">+ Instruction (facultatif)</button></div></sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #FFF; border-top: 1px solid #E4E7EC; z-index: 2; display: flex; flex-direction: column; gap: 8px">
+<span role="status" style="font-size: 14px; font-weight: 700; text-align: center; color: {{sumFg}}">{{summary}}</span>
+<button class="btn bp hero" onClick="{{addLine}}" style="opacity: {{addOp}}">Ajouter à l'ordonnance</button>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 100px; z-index: 9; padding: 14px 16px; border-radius: 16px; background: #1D2939; color: #FFF; font-size: 14px; font-weight: 600">{{toastText}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"type":{"editor":"enum","options":["medicament","analyse"],"default":"medicament"},"etape":{"editor":"enum","options":["recherche","ligne","ligne-erreurs","doublon","vide","sans-resultat","chargement","erreur","hors-connexion"],"default":"recherche"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const et = p.etape ?? 'recherche';
+const med = (p.type ?? 'medicament') === 'medicament';
+this.DR = [
+['DOLIPRANE 1000 mg', 'Comprimé', 'PARACETAMOL', 'Princeps', 'comprimé'], ['DOLEL 3%', 'Sirop', 'PARACETAMOL', 'Générique', 'ml'],
+['DOLGIT', 'Crème dermique', 'IBUPROFEN', 'Générique', 'application'], ['DOLVEN 100mg/5ml', 'Suspension buvable', 'IBUPROFEN', 'Générique', 'ml'],
+['DOLVEN 200 mg', 'Gélule', 'IBUPROFEN', 'Générique', 'gélule'], ['ZYRTEC 10 mg', 'Comprimé', 'CETIRIZINE', 'Princeps', 'comprimé']
+];
+this.LB = [
+['Hémogramme (NFS)', 'BEB000070', 'Hématologie'], ['Infection génitale : recherche par PCR en temps réel (> 5 pathogènes)', 'BBB010096', 'Microbiologie'],
+['Infection génitale : recherche par PCR en temps réel (1 seul pathogène)', 'BBB010094', 'Microbiologie'], ['Infection génitale : recherche par PCR en temps réel (2 à 5 pathogènes)', 'BBB010095', 'Microbiologie'],
+['Glycémie à jeun', 'BCB000110', 'Biochimie']
+];
+this.state = { med, et, q: et === 'vide' ? '' : et === 'sans-resultat' ? (med ? 'dolipranx' : 'nfz') : (med ? 'dol' : 'nf'), step: ['ligne', 'ligne-erreurs', 'doublon'].includes(et) ? 'line' : 'search', pick: ['ligne', 'ligne-erreurs', 'doublon'].includes(et) ? 0 : null, dup: et === 'doublon', qty: 1, freq: null, dur: null, inst: '', instOpen: false, tried: et === 'ligne-erreurs', added: [], etype: 'analyse', free: '', retried: false, toast: null };
+}
+renderVals() {
+const s = this.state, med = s.med;
+const off = s.et === 'hors-connexion';
+const set = (o) => () => this.setState(o);
+const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 2500); };
+const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const q = norm(s.q.trim());
+const catalog = med || s.etype === 'analyse';
+const loadingRes = s.et === 'chargement' && !s.retried;
+const searchErr = s.et === 'erreur' && !s.retried;
+const tooShort = !loadingRes && !searchErr && !off && q.length < 2;
+let res = [];
+if (med) res = this.DR.map((d, i) => ({ d, i })).filter((x) => norm(x.d[0]).includes(q) || norm(x.d[2]).includes(q));
+else res = this.LB.map((d, i) => ({ d, i })).filter((x) => norm(x.d[0]).includes(q) || norm(x.d[1]).includes(q) || (q === 'nf' && x.i < 4));
+const ok = !loadingRes && !searchErr && !off && !tooShort;
+const noRes = ok && !res.length;
+const addedNames = s.added;
+const rows = res.map((x) => {
+const d = x.d;
+const isAdded = !med && addedNames.includes(d[0]);
+return med
+? { n: d[0], f: '· ' + d[1], sub: d[2], tag: d[3], isTag: true, isAdd: false, aria: d[0] + ', ' + d[1] + ', ' + d[2], pick: () => this.setState({ dup: false, step: 'line', pick: x.i, qty: 1, freq: null, dur: null, inst: '', instOpen: false, tried: false }) }
+: { n: d[0], f: '', sub: d[2] + ' · ' + d[1], tag: '', isTag: false, isAdd: true, addLabel: isAdded ? 'Ajoutée ✓' : 'Ajouter', addBg: isAdded ? '#E6F8F3' : '#0F826D', addFg: isAdded ? '#0F6F73' : '#FFFFFF', aria: (isAdded ? 'Déjà ajoutée : ' : 'Ajouter ') + d[0], pick: () => { if (isAdded) return; this.setState({ added: addedNames.concat([d[0]]) }); } };
+});
+const pk = s.pick != null ? this.DR[s.pick] : this.DR[0];
+const unit = pk[4];
+const plural = (n, u) => (u === 'ml' ? n + ' ml' : n + ' ' + u + (n > 1 ? 's' : ''));
+const F = [['1', '1 fois'], ['2', '2 fois'], ['3', '3 fois'], ['4', '4 fois'], ['autre', 'Autre']];
+const DU = [['3', '3 j'], ['5', '5 j'], ['7', '7 j'], ['10', '10 j'], ['15', '15 j'], ['30', '1 mois'], ['autre', 'Autre']];
+const fLabel = s.freq ? (s.freq === 'autre' ? 'autre rythme' : s.freq + ' fois par jour') : null;
+const dLabel = s.dur ? (s.dur === 'autre' ? 'autre durée' : s.dur === '30' ? '1 mois' : s.dur + ' jours') : null;
+const complete = !!s.freq && !!s.dur;
+const summary = [plural(s.qty, unit), fLabel || '… fois par jour', dLabel || '… jours'].join(' · ') + (s.inst ? ' · ' + s.inst : '');
+const nAdded = s.added.length;
+const T = [['analyse', 'Analyse'], ['imagerie', 'Imagerie'], ['orientation', 'Orientation']];
+return {
+dup: !!s.dup,
+title: med ? (s.step === 'line' ? 'Posologie' : 'Ajouter un médicament') : 'Ajouter un examen',
+isSearch: s.step === 'search', isLine: s.step === 'line', offline: off,
+isExamType: !med, types: T.map((t) => ({ label: t[1], cls: s.etype === t[0] ? 'sel' : '', pick: set({ etype: t[0], free: '' }) })),
+catalog, freeText: !catalog,
+searchLabel: med ? 'Nom du médicament ou DCI' : 'Nom ou code de l’analyse', searchPh: med ? 'Nom ou DCI' : 'Nom ou code',
+q: s.q, setQ: (e) => this.setState({ q: e.target.value }), hasQ: !!s.q, clearQ: set({ q: '' }),
+loadingRes, searchErr, retrySearch: set({ retried: true }), tooShort, shortHint: med ? 'Tapez au moins 2 lettres du nom ou de la DCI.' : 'Tapez au moins 2 lettres du nom ou le code de l’analyse.',
+noRes, noResTitle: 'Aucun résultat pour « ' + s.q + ' »', noResHint: med ? 'Vérifiez l’orthographe ou cherchez par DCI (ex. paracétamol).' : 'Vérifiez l’orthographe ou cherchez par code (ex. BEB000070).',
+showRes: ok && !!res.length, res: rows, resCount: res.length + (res.length > 1 ? ' résultats' : ' résultat'),
+hasAdded: nAdded > 0 || (med && s.lastAdded), addedText: med ? (s.lastAdded ? s.lastAdded + ' ajouté à l’ordonnance' : '') : nAdded + (nAdded > 1 ? ' analyses ajoutées' : ' analyse ajoutée'),
+doneHref: 'Consultation-Remplie.dc.html', doneCls: (nAdded || s.lastAdded) ? 'bp' : 'bs', doneLabel: (nAdded || s.lastAdded) ? 'Terminé' : 'Fermer',
+freeLabel: s.etype === 'imagerie' ? 'Examen d’imagerie demandé' : 'Adresser à',
+freePh: s.etype === 'imagerie' ? 'Ex. Radiographie du thorax' : 'Ex. Pneumologue',
+freeHint: 'À vérifier dans le code : texte libre ou liste du serveur (catalogue G-6).',
+free: s.free, setFree: (e) => this.setState({ free: e.target.value }), freeOp: s.free.trim() ? '1' : '0.5',
+addFree: () => { if (!s.free.trim()) return; this.setState({ added: addedNames.concat([s.free.trim()]), free: '' }); toast('Ajouté : ' + s.free.trim()); },
+backToSearch: set({ step: 'search' }),
+pick: { n: pk[0], f: pk[1], dci: pk[2] },
+qtyText: plural(s.qty, unit), minus: () => this.setState({ qty: Math.max(1, s.qty - 1) }), plus: () => this.setState({ qty: Math.min(20, s.qty + 1) }),
+freqs: F.map((f) => ({ label: f[1], cls: s.freq === f[0] ? 'on' : '', pressed: s.freq === f[0] ? 'true' : 'false', pick: set({ freq: f[0] }) })),
+durs: DU.map((f) => ({ label: f[1], cls: s.dur === f[0] ? 'on' : '', pressed: s.dur === f[0] ? 'true' : 'false', pick: set({ dur: f[0] }) })),
+freqErr: s.tried && !s.freq, durErr: s.tried && !s.dur,
+instOpen: s.instOpen, instClosed: !s.instOpen, inst: s.inst, setInst: (e) => this.setState({ inst: e.target.value }), openInst: set({ instOpen: true }),
+summary, sumFg: complete ? '#0F6F73' : '#475467', addOp: complete ? '1' : '0.55',
+addLine: () => { if (!complete) { this.setState({ tried: true }); return; } this.setState({ step: 'search', q: '', lastAdded: pk[0], tried: false }); },
+toast: !!s.toast, toastText: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

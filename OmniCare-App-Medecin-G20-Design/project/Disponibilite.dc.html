@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Urgences — disponibilité</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59}
+</style>
+</helmet>
+<div class="scr">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Main" variant="patient-arrive" imprevu="aucun" urgences="oui" hint-size="390px,844px"></dc-import></div>
+<a href="Main.dc.html" class="sheetbg" aria-label="Fermer"></a>
+<section class="sheet" role="dialog" aria-label="Urgences" style="gap: 14px; padding-bottom: 24px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 800">Urgences</h2><span style="font-size: 14px; color: #475467; line-height: 1.45">Choisissez ce que vous acceptez maintenant. Visible sur toutes les pages, en haut à droite.</span></div>
+
+<sc-if value="{{autoOff}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F8DDB4; color: #92400E; font-size: 14px; font-weight: 600; line-height: 1.4">Arrêtées automatiquement : 3 demandes sont restées sans réponse. Réactivez si vous êtes disponible.</div></sc-if>
+<sc-if value="{{pause}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F8DDB4; color: #92400E; font-size: 14px; font-weight: 600; line-height: 1.4">En pause : 3 patients urgents sont en route. Les demandes reprennent dès que l’un d’eux est arrivé.</div></sc-if>
+
+<div class="card" style="overflow: hidden; border-left: 4px solid #D92D20">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FEF3F2; color: #B42318; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Urgences au cabinet</span><span style="font-size: 13px; color: {{cab.subFg}}">{{cab.sub}}</span></span>
+<button role="switch" aria-checked="{{cab.on}}" aria-label="{{cab.title}}" onClick="{{cab.toggle}}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{cab.track}}; display: flex; justify-content: {{cab.justify}}; flex: none; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(16,24,40,.25)"></span></button>
+</div>
+<sc-if value="{{cabPick}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #475467">{{pickLabel}}</span>
+<div class="card" role="radiogroup" aria-label="Cabinet pour les urgences" style="overflow: hidden">
+<sc-for list="{{cabinets}}" as="c" hint-placeholder-count="2"><button role="radio" aria-checked="{{c.on}}" aria-disabled="{{c.dis}}" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; border-top: {{c.b}}; background: #FFFFFF; text-align: left; font-family: inherit; opacity: {{c.op}}"><span style="width: 22px; height: 22px; border-radius: 11px; border: 2px solid {{c.ring}}; display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{c.dot}}"></span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #1D2939">{{c.name}}</span><span style="font-size: 13px; color: #475467">{{c.sub}}</span></span></button></sc-for>
+</div>
+<span style="font-size: 12px; color: #667085; line-height: 1.4">Les patients urgents viennent à ce cabinet. Arrêt automatique à sa fermeture.</span>
+</div>
+</sc-if>
+</div>
+
+<div class="card" style="overflow: hidden; border-left: 4px solid #1570EF">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #EFF8FF; color: #175CD3; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Urgences à domicile</span><span style="font-size: 13px; color: {{dom.subFg}}">{{dom.sub}}</span></span>
+<button role="switch" aria-checked="{{dom.on}}" aria-label="{{dom.title}}" onClick="{{dom.toggle}}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{dom.track}}; display: flex; justify-content: {{dom.justify}}; flex: none; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(16,24,40,.25)"></span></button>
+</div>
+<sc-if value="{{domWarn}}" hint-placeholder-val="{{ false }}"><div style="margin: -4px 16px 14px 68px; font-size: 13px; font-weight: 600; color: #92400E; line-height: 1.4">Vous avez 4 rendez-vous au cabinet dans les 2 prochaines heures.</div></sc-if>
+</div>
+
+<span style="font-size: 12px; color: #667085; line-height: 1.45">3 demandes urgentes sans réponse arrêtent les urgences. Ignorer une demande est sans conséquence.</span>
+<a href="Main.dc.html" class="btn bp hero">Terminé</a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cabinets":{"editor":"enum","options":["un","plusieurs"],"default":"un"},"etat":{"editor":"enum","options":["normal","auto-off","pause"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); const e = p.etat || 'normal'; this.state = { cabOn: e !== 'auto-off', domOn: false, sel: 'menzah', multi: (p.cabinets || 'un') === 'plusieurs', e }; }
+renderVals() {
+const s = this.state;
+const C = s.multi ? [['menzah', 'Cabinet El Menzah', 'Ouvert jusqu’à 18:00', false], ['lac', 'Cabinet Lac 2', 'Ouvre à 14:00 · pas encore possible', true]] : [['menzah', 'Cabinet El Menzah', 'Ouvert jusqu’à 18:00', false]];
+const sw = (on, title, toggle) => ({ on: on ? 'true' : 'false', title, toggle, track: on ? '#0F826D' : '#D0D5DD', justify: on ? 'flex-end' : 'flex-start' });
+const cur = C.find((c) => c[0] === s.sel);
+return {
+autoOff: s.e === 'auto-off' && !s.cabOn, pause: s.e === 'pause',
+cab: { ...sw(s.cabOn, 'Urgences au cabinet', () => this.setState({ cabOn: !s.cabOn })), sub: s.cabOn ? 'Ouvertes · Cabinet El Menzah, jusqu’à 18:00' : 'Fermées · vous ne recevez rien', subFg: s.cabOn ? '#067647' : '#667085' },
+cabPick: s.cabOn && s.multi, pickLabel: s.multi ? 'Où êtes-vous maintenant ?' : 'Cabinet',
+cabinets: C.map((c, i) => ({ name: c[1], sub: c[2], on: s.sel === c[0] ? 'true' : 'false', dis: c[3] ? 'true' : 'false', op: c[3] ? '0.5' : '1', ring: s.sel === c[0] ? '#0F826D' : '#98A2B3', dot: s.sel === c[0] ? '#0F826D' : 'transparent', b: i ? '1px solid #F0F2F4' : '0', pick: c[3] ? () => {} : () => this.setState({ sel: c[0] }) })),
+dom: { ...sw(s.domOn, 'Urgences à domicile', () => this.setState({ domOn: !s.domOn })), sub: s.domOn ? 'Ouvertes · jusqu’à 10 km de vous' : 'Fermées · vous ne recevez rien', subFg: s.domOn ? '#067647' : '#667085' },
+domWarn: s.domOn
+};
+}
+}
+</script>
+</body>
+</html>

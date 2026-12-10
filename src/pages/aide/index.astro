@@ -15,7 +15,7 @@ import SimplePage from '../../layouts/SimplePage.astro';
   </section>
   <section id="medecins" aria-labelledby="medecins-title">
     <h2 class="oc-h3" id="medecins-title">{help.doctors}</h2>
-    <Accordion id="help-doctors" items={doctors.faq} />
+    <Accordion id="help-doctors" items={visible(doctors.faq)} />
   </section>
   <section aria-labelledby="contact-title">
     <h2 class="oc-h3" id="contact-title">{help.contactPrompt}</h2>

@@ -5,9 +5,12 @@ import Container from '../../components/Container.astro';
 import DoctorBenefits from '../../components/DoctorBenefits.astro';
 import DoctorDay from '../../components/DoctorDay.astro';
 import HomeHero from '../../components/HomeHero.astro';
+import LaptopScreen from '../../components/LaptopScreen.astro';
+import PhoneScreen from '../../components/PhoneScreen.astro';
 import Pill from '../../components/Pill.astro';
 import { doctorJoinHref, doctors } from '../../content/doctors';
 import { journey, visible } from '../../content/home';
+import { doctorFeatureShots } from '../../content/shots';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import heroImage from '../../assets/brand/doctor.jpeg';
 ---
@@ -18,15 +21,39 @@ import heroImage from '../../assets/brand/doctor.jpeg';
     <!-- The solution first: one working day, on the web and on the mobile app. -->
     <section id="journee" data-scene="handoff" aria-labelledby="day-title">
       <Container wide>
-        <h2 class="oc-h2" id="day-title" data-handoff-intro>{journey.features.dayTitle}</h2>
+        <h2 class="oc-h2 section-title" id="day-title" data-handoff-intro>{doctors.dayTitle}</h2>
         <div data-handoff-media><DoctorDay /></div>
       </Container>
     </section>
+    <!-- Then every feature, one by one: what the doctor really gets, with its screen. -->
+    <div id="fonctionnalites" class="features">
+      {visible(doctors.features).map(({ id, title, text, bullets, device, status }, index) => (
+        <section id={id} aria-labelledby={`${id}-title`}>
+          <Container wide class="feature" data-device={device} data-media-start={index % 2 === 0 || undefined}>
+            <div class="feature-copy" data-reveal>
+              <h2 id={`${id}-title`} class="oc-h2">{title}</h2>
+              <p class="oc-lead">{text}</p>
+              {status === 'bientot' && <Pill label={journey.soon} tone="soft" />}
+              <ul class="oc-body">
+                {bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+            {doctorFeatureShots[id] && (
+              <div class="media">
+                {device === 'web'
+                  ? <LaptopScreen shots={[doctorFeatureShots[id]]} size="feature" />
+                  : <PhoneScreen shot={doctorFeatureShots[id]} size="feature" />}
+              </div>
+            )}
+          </Container>
+        </section>
+      ))}
+    </div>
     <DoctorBenefits />
     <!-- Then how to join: five short steps. -->
     <section id="rejoindre" aria-labelledby="process-title">
       <Container class="join">
-        <h2 class="oc-h2" id="process-title" data-reveal>{doctors.processTitle}</h2>
+        <h2 class="oc-h2 section-title" id="process-title" data-reveal>{doctors.processTitle}</h2>
         <ol class="join-steps" role="list">
           {visible(journey.process.doctor).map(({ title, text, status }, index) => (
             <li data-reveal data-reveal-index={index < 5 ? index : 0}>
@@ -44,13 +71,13 @@ import heroImage from '../../assets/brand/doctor.jpeg';
     </section>
     <section aria-labelledby="questions-title">
       <Container class="faq">
-        <h2 class="oc-h2" id="questions-title" data-reveal>{doctors.faqTitle}</h2>
-        <Accordion id="doctor-faq" items={doctors.faq} />
+        <h2 class="oc-h2 section-title" id="questions-title" data-reveal>{doctors.faqTitle}</h2>
+        <Accordion id="doctor-faq" items={visible(doctors.faq)} />
       </Container>
     </section>
     <section class="final" data-mobile-cta-blocker aria-labelledby="doctor-final-title">
       <Container>
-        <h2 class="oc-h2" id="doctor-final-title">{journey.join}</h2>
+        <h2 class="oc-h2 section-title" id="doctor-final-title">{journey.join}</h2>
         <Button href={doctorJoinHref}>{journey.join}</Button>
       </Container>
     </section>
@@ -58,9 +85,11 @@ import heroImage from '../../assets/brand/doctor.jpeg';
 </BaseLayout>
 
 <style>
-  .sections {
+  .sections, .features {
     display: grid;
     gap: var(--oc-section-gap);
+  }
+  .sections {
     padding-block: var(--oc-section-gap);
   }
   @media (width >= 1024px) {
@@ -75,8 +104,53 @@ import heroImage from '../../assets/brand/doctor.jpeg';
     }
   }
   h2 {
-    margin-block-end: var(--oc-title-gap);
     text-wrap: balance;
+  }
+  .section-title {
+    margin-block-end: var(--oc-title-gap);
+  }
+  .feature, .feature-copy, .feature-copy ul {
+    display: grid;
+  }
+  .feature {
+    align-items: center;
+    gap: var(--oc-title-gap);
+  }
+  .feature-copy {
+    justify-items: start;
+    gap: var(--oc-space-16);
+  }
+  .feature-copy ul {
+    gap: var(--oc-space-8);
+    padding-inline-start: var(--oc-space-24);
+    list-style: disc;
+  }
+  .media {
+    display: grid;
+    place-items: center;
+    padding: var(--oc-space-24);
+    border-radius: var(--oc-radius-panel);
+    background: radial-gradient(ellipse, var(--oc-color-glow), transparent), var(--oc-color-action-soft);
+  }
+  @media (width >= 1024px) {
+    .feature {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* A computer screen needs more room than a phone to stay readable. */
+    .feature[data-device='web'] {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .feature[data-device='web'][data-media-start] {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .feature[data-media-start] > .media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .feature[data-media-start] > .feature-copy {
+      grid-column: 2;
+      grid-row: 1;
+    }
   }
   .join {
     display: grid;

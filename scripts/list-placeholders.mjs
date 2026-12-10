@@ -33,8 +33,6 @@ const routes = {
   'journey.process.chapters': '/, /patients/',
   'journey.process.doctor': '/medecins/',
   'journey.features.patient': '/, /patients/',
-  'journey.features.doctor': '/medecins/',
-  'journey.features.day': '/medecins/',
   'homeClosing.faq': '/, /patients/, /aide/',
   'homeClosing.doctor': '/, /medecins/',
   'doctors.faq': '/medecins/, /aide/',
@@ -86,6 +84,7 @@ function visit(value, key, file, page, context = '') {
 }
 
 for (const name of readdirSync(content).filter((name) => name.endsWith('.ts')).sort()) {
+  if (name === 'shots.ts') continue; // image list (needs the bundler), no copy to check
   const file = path.join(content, name);
   for (const [key, value] of Object.entries(load(file))) {
     // Both aliases are traversed through the navigation object where they are used.

@@ -62,6 +62,7 @@ function visit(value, key, file, hidden) {
 }
 for (const name of readdirSync(content).filter((name) => name.endsWith('.ts')).sort()) {
   if (name === 'styleguide.ts') continue; // internal page, not part of the public site
+  if (name === 'shots.ts') continue; // image list (needs the bundler); its texts are read from the pages
   const file = `src/content/${name}`;
   for (const [key, value] of Object.entries(load(path.join(content, name)))) {
     if (key === 'pendingHref') continue;

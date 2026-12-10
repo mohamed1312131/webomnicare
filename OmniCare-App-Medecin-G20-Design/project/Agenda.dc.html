@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Agenda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+</style>
+</helmet>
+<div class="scr" style="background: #FFFFFF">
+<dc-import name="TopBar" badge="3" hint-size="390px,64px"></dc-import>
+
+<div style="padding: 12px 20px 12px; display: flex; flex-direction: column; gap: 12px; flex: none">
+<div style="display: flex; align-items: center; gap: 8px">
+<h1 style="margin: 0; flex: 1; font-size: 26px; font-weight: 700; letter-spacing: -0.3px">Agenda</h1>
+<a href="Nouveau-RDV.dc.html" class="ic" aria-label="Ajouter un rendez-vous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#176B5B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+<button class="ic" aria-label="Mode discret" aria-pressed="{{dzPressed}}" style="background: {{dzBg}}" onClick="{{toggleDz}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#176B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button class="ic" aria-label="Plus d'actions" onClick="{{openMenu}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#176B5B" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+</div>
+<div role="tablist" aria-label="Vue" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #F2F4F7; border: 1px solid #E4E7EC">
+<sc-for list="{{views}}" as="t" hint-placeholder-count="2">
+<button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 44px; border: none; border-radius: 10px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 20px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; flex: none">Hors connexion · agenda du 26 nov. à 10:41</div></sc-if>
+
+<div class="body" style="gap: 14px; padding-top: 4px; background: #FFFFFF">
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Chargement de l'agenda" style="display: flex; flex-direction: column; gap: 12px">
+<div style="height: 64px; border-radius: 16px; background: #E9EDEC"></div>
+<div style="height: 16px; width: 55%; border-radius: 8px; background: #E9EDEC"></div>
+<div style="height: 60px; border-radius: 14px; background: #E9EDEC"></div>
+<div style="height: 60px; border-radius: 14px; background: #E9EDEC"></div>
+<div style="height: 60px; border-radius: 14px; background: #E9EDEC"></div>
+<div style="height: 60px; border-radius: 14px; background: #E9EDEC"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" class="card" style="padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="font-size: 17px; font-weight: 700">{{errTitle}}</span>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{errText}}</span>
+<button class="btn bp" style="margin-top: 6px; width: 100%" onClick="{{retry}}">Réessayer</button>
+<sc-if value="{{errHasCode}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #667085">Référence pour le support : B2C9-07</span></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+
+<sc-if value="{{showMonth}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E4E7EC; border-radius: 22px; padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<button class="ic" style="border: none" aria-label="Mois précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<span style="font-size: 17px; font-weight: 700">novembre 2026</span>
+<button class="ic" style="border: none" aria-label="Mois suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 13px; color: #667085"><span>lun.</span><span>mar.</span><span>mer.</span><span>jeu.</span><span>ven.</span><span>sam.</span><span>dim.</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<sc-if value="{{c.blank}}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+<sc-if value="{{c.real}}" hint-placeholder-val="{{ true }}">
+<button aria-label="{{c.aria}}" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="height: 54px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="width: 38px; height: 38px; border-radius: 19px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; border: {{c.ring}}">{{c.n}}</span>
+<span style="width: 16px; height: 3px; border-radius: 2px; background: {{c.bar}}"></span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; gap: 14px; font-size: 12px; color: #475467; padding-top: 4px">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 3px; border-radius: 2px; background: #1FBF9A"></span>Libre</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 3px; border-radius: 2px; background: #F59E0B"></span>Chargé</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 3px; border-radius: 2px; background: #EF4444"></span>Complet</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 3px; border-radius: 2px; background: #D0D5DD"></span>Fermé</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showWeek}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{expandMonth}}" style="align-self: flex-start; border: none; background: none; padding: 0; height: 32px; font-size: 15px; font-weight: 700; color: #1D2939; display: flex; align-items: center; gap: 4px">novembre 2026<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+<button aria-label="{{w.aria}}" aria-pressed="{{w.sel}}" onClick="{{w.pick}}" style="height: 66px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="font-size: 12px; color: #667085">{{w.dn}}</span>
+<span style="width: 36px; height: 36px; border-radius: 18px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; background: {{w.bg}}; color: {{w.fg}}; border: {{w.ring}}">{{w.n}}</span>
+<span style="width: 16px; height: 3px; border-radius: 2px; background: {{w.bar}}"></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 style="margin: 0; flex: 1; font-size: 20px; font-weight: 700">{{dayTitle}}</h2>
+<sc-if value="{{showPlaces}}" hint-placeholder-val="{{ true }}"><button onClick="{{openPlaces}}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #E4E7EC; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #1D2939; display: flex; align-items: center; gap: 4px">{{placeLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; color: #475467">
+<span>{{daySummary}}</span>
+<sc-if value="{{hasFree}}" hint-placeholder-val="{{ true }}"><a href="Nouveau-RDV.dc.html" style="font-weight: 700; color: #0F826D; min-height: 32px; display: inline-flex; align-items: center">· {{freeLabel}} ›</a></sc-if>
+</div>
+</div>
+
+
+
+<sc-if value="{{slotsError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #FFF4E5"><span style="flex: 1; font-size: 14px; color: #92400E">Les créneaux libres n'ont pas pu être chargés.</span><button class="btn bs" style="height: 40px; font-size: 13px" onClick="{{retry}}">Réessayer</button></div>
+</sc-if>
+
+<sc-if value="{{isClosedDay}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E4E7EC; border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; background: #F7F9F8">
+<span style="font-size: 17px; font-weight: 700">Cabinet fermé ce jour</span>
+<span style="font-size: 14px; color: #475467">Jour de repos selon vos horaires.</span>
+<a href="Profil.dc.html" style="margin-top: 4px; font-size: 15px; font-weight: 700; color: #0F826D; min-height: 44px; display: flex; align-items: center">Modifier mes horaires</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isEmptyDay}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E4E7EC; border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="font-size: 17px; font-weight: 700">Aucun rendez-vous ce jour</span>
+<span style="font-size: 14px; color: #475467">12 créneaux libres, de 08:30 à 18:00.</span>
+<a href="Nouveau-RDV.dc.html" class="btn bs" style="margin-top: 6px; width: 100%">Ajouter un rendez-vous</a>
+</div>
+</sc-if>
+
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<sc-if value="{{r.isPastToggle}}" hint-placeholder-val="{{ false }}"><button onClick="{{togglePast}}" aria-expanded="{{pastExpanded}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border: none; border-top: {{r.border}}; background: #F7F9F8; font-size: 14px; color: #475467">{{pastLabel}}<span style="color: #0F826D; font-weight: 700">{{pastAction}}</span></button></sc-if>
+<sc-if value="{{r.isNow}}" hint-placeholder-val="{{ false }}"><div aria-label="Maintenant, 10:42" style="display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 18px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #D92D20"></span><span style="flex: 1; height: 2px; background: #D92D20"></span></div></sc-if>
+<sc-if value="{{r.isAppt}}" hint-placeholder-val="{{ true }}">
+<a href="{{r.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; box-sizing: border-box; border-top: {{r.border}}; background: {{r.bg}}; opacity: {{r.op}}">
+<span style="width: 48px; font-size: 16px; font-weight: 700; color: #176B5B">{{r.time}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 600">{{r.name}}</span><span style="font-size: 13px; color: #475467">{{r.sub}}</span></span>
+<sc-if value="{{r.hasPill}}" hint-placeholder-val="{{ false }}"><span class="pill {{r.tone}}">{{r.pill}}</span></sc-if>
+</a>
+</sc-if>
+<sc-if value="{{r.isBreak}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: center; height: 36px; border-top: {{r.border}}; background: #F7F9F8; font-size: 13px; color: #475467">Pause déjeuner · 12:30 – 14:00</div></sc-if>
+<sc-if value="{{r.isClosed}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; border-top: {{r.border}}; background: #F7F9F8; font-size: 13px; color: #475467">Plage fermée · 16:00 – 18:00<button onClick="{{askReopen}}" style="border: none; background: none; padding: 0 0 0 12px; min-height: 44px; font-size: 13px; font-weight: 700; color: #0F826D">Rouvrir</button></div></sc-if>
+</sc-for>
+<sc-if value="{{showSeeDay}}" hint-placeholder-val="{{ false }}"><button onClick="{{seeDay}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border: none; border-top: {{seeBorder}}; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #0F826D">Voir la journée complète<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F826D" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></sc-if>
+</div>
+</sc-if>
+
+</sc-if>
+<div style="height: {{bottomSpace}}"></div>
+</div>
+
+<sc-if value="{{navInline}}" hint-placeholder-val="{{ true }}"><dc-import name="TabBar" active="agenda" look="{{navLook}}" hint-size="390px,84px"></dc-import></sc-if>
+<sc-if value="{{navFloat}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4"><dc-import name="TabBar" active="agenda" look="{{navLook}}" hint-size="390px,92px"></dc-import></div></sc-if>
+
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeAll}}"></button>
+<section class="sheet" role="dialog" aria-label="Gérer la journée" style="gap: 12px; padding-bottom: 20px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700">Gérer la journée</h2>
+<span style="font-size: 14px; color: #475467">{{dayTitle}}</span>
+</div>
+<div class="card" style="overflow: hidden">
+<a href="Fermer-Plage.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border-top: 0">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="m4 4 16 16"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Fermer une plage</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Bloquer quelques heures. Les patients ne pourront plus réserver ces créneaux.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<a href="Absence.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border-top: 1px solid #F0F2F4">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FDECEC; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m10 14 4 4M14 14l-4 4"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Ajouter une absence</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Un ou plusieurs jours sans consultation (congé, formation…).</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<a href="Imprevu.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border-top: 1px solid #F0F2F4">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Imprévu aujourd'hui</span><span style="font-size: 13px; color: #475467; line-height: 1.4">En retard, appelé pour une urgence, ou absent aujourd'hui.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<a href="Salle-Attente.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border-top: 1px solid #F0F2F4">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Ouvrir la salle d'attente</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Voir qui est arrivé et faire entrer le patient suivant.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+</div>
+<button class="btn bq" style="height: 44px" onClick="{{closeAll}}">Fermer</button>
+</section>
+</sc-if>
+<sc-if value="{{placesSheet}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeAll}}"></button>
+<section class="sheet" role="dialog" aria-label="Choisir le lieu">
+<h2 class="h2" style="font-size: 18px">Lieu</h2>
+<sc-for list="{{places}}" as="p" hint-placeholder-count="3"><button class="chip {{p.cls}}" style="height: 48px; text-align: left; font-size: 15px" onClick="{{p.pick}}">{{p.label}}</button></sc-for>
+</section>
+</sc-if>
+<sc-if value="{{reopen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeAll}}"></button>
+<section class="sheet" role="dialog" aria-label="Rouvrir la plage">
+<h2 class="h2" style="font-size: 18px">Rouvrir 16:00 – 18:00 ?</h2>
+<p class="muted" style="margin: 0; font-size: 15px">Les créneaux seront de nouveau proposés aux patients.</p>
+<button class="btn bp" onClick="{{doReopen}}">Rouvrir</button>
+<button class="btn bq" onClick="{{closeAll}}">Annuler</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["jour","mois","mois-replie","jour-vide","jour-ferme","discret","chargement","hors-connexion","erreur","erreur-serveur","creneaux-erreur"],"default":"jour"},"nav":{"editor":"enum","options":["actuelle","flottante","flexible"],"default":"flottante"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const v = p.variant ?? 'jour';
+const day = v === 'jour-vide' ? 28 : (v === 'jour-ferme' ? 29 : (v === 'mois' ? 23 : 26));
+this.state = { v, view: v.indexOf('mois') === 0 ? 'mois' : 'jour', day, collapsed: v === 'mois-replie', dz: v === 'discret', place: 'all', menu: false, reopen: false, closedSlot: true, showPast: false };
+}
+renderVals() {
+const s = this.state, v = s.v, d = s.day, dz = s.dz;
+const idx = (n) => (n + 5) % 7;
+const DN = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+const DL = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const lvl = (n) => idx(n) === 6 ? 'c' : ([16, 20, 25].includes(n) ? 'f' : ([9, 13, 23, 24, 26].includes(n) ? 'b' : (n === 27 ? 'l' : 'l')));
+const BAR = { l: '#1FBF9A', b: '#F59E0B', f: '#EF4444', c: '#D0D5DD' };
+const LV = { l: 'libre', b: 'chargé', f: 'complet', c: 'fermé' };
+const cellStyle = (n) => ({ bg: n === d ? '#3A7D6B' : 'transparent', fg: n === d ? '#FFFFFF' : (idx(n) === 6 ? '#667085' : '#1D2939'), ring: n === 26 && n !== d ? '2px solid #1FBF9A' : '0' });
+const pick = (n) => () => this.setState({ day: n, view: s.view, v: v === 'jour-vide' || v === 'jour-ferme' ? 'jour' : v });
+const cells = [];
+for (let i = 0; i < 6; i++) cells.push({ blank: true, real: false });
+for (let n = 1; n <= 30; n++) cells.push({ blank: false, real: true, n, bar: BAR[lvl(n)], aria: n + ' novembre, ' + LV[lvl(n)], sel: n === d ? 'true' : 'false', pick: pick(n), ...cellStyle(n) });
+const mon = d - idx(d);
+const week = [];
+for (let i = 0; i < 7; i++) { const n = mon + i; if (n < 1 || n > 30) continue; week.push({ n, dn: DN[i], bar: BAR[lvl(n)], aria: DL[i] + ' ' + n + ', ' + LV[lvl(n)], sel: n === d ? 'true' : 'false', pick: pick(n), ...cellStyle(n) }); }
+const nm = (n) => dz ? n.split(' ').map((x) => x[0] + '.').join(' ') : n;
+const today = [
+['08:00', 'Salma Dridi', 'Consultation · 27 ans', '', '', 'em', 'past'],
+['08:20', 'Anis Ferchichi', 'Suivi · 58 ans', '', '', 'em', 'past'],
+['08:40', 'Leila Ben Amor', 'Consultation · 52 ans', '', '', 'em', 'past'],
+['09:00', 'Mouna Kallel', 'Consultation · 33 ans', '', '', 'em', 'past'],
+['09:15', 'Walid Hammami', 'Consultation · 47 ans', '', '', 'em', 'past'],
+['09:30', 'Karim Ayari', 'Consultation · 39 ans', 'Absent', 'dan', 'em', 'past'],
+['09:45', 'Inès Saidi', 'Consultation · 19 ans', '', '', 'em', 'past'],
+['10:00', 'Youssef Mansour', 'Consultation · depuis 09:58', 'En cours', 'live', 'em', 'live'],
+['10:30', 'Amira Kefi', 'Consultation · 34 ans', 'Arrivé', 'pos', 'em', ''],
+['11:00', 'Hedi Trabelsi', 'Suivi · 61 ans', '', '', 'em', ''],
+['11:30', 'Nour Chaabane', 'Demande · pour sa fille, 6 ans', 'En attente', 'att', 'em', 'req'],
+['12:00', 'Mohamed Jlassi', 'Consultation · 45 ans', '', '', 'em', ''],
+['BREAK'], ['FREE', '14:00'],
+['14:30', 'Rania Mzoughi', 'Consultation · Clinique Les Jasmins', '', '', 'cj', ''],
+['CLOSED']
+];
+const past = [['08:00', 'Salma Dridi', 'Consultation · 27 ans', '', '', 'em', 'past'], ['08:40', 'Anis Ferchichi', 'Suivi · 58 ans', '', '', 'em', 'past'], ['09:20', 'Mouna Kallel', 'Consultation · 33 ans', 'Absent', 'dan', 'em', 'past'], ['10:00', 'Walid Hammami', 'Consultation · 47 ans', '', '', 'em', 'past'], ['BREAK'], ['14:00', 'Inès Saidi', 'Consultation · 19 ans', '', '', 'em', 'past']];
+const future = [['09:00', 'Fares Riahi', 'Consultation · 30 ans', '', '', 'em', ''], ['FREE', '09:30'], ['10:00', 'Salma Dridi', 'Suivi · 27 ans', '', '', 'em', ''], ['BREAK'], ['FREE', '14:00'], ['15:00', 'Faten Mejri', 'Consultation · 70 ans', '', '', 'em', '']];
+const closedDay = idx(d) === 6, emptyDay = d === 28;
+let src = closedDay || emptyDay ? [] : (d === 26 ? today : (d < 26 ? past : future));
+if (s.view === 'mois') src = src.filter((a) => a.length > 2);
+if (!s.closedSlot) src = src.filter((a) => a[0] !== 'CLOSED');
+if (s.view === 'jour' && s.place !== 'all') src = src.filter((a) => a.length < 6 || a[5] === s.place);
+const freeCount = src.filter((a) => a[0] === 'FREE').length;
+src = src.filter((a) => a[0] !== 'FREE');
+const pastCount = src.filter((a) => a[6] === 'past').length;
+const allPast = pastCount > 0 && pastCount === src.filter((a) => a.length > 2).length;
+if (!s.showPast) src = src.filter((a) => a[6] !== 'past' && !(allPast && a[0] === 'BREAK'));
+const isMonthView = s.view === 'mois';
+if (isMonthView) { src = src.filter((a) => a.length > 2 && a[6] !== 'past').slice(0, 3); }
+if (pastCount && !isMonthView) src = [['PAST']].concat(src);
+const rows = src.map((a, i) => {
+const b = { border: i === 0 ? '0' : '1px solid #F0F2F4', isPastToggle: false, isNow: false, isAppt: false, isBreak: false, isFree: false, isClosed: false };
+if (a[0] === 'PAST') return { ...b, isPastToggle: true };
+if (a[0] === 'NOW') return { ...b, isNow: true };
+if (a[0] === 'BREAK') return { ...b, isBreak: true };
+if (a[0] === 'FREE') return { ...b, isFree: true, time: a[1] };
+if (a[0] === 'CLOSED') return { ...b, isClosed: true };
+const k = a[6];
+return { ...b, isAppt: true, time: a[0], name: nm(a[1]), sub: dz ? 'Rendez-vous' : a[2], pill: a[3], tone: a[4], hasPill: !!a[3],
+href: k === 'req' ? 'Demande-Detail.dc.html' : (k === 'live' ? 'Consultation.dc.html' : 'RDV-Fiche.dc.html'),
+op: k === 'past' ? '0.6' : '1', bg: k === 'live' ? '#F5F0FC' : '#FFFFFF',
+bd: k === 'req' ? '1.5px dashed #F59E0B' : (k === 'live' ? '1px solid #E4D9FB' : '1px solid #E4E7EC') };
+});
+const SUM = { 26: '6 rendez-vous à venir sur 14', 23: '5 rendez-vous · tous terminés' };
+const E = { 'erreur': ['Pas de connexion internet', 'Vérifiez votre connexion puis réessayez.', false], 'erreur-serveur': ['Un problème est survenu', 'Ce n’est pas de votre faute. Réessayez dans un instant.', true] };
+const loading = v === 'chargement';
+return {
+views: [['mois', 'Mois'], ['jour', 'Jour']].map((t) => ({ label: t[1], sel: s.view === t[0] ? 'true' : 'false', bg: s.view === t[0] ? '#3A7D6B' : 'transparent', fg: s.view === t[0] ? '#FFFFFF' : '#475467', pick: () => this.setState({ view: t[0], collapsed: false }) })),
+dzPressed: dz ? 'true' : 'false', dzBg: dz ? '#E6F8F3' : '#FFFFFF', toggleDz: () => this.setState({ dz: !dz }),
+offline: v === 'hors-connexion', isLoading: loading, isError: !!E[v], isReady: !loading && !E[v],
+errTitle: E[v] ? E[v][0] : '', errText: E[v] ? E[v][1] : '', errHasCode: E[v] ? E[v][2] : false,
+retry: () => this.setState({ v: 'jour' }),
+showMonth: s.view === 'mois' && !s.collapsed, showWeek: s.view === 'jour' || s.collapsed,
+expandMonth: () => this.setState({ view: 'mois', collapsed: false }),
+onScroll: (e) => { if (s.view !== 'mois') return; const t = e.currentTarget.scrollTop; if (t > 60 && !s.collapsed) this.setState({ collapsed: true }); else if (t < 8 && s.collapsed) this.setState({ collapsed: false }); },
+navInline: (this.props.nav ?? 'flottante') !== 'flottante', navFloat: (this.props.nav ?? 'flottante') === 'flottante',
+navLook: this.props.nav ?? 'flottante', bottomSpace: (this.props.nav ?? 'flottante') === 'flottante' ? '96px' : '12px',
+hasCard: rows.length > 0 || (isMonthView && !closedDay && !emptyDay), showSeeDay: isMonthView && !closedDay && !emptyDay, seeBorder: rows.length ? '1px solid #F0F2F4' : '0',
+seeDay: () => this.setState({ view: 'jour', collapsed: false }),
+hasFree: freeCount > 0 && v !== 'creneaux-erreur' && !isMonthView, freeLabel: freeCount + (freeCount > 1 ? ' créneaux libres' : ' créneau libre'),
+placeLabel: ({ all: 'Tous les lieux', em: 'El Menzah', cj: 'Les Jasmins' })[s.place], openPlaces: () => this.setState({ placesSheet: true }),
+placesSheet: !!s.placesSheet,
+cells, week,
+pastLabel: allPast ? (s.showPast ? 'Rendez-vous de la journée' : 'Journée terminée · ' + pastCount + ' rendez-vous') : 'Passés : 6 terminés, 1 absent', pastAction: s.showPast ? 'Masquer' : 'Afficher', pastExpanded: s.showPast ? 'true' : 'false',
+togglePast: () => this.setState({ showPast: !s.showPast }),
+dayTitle: (d === 26 ? 'Aujourd’hui · ' : '') + DL[idx(d)].toLowerCase() + ' ' + d + ' novembre',
+daySummary: closedDay ? 'Fermé' : (emptyDay ? 'Aucun rendez-vous · 12 créneaux libres' : (SUM[d] || (d < 26 ? '5 rendez-vous · tous terminés' : '3 rendez-vous'))),
+showPlaces: s.view === 'jour' && !closedDay && !emptyDay,
+places: [['all', 'Tous les lieux'], ['em', 'Cabinet El Menzah'], ['cj', 'Clinique Les Jasmins']].map((p) => ({ label: p[1], cls: s.place === p[0] ? 'on' : '', pick: () => this.setState({ place: p[0], placesSheet: false }) })),
+slotsError: v === 'creneaux-erreur' && s.view === 'jour',
+isClosedDay: closedDay, isEmptyDay: emptyDay, rows,
+menu: s.menu, reopen: s.reopen,
+openMenu: () => this.setState({ menu: true }), askReopen: () => this.setState({ reopen: true }),
+doReopen: () => this.setState({ reopen: false, closedSlot: false }), closeAll: () => this.setState({ menu: false, reopen: false, placesSheet: false })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dossier du patient (lecture seule)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr">
+<sc-if value="{{bgCons}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Consultation" etat="rempli" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{bgFicheO}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Patient-Fiche" verrou="accorde" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{bgFiche}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Patient-Fiche" type="externe" hint-size="390px,844px"></dc-import></div></sc-if>
+<a href="{{closeHref}}" class="sheetbg" aria-label="Fermer le dossier"></a>
+<section class="sheet" role="dialog" aria-label="{{dlgLabel}}" style="height: 94%; max-height: none; padding: 10px 0 0; gap: 0; background: #F3F5F8; overflow: hidden">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none; margin-bottom: 8px"></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 16px 10px; flex: none">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 19px; font-weight: 800">Passeport médical</span><span style="font-size: 14px; color: #0F6F73; font-weight: 700">{{who}}</span></span>
+<a href="{{closeHref}}" class="ic" aria-label="{{closeLabel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+</div>
+<div role="note" style="margin: 0 16px 10px; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: #E6F8F3; color: #0F6F73; font-size: 12px; font-weight: 600; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>{{banner}}</div>
+<div role="tablist" style="display: flex; gap: 6px; padding: 0 16px 10px; flex: none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex: 1; height: 44px; border: 0; border-radius: 14px; background: {{t.bg}}; color: {{t.fg}}; font-size: 14px; font-weight: 700; box-shadow: {{t.sh}}; display: flex; align-items: center; justify-content: center; gap: 6px">{{t.label}}</button></sc-for>
+</div>
+
+<div class="scrl" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 40px; display: flex; flex-direction: column; gap: 14px; filter: {{blur}}">
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Chargement du dossier" style="display: flex; flex-direction: column; gap: 14px"><div style="height: 150px; border-radius: 20px; background: #E4E8EC"></div><div style="height: 210px; border-radius: 20px; background: #E4E8EC"></div><div style="height: 120px; border-radius: 20px; background: #E4E8EC"></div></div></sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 30px 8px"><span style="font-size: 17px; font-weight: 800">Le dossier n'a pas pu s'afficher</span><span class="hint" style="font-size: 14px">Ce n'est pas de votre faute. Votre consultation continue normalement.</span><button class="btn bp" onClick="{{retry}}">Réessayer</button><span style="font-size: 12px; color: #667085">Référence pour le support : D3R6-12</span></div></sc-if>
+
+<sc-if value="{{isResume}}" hint-placeholder-val="{{ true }}">
+<section class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #EEF9F6; border-color: #CDEDE4">
+<div style="display: flex; gap: 12px; align-items: center"><span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #FFF; color: #0F6F73"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Identité du passeport</span><span class="hint">Données administratives</span></span></div>
+<sc-for list="{{ident}}" as="i" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #D7EEE7"><span style="font-size: 12px; color: #667085">{{i.k}}</span><span style="font-size: 15px; font-weight: 600">{{i.v}}</span></div></sc-for>
+</section>
+
+<section class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 12px; align-items: center; padding-bottom: 6px"><span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #E8F7FB; color: #0E7490"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 9v6M9 12h6"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Informations essentielles</span><span class="hint">Informations prioritaires pour les professionnels de santé</span></span></div>
+<div class="vit"><span class="vic" style="background: #FDECEC; color: #B42318"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #667085">Groupe sanguin</span><span style="font-size: 15px; font-weight: 700">{{vBlood}}</span></span></div>
+<div class="vit"><span class="vic" style="background: #FFF4E5; color: #92400E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #667085">Allergies et réactions</span><span style="font-size: 15px; font-weight: 700">{{vAllergy}}</span></span></div>
+<div class="vit"><span class="vic" style="background: #FDF0EC; color: #B54708"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #667085">Conditions chroniques</span><span class="pill neu" style="align-self: flex-start">{{vChronic}}</span></span></div>
+</section>
+
+<section class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #EEF2FF; color: #3730A3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M8 3h8v4H8zM12 11v6M9 14h6"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Médicaments</span><span class="hint">{{medSub}}</span></span></div>
+<sc-if value="{{medShared}}" hint-placeholder-val="{{ true }}">
+<div class="seg" role="radiogroup" aria-label="Médicaments"><button class="{{mCur}}" role="radio" onClick="{{setCur}}">Actuels</button><button class="{{mOld}}" role="radio" onClick="{{setOld}}">Anciens</button></div>
+<sc-for list="{{medList}}" as="m" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F7F9F8"><span style="font-size: 15px; font-weight: 700">{{m.n}}</span><span class="hint">{{m.d}}</span></div></sc-for>
+<sc-if value="{{medMore}}" hint-placeholder-val="{{ false }}"><button class="btn bq" style="height: 40px; font-size: 14px" onClick="{{showAllMeds}}">{{medMoreLabel}}</button></sc-if>
+</sc-if>
+<sc-if value="{{medHidden}}" hint-placeholder-val="{{ false }}"><div role="note" style="padding: 12px 14px; border-radius: 12px; background: #F2F4F7; color: #475467; font-size: 14px; font-weight: 600">Non partagé par le patient</div></sc-if>
+</section>
+
+<sc-if value="{{isExt}}" hint-placeholder-val="{{ false }}"><section class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #E8F7FB; color: #0E7490"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 19l-6-10V3"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Examens demandés</span><span class="hint">{{examSub}}</span></span></div>
+<sc-for list="{{examList}}" as="x" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #F7F9F8"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{x.n}}</span><span class="hint">{{x.d}}</span></span><span class="pill {{x.tone}}" style="font-size: 11px">{{x.st}}</span></div></sc-for>
+<sc-if value="{{examMore}}" hint-placeholder-val="{{ false }}"><button class="btn bq" style="height: 40px; font-size: 14px" onClick="{{showAllExams}}">{{examMoreLabel}}</button></sc-if>
+</section></sc-if>
+<section class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #F4F0FF; color: #6D28D9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Mesures corporelles</span><span class="hint">Renseignées par le patient</span></span></div>
+<div style="display: flex"><sc-for list="{{measures}}" as="x" hint-placeholder-count="3"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; border-left: {{x.bl}}"><span style="font-size: 13px; color: #475467">{{x.k}}</span><span style="font-size: 24px; font-weight: 800; color: {{x.fg}}">{{x.v}}<span style="font-size: 13px; font-weight: 500; color: #667085"> {{x.u}}</span></span></div></sc-for></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isHisto}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; font-weight: 800">Historique des consultations</span><span class="hint">Visites, diagnostics et suivis partagés par le patient</span></div>
+<div style="display: flex; gap: 10px"><label style="flex: 1; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 1px solid #E4E7EC; border-radius: 16px; background: #FFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input aria-label="Rechercher une consultation" placeholder="Rechercher une consultation…" value="{{hq}}" onInput="{{setHq}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></label><button class="ic" aria-label="Filtres" style="width: 52px; height: 52px; border-radius: 16px; background: #E6F8F3; border: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div>
+<sc-if value="{{histoShared}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{histEmpty}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 28px 8px"><span style="font-size: 16px; font-weight: 800">Aucune consultation passée</span><span class="hint" style="font-size: 14px">C'est la première consultation enregistrée dans le dossier de Hedi.</span></div></sc-if>
+<sc-if value="{{histNoRes}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 8px"><span style="font-size: 16px; font-weight: 800">Aucun résultat pour « {{hq}} »</span><span class="hint" style="font-size: 14px">Cherchez par médecin, motif ou diagnostic.</span><button class="btn bs" onClick="{{clearHq}}">Effacer la recherche</button></div></sc-if>
+<span style="font-size: 15px; font-weight: 700">{{histCount}}</span>
+<sc-for list="{{visits}}" as="v" hint-placeholder-count="3">
+<div class="card" style="overflow: hidden">
+<button onClick="{{v.toggle}}" aria-expanded="{{v.exp}}" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; width: 100%; border: 0; background: none; text-align: left">
+<span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #E6F8F3; color: #0F6F73"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 14px; color: #475467; display: flex; align-items: center; gap: 6px">{{v.date}}<span style="width: 6px; height: 6px; border-radius: 3px; background: #0F826D"></span></span><span style="font-size: 17px; font-weight: 600; color: #1D2939">{{v.dr}}</span><span style="font-size: 14px; color: #667085">{{v.line}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{v.rot}})"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<sc-if value="{{v.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; border-top: 1px solid #F0F2F4; padding-top: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: #475467">
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{v.when}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{{v.place}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6"/></svg>Consultation au cabinet</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; color: #0F6F73; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Terminée</span>
+</div>
+<div style="padding: 12px 14px; border: 1px solid #E4E7EC; border-radius: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #667085">Motif</span><span style="font-size: 16px; color: #1D2939">{{v.motif}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #667085">Diagnostic</span><span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="font-size: 16px; color: #1D2939">{{v.diag}}</span><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; font-weight: 600; background: {{v.pBg}}; color: {{v.pFg}}">{{v.dStat}}</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #667085">Suivi</span><span style="font-size: 16px; color: #1D2939">{{v.suivi}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 2px">
+<span style="font-size: 13px; color: #667085">Médicaments prescrits</span>
+<sc-if value="{{v.noMeds}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: #1D2939">Aucun médicament</span></sc-if>
+<sc-for list="{{v.meds}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: #F7F9F8">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #1D2939">{{m.n}} <span style="font-weight: 500; color: #475467">· {{m.f}}</span></span><span style="font-size: 14px; color: #344054">{{m.p}}</span></span>
+<sc-if value="{{m.tracked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; color: #344054; font-weight: 600; flex: 1">{{m.count}}</span><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 700; background: {{m.pBg}}; color: {{m.pFg}}">{{m.pill}}</span></div>
+<sc-if value="{{m.hasDays}}" hint-placeholder-val="{{ true }}"><div role="img" aria-label="{{m.daysAria}}" style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{m.days}}" as="d" hint-placeholder-count="5"><span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="width: 26px; height: 26px; border-radius: 8px; background: {{d.bg}}; border: {{d.bd}}; color: {{d.fg}}; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{d.t}}</span><span style="font-size: 10px; color: #667085">J{{d.n}}</span></span></sc-for></div></sc-if>
+<sc-if value="{{m.hasBar}}" hint-placeholder-val="{{ false }}"><div style="height: 8px; border-radius: 4px; background: #E4E7EC; overflow: hidden"><div style="height: 8px; width: {{m.pct}}; background: #0F826D; border-radius: 4px"></div></div></sc-if>
+</sc-if>
+<sc-if value="{{m.untracked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #667085">{{m.untrackedText}}</span></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{v.hasMeds}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #667085; line-height: 1.4">{{v.medNote}}</span></sc-if>
+</div>
+
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{visMore}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="height: 44px" onClick="{{showMoreVis}}">{{visMoreLabel}}</button></sc-if>
+</sc-if>
+<sc-if value="{{histoHidden}}" hint-placeholder-val="{{ false }}"><div role="note" style="padding: 14px; border-radius: 14px; background: #F2F4F7; color: #475467; font-size: 14px; font-weight: 600">Consultations passées : non partagées par le patient. Vous voyez seulement vos propres visites dans la fiche patient.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isDocs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; font-weight: 800">Documents médicaux</span><span class="hint">{{docCount}}</span></div>
+<sc-if value="{{docsShared}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px"><label style="flex: 1; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 1px solid #E4E7EC; border-radius: 16px; background: #FFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input aria-label="Rechercher un document" placeholder="Rechercher un document…" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></label><button class="ic" aria-label="Filtres" style="width: 52px; height: 52px; border-radius: 16px; background: #E6F8F3; border: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div>
+<div role="radiogroup" aria-label="Type de document" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px"><sc-for list="{{dtypes}}" as="t" hint-placeholder-count="5"><button class="chip {{t.cls}}" role="radio" aria-checked="{{t.pressed}}" onClick="{{t.pick}}" style="flex: none">{{t.label}}</button></sc-for></div>
+<sc-if value="{{docEmpty}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 28px 8px"><span style="font-size: 16px; font-weight: 800">Aucun document</span><span class="hint" style="font-size: 14px">Le patient n'a encore aucun document dans son dossier.</span></div></sc-if>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="2">
+<div class="card" style="overflow: hidden">
+<button onClick="{{d.toggle}}" aria-expanded="{{d.exp}}" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; width: 100%; border: 0; background: none; text-align: left">
+<span class="vic" style="width: 44px; height: 44px; border-radius: 14px; background: #F4F0FF; color: #6D28D9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M9 13h6M9 17h4"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">{{d.n}}</span><span style="font-size: 14px; color: #667085">{{d.line}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{d.rot}})"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #F0F2F4">
+<sc-for list="{{d.meta}}" as="m" hint-placeholder-count="3"><div style="display: flex; gap: 12px; font-size: 14px"><span style="width: 120px; color: #475467">{{m.k}}</span><span style="flex: 1; font-weight: 600">{{m.v}}</span></div></sc-for>
+<sc-if value="{{d.omni}}" hint-placeholder-val="{{ true }}"><button class="btn bp" style="width: 100%" onClick="{{d.view}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Voir le document</button><span class="hint" style="text-align: center">Lecture dans l’app uniquement · pas de téléchargement</span></sc-if><sc-if value="{{d.ext}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px"><button class="btn bs" style="flex: 1" onClick="{{d.view}}">Voir</button><button class="btn bp" style="flex: 1" onClick="{{d.print}}">Imprimer</button></div><span class="hint" style="text-align: center">Patient créé par vous : impression et partage autorisés</span></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{docsHidden}}" hint-placeholder-val="{{ false }}"><div role="note" style="padding: 14px; border-radius: 14px; background: #F2F4F7; color: #475467; font-size: 14px; font-weight: 600">Documents : non partagés par le patient.</div></sc-if>
+</sc-if>
+
+</div>
+</section>
+<sc-if value="{{capBanner}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position: absolute; left: 12px; right: 12px; top: 64px; z-index: 7; padding: 12px 14px; border-radius: 14px; background: #1D2939; color: #FFF; font-size: 13px; font-weight: 600; line-height: 1.4; box-shadow: 0 8px 24px rgba(16,24,40,.3)">{{capText}}</div></sc-if>
+<sc-if value="{{recCover}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position: absolute; inset: 150px 16px auto; z-index: 7; padding: 18px; border-radius: 18px; background: #FFF; border: 1px solid #E4E7EC; display: flex; flex-direction: column; gap: 6px; text-align: center; box-shadow: 0 8px 24px rgba(16,24,40,.15)"><span style="font-size: 16px; font-weight: 800">Écran enregistré ou partagé</span><span class="hint" style="font-size: 14px">Le dossier est masqué tant que l’enregistrement ou le partage d’écran est actif.</span></div></sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 9; padding: 14px 16px; border-radius: 16px; background: #1D2939; color: #FFF; font-size: 14px; font-weight: 600">{{toastText}}</div></sc-if>
+<sc-if value="{{ended}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position: absolute; inset: 0; z-index: 9; background: rgba(243,245,248,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 0 28px"><span style="width: 60px; height: 60px; border-radius: 30px; background: #F2F4F7; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span style="font-size: 19px; font-weight: 800">L'accès au dossier est terminé</span><span style="font-size: 15px; color: #475467; line-height: 1.5">La consultation est terminée, ou Hedi a retiré l'accès. Le dossier n'est plus visible et rien n'est gardé sur ce téléphone.</span><a href="Agenda-Jour.dc.html" class="btn bp hero" style="width: 100%">Retour à l'agenda</a></div></sc-if>
+<sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Document en lecture seule" style="position: absolute; inset: 0; z-index: 8; background: #1D2939; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; color: #FFF"><button aria-label="Fermer le document" onClick="{{closeView}}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{viewName}}</span><span style="font-size: 12px; color: #C9D4D0">Lecture seule · pas de téléchargement, pas de partage</span></span></div>
+<div style="flex: 1; min-height: 0; padding: 8px 18px 24px; display: flex">
+<sc-if value="{{vLoad}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #FFF"><span class="spin" style="width: 32px; height: 32px; border-width: 3px" aria-hidden="true"></span><span style="font-size: 15px; font-weight: 600">Ouverture du document…</span></div></sc-if>
+<sc-if value="{{vErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #FFF; padding: 0 16px"><span style="font-size: 17px; font-weight: 800">Le document n'a pas pu s'ouvrir</span><span style="font-size: 14px; color: #C9D4D0; line-height: 1.5">Ce n'est pas de votre faute. Rien n'a été enregistré sur ce téléphone.</span><button class="btn" style="background: #FFF; color: #0B1512" onClick="{{vRetry}}">Réessayer</button><span style="font-size: 12px; color: #9FB3AC">Référence pour le support : V8H1-30</span></div></sc-if>
+<sc-if value="{{vOk}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; background: #FFF; border-radius: 6px; position: relative; overflow: hidden; padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; color: #1D2939">
+<span style="font-size: 13px; font-weight: 800">LABORATOIRE D'ANALYSES · TUNIS</span>
+<span style="font-size: 12px; color: #475467">Patient : Hedi Trabelsi · 19/11/2026</span>
+<div style="height: 1px; background: #E4E7EC"></div>
+<sc-for list="{{fakeRows}}" as="r" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; font-size: 12px"><span>{{r.k}}</span><span style="font-weight: 700">{{r.v}}</span></div></sc-for>
+<div aria-hidden="true" style="position: absolute; inset: -40px; display: flex; flex-direction: column; justify-content: space-around; transform: rotate(-28deg); pointer-events: none">
+<sc-for list="{{wm}}" as="w" hint-placeholder-count="6"><span style="white-space: nowrap; font-size: 15px; font-weight: 700; color: rgba(15,130,109,.16)">{{w.t}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"patient":{"editor":"enum","options":["omnicare","externe"],"default":"omnicare"},"depuis":{"editor":"enum","options":["consultation","fiche"],"default":"consultation"},"onglet":{"editor":"enum","options":["resume","historique","documents"],"default":"resume"},"type":{"editor":"enum","options":["tout","ordonnance","analyse","arret","certificat"],"default":"tout"},"partage":{"editor":"enum","options":["complet","partiel"],"default":"complet"},"etat":{"editor":"enum","options":["pret","chargement","erreur"],"default":"pret"},"panneau":{"editor":"enum","options":["aucun","apercu"],"default":"aucun"},"capture":{"editor":"enum","options":["aucune","capture-ios","enregistrement-ios"],"default":"aucune"},"cas":{"editor":"enum","options":["aucun","historique-vide","recherche-vide","documents-vide","apercu-chargement","apercu-erreur","acces-termine"],"default":"aucun"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { fiche: p.depuis === 'fiche' && p.patient !== 'externe', ext: p.patient === 'externe', dtype: p.type ?? 'tout', allMeds: false, allExams: false, visN: 3, toast: null, cas: p.cas ?? 'aucun', vLoad: p.cas === 'apercu-chargement', vErr: p.cas === 'apercu-erreur', view: ['apercu-chargement', 'apercu-erreur'].includes(p.cas) ? 0 : undefined, view0: (p.panneau ?? 'aucun') === 'apercu' ? 0 : null, cap: p.capture ?? 'aucune', tab: (p.panneau === 'apercu' || ['documents-vide', 'apercu-chargement', 'apercu-erreur'].includes(p.cas)) ? 'documents' : ['historique-vide', 'recherche-vide'].includes(p.cas) ? 'historique' : (p.onglet ?? 'resume'), part: (p.partage ?? 'complet') === 'partiel', et: p.etat ?? 'pret', medTab: 'cur', openV: 0, openD: 0, hq: p.cas === 'recherche-vide' ? 'cardiologue' : '' };
+if (this.state.view === undefined) this.state.view = this.state.view0;
+}
+renderVals() {
+const s = this.state;
+const set = (o) => () => this.setState(o);
+const ready = s.et === 'pret';
+const T = [['resume', 'Résumé'], ['historique', 'Historique'], ['documents', 'Documents']];
+const MDE = { 0: [['DOLIPRANE 1000 mg', 'Comprimé', '1 comprimé · 3 fois par jour · 5 jours', 'none'], ['ZYRTEC 10 mg', 'Comprimé', '1 comprimé · 1 fois par jour · 7 jours', 'none']], 1: [['AMLOR 5 mg', 'Comprimé', '1 comprimé · 1 fois par jour · 3 mois', 'none']], 2: [['VOLTARENE 50 mg', 'Comprimé', '1 comprimé · 2 fois par jour · 5 jours', 'none']], 3: [['AMLOR 5 mg', 'Comprimé', '1 comprimé · 1 fois par jour · 3 mois', 'none']], 4: [], 5: [['AMLOR 5 mg', 'Comprimé', '1 comprimé · 1 fois par jour · 1 mois', 'none']] };
+const MD0 = {
+0: [['DOLIPRANE 1000 mg', 'Comprimé', '1 comprimé · 3 fois par jour · 5 jours', 'days', [3, 3, 2, 3, 2], 3], ['HUMEX TOUX SÈCHE', 'Sirop', '10 ml · 3 fois par jour · 5 jours', 'days', [3, 3, 3, 3, 3], 3]],
+1: [['SYMBICORT 200/6', 'Poudre pour inhalation', '1 inhalation · 2 fois par jour · 3 mois', 'bar', 151, 180], ['VENTOLINE 100 µg', 'Suspension pour inhalation', '2 bouffées · si besoin · 3 mois', 'asneeded', 9]],
+2: [['DOLIPRANE 1000 mg', 'Comprimé', '1 comprimé · 3 fois par jour · 5 jours', 'none']]
+};
+const MD = s.ext ? MDE : MD0;
+const medsOf = (i) => (MD[i] || []).map((m) => {
+const o = { n: m[0], f: m[1], p: m[2], tracked: false, untracked: false, hasDays: false, hasBar: false, days: [], untrackedText: '', count: '', pill: '', pBg: '', pFg: '', pct: '0%', daysAria: '' };
+if (s.ext) { o.untracked = true; o.untrackedText = 'Patient sans l’app : pas de suivi des prises'; return o; }
+if (s.part) { o.untracked = true; o.untrackedText = 'Suivi des prises : non partagé par le patient'; return o; }
+if (m[3] === 'none') { o.untracked = true; o.untrackedText = 'Aucune prise notée dans l’app pour ce traitement'; return o; }
+o.tracked = true;
+if (m[3] === 'days') {
+const per = m[5], tot = m[4].length * per, got = m[4].reduce((a, b) => a + b, 0), miss = tot - got;
+o.count = 'Prises notées : ' + got + ' sur ' + tot;
+o.pill = miss ? miss + ' non notée' + (miss > 1 ? 's' : '') : 'Toutes notées'; o.pBg = miss ? '#FFF4E5' : '#E6F8F3'; o.pFg = miss ? '#B54708' : '#0F6F73';
+o.hasDays = true;
+o.days = m[4].map((k, j) => ({ n: j + 1, t: k + '/' + per, bg: k === per ? '#0F826D' : k > 0 ? '#FFE7C2' : '#FFFFFF', fg: k === per ? '#FFFFFF' : k > 0 ? '#92400E' : '#667085', bd: k === 0 ? '1px solid #D0D5DD' : '0' }));
+o.daysAria = m[4].map((k, j) => 'jour ' + (j + 1) + ' : ' + k + ' sur ' + per).join(', ');
+} else if (m[3] === 'bar') {
+const miss = m[5] - m[4];
+o.count = 'Prises notées : ' + m[4] + ' sur ' + m[5]; o.pill = miss + ' non notées'; o.pBg = '#FFF4E5'; o.pFg = '#B54708'; o.hasBar = true; o.pct = Math.round(m[4] * 100 / m[5]) + '%';
+} else { o.count = m[4] + ' prises notées'; o.pill = 'Si besoin'; o.pBg = '#F2F4F7'; o.pFg = '#344054'; }
+return o;
+});
+const VE = [
+['30 nov. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '30 novembre 2026 à 11:34', 'Cabinet El Menzah', 'Toux et fièvre depuis 3 jours', 'Bronchite aiguë', 'Provisoire', 'att', 'Contrôle le 7 déc.'],
+['12 oct. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '12 octobre 2026 à 10:30', 'Cabinet El Menzah', 'Contrôle de tension', 'Hypertension artérielle', 'Confirmé', 'pos', 'Contrôle dans 3 mois'],
+['14 juil. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '14 juillet 2026 à 09:00', 'Cabinet El Menzah', 'Douleur lombaire', 'Lombalgie commune', 'Confirmé', 'pos', 'Si besoin'],
+['2 mai 2026', 'Vous', 'Consultation · Cabinet El Menzah', '2 mai 2026 à 15:30', 'Cabinet El Menzah', 'Bilan annuel', 'Hypertension artérielle', 'Confirmé', 'pos', 'Contrôle dans 3 mois'],
+['8 févr. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '8 février 2026 à 10:00', 'Cabinet El Menzah', 'Maux de tête', 'Céphalées de tension', 'Provisoire', 'att', 'Aucun suivi'],
+['20 nov. 2025', 'Vous', 'Consultation · Cabinet El Menzah', '20 novembre 2025 à 11:00', 'Cabinet El Menzah', 'Première consultation', 'Hypertension artérielle', 'Confirmé', 'pos', 'Contrôle dans 1 mois']
+];
+const V0 = [
+['12 oct. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '12 octobre 2026 à 10:30', 'Cabinet El Menzah', 'Toux persistante', 'Bronchite', 'Confirmé', 'pos', 'Aucun suivi'],
+['3 juin 2026', 'Dr Sami Kallel', 'Pneumologie · Tunis', '3 juin 2026 à 16:00', 'Cabinet Kallel, Tunis', 'Essoufflement à l’effort', 'Asthme', 'Confirmé', 'pos', 'Contrôle dans 6 mois'],
+['15 janv. 2026', 'Vous', 'Consultation · Cabinet El Menzah', '15 janvier 2026 à 09:30', 'Cabinet El Menzah', 'Fièvre', 'Syndrome grippal', 'Provisoire', 'att', 'Si besoin']
+];
+const V = s.ext ? VE : V0;
+const hq = s.hq.trim().toLowerCase();
+const VV = s.cas === 'historique-vide' ? [] : V;
+const vfAll = VV.map((v, i) => ({ v, i })).filter((x) => !hq || x.v.join(' ').toLowerCase().includes(hq));
+const vf = hq ? vfAll : vfAll.slice(0, s.visN);
+const DcE = [
+['Ordonnance', 'Ordonnance · 30 nov. 2026', [['Type', 'Ordonnance'], ['Format', 'PDF'], ['Signée par', 'Vous, le 30 novembre 2026']], 'ordonnance'],
+['Arrêt de travail · 3 jours', 'Arrêt de travail · 30 nov. 2026', [['Type', 'Arrêt de travail'], ['Format', 'PDF'], ['Signé par', 'Vous, le 30 novembre 2026']], 'arret'],
+['Demande d’analyses (NFS)', 'Analyse · 30 nov. 2026', [['Type', 'Demande d’analyses'], ['Format', 'PDF'], ['Signée par', 'Vous, le 30 novembre 2026']], 'analyse'],
+['Ordonnance', 'Ordonnance · 12 oct. 2026', [['Type', 'Ordonnance'], ['Format', 'PDF'], ['Signée par', 'Vous, le 12 octobre 2026']], 'ordonnance'],
+['Bilan lipidique (résultat)', 'Analyse · 20 oct. 2026', [['Type', 'Résultat d’analyse'], ['Format', 'PDF'], ['Ajouté', 'Par vous, le 20 octobre 2026']], 'analyse'],
+['Ordonnance', 'Ordonnance · 14 juil. 2026', [['Type', 'Ordonnance'], ['Format', 'PDF'], ['Signée par', 'Vous, le 14 juillet 2026']], 'ordonnance'],
+['Certificat médical (sport)', 'Certificat · 2 mai 2026', [['Type', 'Certificat médical'], ['Format', 'PDF'], ['Signé par', 'Vous, le 2 mai 2026']], 'certificat'],
+['Ordonnance', 'Ordonnance · 20 nov. 2025', [['Type', 'Ordonnance'], ['Format', 'PDF'], ['Signée par', 'Vous, le 20 novembre 2025']], 'ordonnance']
+];
+const Dc0 = [
+['Analyse de sang (NFS)', 'Analyse · ajouté le 19 nov. 2026', [['Type', 'Analyse'], ['Format', 'PDF'], ['Date du document', 'Ajouté le 19 novembre 2026']]],
+['Ordonnance du 12 oct.', 'Ordonnance · par vous', [['Type', 'Ordonnance'], ['Format', 'PDF'], ['Date du document', '12 octobre 2026']], 'ordonnance']
+];
+const DcAll = s.ext ? DcE : Dc0;
+const Dc = DcAll.filter((d) => s.dtype === 'tout' || d[3] === s.dtype);
+const DT = [['tout', 'Tout'], ['ordonnance', 'Ordonnances'], ['analyse', 'Analyses'], ['arret', 'Arrêts de travail'], ['certificat', 'Certificats']];
+const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 2500); };
+const ME = { cur: [['AMLOR 5 mg · Comprimé', '1 comprimé · 1 fois par jour · depuis nov. 2025'], ['DOLIPRANE 1000 mg · Comprimé', '1 comprimé · 3 fois par jour · jusqu’au 4 déc.'], ['ZYRTEC 10 mg · Comprimé', '1 comprimé · 1 fois par jour · jusqu’au 6 déc.']], old: [['VOLTARENE 50 mg · Comprimé', 'Juillet 2026 · 5 jours'], ['DOLIPRANE 1000 mg · Comprimé', 'Février 2026 · 3 jours'], ['AMLOR 5 mg · Comprimé', 'Nov. 2025 → janv. 2026 · dose changée'], ['IBUPROFENE 400 mg · Comprimé', 'Mai 2025 · 5 jours']] };
+const medAll = s.ext ? ME[s.medTab] : (s.medTab === 'cur' ? [['VENTOLINE 100 µg · Suspension pour inhalation', 'Depuis juin 2026 · Dr Sami Kallel']] : [['DOLIPRANE 1000 mg · Comprimé', 'Janvier 2026 · 5 jours']]);
+const XE = [['Hémogramme (NFS)', 'Demandé le 30 nov. 2026', 'Demandé', 'att'], ['Bilan lipidique', 'Demandé le 12 oct. · résultat ajouté le 20 oct.', 'Résultat', 'pos'], ['Radiographie lombaire', 'Demandée le 14 juil. 2026', 'Demandé', 'att'], ['Glycémie à jeun', 'Demandée le 2 mai · résultat ajouté le 6 mai', 'Résultat', 'pos']];
+const stamp = 'Dr Ben Salem · 30/11/2026 17:32 · OmniCare';
+return {
+isExt: s.ext, bgCons: !s.ext && !s.fiche, bgFiche: s.ext, bgFicheO: s.fiche, closeHref: s.ext ? 'Patient-Fiche-Externe.dc.html' : s.fiche ? 'Patient-Fiche-Accorde.dc.html' : 'Consultation-Remplie.dc.html', closeLabel: s.ext || s.fiche ? 'Fermer et revenir à la fiche' : 'Fermer et revenir à la consultation',
+dlgLabel: s.ext ? 'Dossier médical de Karim Zouari' : 'Passeport médical de Hedi Trabelsi, lecture seule', who: s.ext ? 'Karim Zouari · 52 ans' : 'Hedi Trabelsi · 46 ans',
+banner: s.ext ? 'Patient créé par vous · accès complet · vous écrivez via la consultation' : s.fiche ? 'Lecture seule · accès donné par Hedi jusqu’à demain 18:43 · chaque ouverture est enregistrée' : 'Lecture seule · jusqu’à la fin de la consultation · chaque ouverture est enregistrée',
+vBlood: s.ext ? 'O+' : 'A+', vAllergy: s.ext ? 'Aucune connue' : 'Pénicilline', vChronic: s.ext ? 'Hypertension artérielle' : 'Asthme',
+medMore: medAll.length > 2 && !s.allMeds, medMoreLabel: 'Afficher les ' + medAll.length + ' médicaments', showAllMeds: set({ allMeds: true }),
+examSub: XE.length + ' examens · 2 résultats ajoutés', examList: (s.allExams ? XE : XE.slice(0, 2)).map((x) => ({ n: x[0], d: x[1], st: x[2], tone: x[3] })), examMore: !s.allExams, examMoreLabel: 'Afficher les ' + XE.length + ' examens', showAllExams: set({ allExams: true }),
+visMore: !hq && vfAll.length > s.visN, visMoreLabel: 'Afficher ' + Math.min(3, vfAll.length - s.visN) + ' de plus', showMoreVis: set({ visN: s.visN + 3 }),
+dtypes: DT.map((t) => { const n = t[0] === 'tout' ? DcAll.length : DcAll.filter((d) => d[3] === t[0]).length; return { label: t[1] + ' · ' + n, cls: s.dtype === t[0] ? 'on' : '', pressed: s.dtype === t[0] ? 'true' : 'false', pick: set({ dtype: t[0], openD: 0 }) }; }),
+toast: !!s.toast, toastText: s.toast || '',
+viewing: s.view != null, vLoad: !!s.vLoad, vErr: !!s.vErr, vOk: !s.vLoad && !s.vErr, vRetry: set({ vErr: false, vLoad: false }), ended: s.cas === 'acces-termine', viewName: s.view != null && Dc[s.view] ? Dc[s.view][0] : '', closeView: set({ view: null }),
+fakeRows: [['Hémoglobine', '14,2 g/dL'], ['Hématocrite', '42 %'], ['Globules rouges', '4,8 T/L'], ['Globules blancs', '7,1 G/L'], ['Plaquettes', '250 G/L'], ['VGM', '88 fL'], ['TCMH', '29 pg'], ['CCMH', '33 g/dL']].map((r) => ({ k: r[0], v: r[1] })),
+wm: [1, 2, 3, 4, 5, 6].map(() => ({ t: stamp + '   ' + stamp })),
+capBanner: s.cap === 'capture-ios', capText: 'Capture d’écran détectée. Elle est enregistrée dans le journal d’accès du patient (proposition, à valider).',
+recCover: s.cap === 'enregistrement-ios', blur: s.cap === 'enregistrement-ios' ? 'blur(14px)' : 'none',
+tabs: T.map((t) => { const on = s.tab === t[0]; return { label: t[1], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0F6F73' : '#475467', sh: on ? '0 1px 4px rgba(16,24,40,.12)' : 'none', pick: set({ tab: t[0] }) }; }),
+loading: s.et === 'chargement', isError: s.et === 'erreur', retry: set({ et: 'pret' }),
+isResume: ready && s.tab === 'resume', isHisto: ready && s.tab === 'historique', isDocs: ready && s.tab === 'documents',
+ident: s.ext ? [{ k: 'Nom complet', v: 'Karim Zouari' }, { k: 'Date de naissance', v: '21 septembre 1974 · 52 ans' }, { k: 'Sexe', v: 'Homme' }, { k: 'Téléphone', v: '98 11 24 56' }] : [{ k: 'Nom complet', v: 'Hedi Trabelsi' }, { k: 'Date de naissance', v: '12 mars 1980 · 46 ans' }, { k: 'Sexe', v: 'Homme' }],
+medShared: !s.part, medHidden: s.part, medSub: s.part ? 'Section privée' : s.ext ? '3 traitements en cours' : '1 traitement actif',
+mCur: s.medTab === 'cur' ? 'sel' : '', mOld: s.medTab === 'old' ? 'sel' : '', setCur: set({ medTab: 'cur' }), setOld: set({ medTab: 'old' }),
+medList: (s.allMeds ? medAll : medAll.slice(0, 2)).map((m) => ({ n: m[0], d: m[1] })),
+measures: [{ k: 'Taille', v: s.ext ? '172' : '178', u: 'cm', fg: '#1D2939', bl: '0' }, { k: 'Poids', v: s.ext ? '84' : '82', u: 'kg', fg: '#1D2939', bl: '1px solid #E4E7EC' }, { k: 'IMC', v: s.ext ? '28,4' : '25,9', u: '', fg: '#0F6F73', bl: '1px solid #E4E7EC' }],
+hq: s.hq, setHq: (e) => this.setState({ hq: e.target.value }),
+histoShared: true, histoHidden: false, histCount: vfAll.length + (vfAll.length > 1 ? ' consultations' : ' consultation'), histEmpty: !VV.length, histNoRes: !!VV.length && !vfAll.length, clearHq: set({ hq: '' }),
+visits: vf.map(({ v, i }) => ({ meds: medsOf(i), hasMeds: (MD[i] || []).length > 0, noMeds: !(MD[i] || []).length, medNote: 'Prises notées par le patient dans Ma santé, non vérifiées. « Non notée » ne veut pas dire « non prise ».', pBg: v[7] === 'Provisoire' ? '#FFF4E5' : '#E6F8F3', pFg: v[7] === 'Provisoire' ? '#B54708' : '#0F6F73', date: v[0], dr: v[1], line: v[2], when: v[3], place: v[4], motif: v[5], diag: v[6], dStat: v[7], dTone: v[8], suivi: v[9], open: s.openV === i, exp: s.openV === i ? 'true' : 'false', rot: s.openV === i ? '180deg' : '0deg', toggle: set({ openV: s.openV === i ? -1 : i }) })),
+docsShared: !s.part, docsHidden: s.part, docCount: s.part ? 'Section privée' : s.cas === 'documents-vide' ? 'Aucun document' : DcAll.length + ' documents',
+docEmpty: s.cas === 'documents-vide', docs: (s.cas === 'documents-vide' ? [] : Dc).map((d, i) => ({ omni: !s.ext, ext: s.ext, print: () => toast('Impression · ' + d[0]), view: set({ view: i }), n: d[0], line: d[1], meta: d[2].map((m) => ({ k: m[0], v: m[1] })), open: s.openD === i, exp: s.openD === i ? 'true' : 'false', rot: s.openD === i ? '180deg' : '0deg', toggle: set({ openD: s.openD === i ? -1 : i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

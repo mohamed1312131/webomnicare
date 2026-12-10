@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Imprévu aujourd'hui</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+</style>
+</helmet>
+<div class="scr" style="background: #FFFFFF">
+<div class="top" style="border-bottom: 1px solid #E4E7EC">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}"><button class="ic" aria-label="Retour" onClick="{{goBack}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></sc-if>
+<h1 class="h1" style="font-size: 18px">{{title}}</h1>
+<a href="{{closeHref}}" class="ic" aria-label="Fermer et revenir à l'accueil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+</div>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 20px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; line-height: 1.4">{{offlineText}}</div></sc-if>
+<div class="body" style="gap: 18px; background: #FFFFFF">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div aria-label="Chargement" role="status" style="display: flex; flex-direction: column; gap: 16px"><div style="height: 16px; width: 80%; border-radius: 8px; background: #E9EDEC"></div><div style="height: 52px; border-radius: 12px; background: #E9EDEC"></div><div style="height: 40px; width: 70%; border-radius: 12px; background: #E9EDEC"></div><div style="height: 72px; border-radius: 16px; background: #E9EDEC"></div><div style="height: 120px; border-radius: 20px; background: #E9EDEC"></div><span style="font-size: 14px; color: #475467; text-align: center">{{loadingText}}</span></div></sc-if>
+
+
+
+<sc-if value="{{hasNotice}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; background: {{noticeBg}}; border: 1px solid {{noticeBorder}}"><span style="font-size: 15px; font-weight: 700; color: {{noticeFg}}">{{noticeTitle}}</span><span style="font-size: 14px; color: #475467; line-height: 1.5">{{noticeText}}</span><sc-if value="{{noticeHasAction}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="height: 40px; font-size: 14px; align-self: flex-start; margin-top: 6px" onClick="{{noticeAction}}">{{noticeActionLabel}}</button></sc-if></div></sc-if>
+<sc-if value="{{isChoix}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; font-weight: 800">Que se passe-t-il ?</span>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{choixSub}}</span>
+</div>
+<div class="card" style="overflow: hidden">
+<button onClick="{{goRetard}}" aria-disabled="{{rowDis}}" style="opacity: {{rowOp}}; pointer-events: {{rowPe}}; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 12px 16px; box-sizing: border-box; border: 0; background: #FFFFFF; text-align: left">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je suis en retard</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Les patients d'aujourd'hui voient le retard estimé. Rien n'est déplacé.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button onClick="{{goPartir}}" aria-disabled="{{rowDis}}" style="opacity: {{rowOp}}; pointer-events: {{rowPe}}; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 12px 16px; box-sizing: border-box; border: 0; border-top: 1px solid #F0F2F4; background: #FFFFFF; text-align: left">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FDECEC; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/><path d="m15 12 5 0"/><path d="m17 9 3 3-3 3"/><path d="M10 12h5"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je dois partir maintenant</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Pour une urgence. Les patients reçoivent une notification ; vous direz plus tard quand vous revenez.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<a href="Fermer-Plage-Journee.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 12px 16px; box-sizing: border-box; border-top: 1px solid #F0F2F4">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #F2F4F7; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je ne peux pas venir aujourd'hui</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Maladie ou empêchement. Vous choisissez pour chaque rendez-vous.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #F7F9F8">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<span style="font-size: 13px; color: #475467; line-height: 1.5">La raison reste privée. Les patients lisent seulement « retard » ou « urgence ».</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isRetard}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #475467">Retard estimé</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{delays}}" as="d" hint-placeholder-count="4"><button class="chip {{d.cls}}" style="height: 48px; font-size: 15px" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="border-radius: 16px; background: #FFF4E5; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #92400E">Ce que voient les patients</span>
+<span style="font-size: 15px; font-weight: 600; color: #1D2939; line-height: 1.5">« Votre médecin a environ {{delayLabel}} de retard. Votre rendez-vous est maintenu. »</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">8 rendez-vous concernés</h2><span style="font-size: 14px; color: #475467">Heure prévue → heure estimée</span></div>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; box-sizing: border-box; border-top: {{r.border}}">
+<span style="width: 92px; font-size: 14px; font-weight: 700">{{r.t}} <span style="color: #92400E">→ {{r.est}}</span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{r.n}}</span><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #475467">{{r.s}}</span></sc-if></span>
+<sc-if value="{{r.noApp}}" hint-placeholder-val="{{ false }}"><span class="pill neu">Externe</span></sc-if>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #475467; line-height: 1.5">Patients OmniCare : notification. « Externe » : sans application, informé par votre secrétariat. Le retard s'efface tout seul ce soir.</span>
+</div>
+<button class="btn bp" style="height: 52px; background: {{ctaBg}}" disabled="{{ctaDis}}" onClick="{{announce}}">{{announceLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isRetardFait}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 12px 0 4px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">{{doneTitle}}</h2>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{doneText}}</span>
+</div>
+<sc-if value="{{hasCalls}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Patients externes</h2><span style="font-size: 14px; color: #475467; line-height: 1.5">Sans application : votre secrétariat les informe.</span></div>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{calls}}" as="n" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-top: {{n.border}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{n.n}}</span><span style="font-size: 13px; color: #475467">{{n.t}} · {{n.what}}</span></span>
+<span class="pill neu">Secrétariat</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<a href="{{homeHref}}" class="btn bp" style="height: 52px">Retour à l'accueil</a>
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}"><button class="btn bs" onClick="{{goRetard}}">Modifier le retard</button></sc-if>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ true }}"><button class="btn bq" onClick="{{clear}}">{{clearLabel}}</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isPartir}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #475467; line-height: 1.5">Rien n'est annulé. Les patients sont prévenus maintenant, et vous décidez de la suite dès que vous savez.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #475467">Retour prévu</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{backs}}" as="b" hint-placeholder-count="3"><button class="chip {{b.cls}}" style="height: 44px; font-size: 14px" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for>
+</div>
+</div>
+<div style="border-radius: 16px; background: #FFF4E5; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #92400E">Ce que voient les patients</span>
+<span style="font-size: 15px; font-weight: 600; color: #1D2939; line-height: 1.5">{{leaveMsg}}</span>
+</div>
+<div class="card" style="overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px"><span style="flex: 1; font-size: 15px; font-weight: 600">En salle d'attente</span><span style="font-size: 15px; font-weight: 700">3</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border-top: 1px solid #F0F2F4"><span style="flex: 1; font-size: 15px; font-weight: 600">Rendez-vous suivants aujourd'hui</span><span style="font-size: 15px; font-weight: 700">5</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border-top: 1px solid #F0F2F4"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Dont patients externes</span><span style="font-size: 13px; color: #475467">Informés par votre secrétariat</span></span><span class="pill neu">2</span></div>
+</div>
+<button class="btn bp" style="height: 52px; background: {{ctaBg}}" disabled="{{ctaDis}}" onClick="{{leave}}">{{leaveLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isPartirFait}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 20px; background: #FFF4E5; border: 1px solid #F8DDB4">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #92400E">Absent pour une urgence</span>
+<span style="font-size: 17px; font-weight: 700">Depuis 10:42 · {{backText}}</span>
+<span style="font-size: 14px; color: #6B3A0C">6 patients informés dans l'application.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Patients externes</h2><span style="font-size: 14px; color: #475467; line-height: 1.5">Sans application : votre secrétariat les informe.</span></div>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{calls}}" as="n" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-top: {{n.border}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{n.n}}</span><span style="font-size: 13px; color: #475467">{{n.t}} · {{n.what}}</span></span>
+<span class="pill neu">Secrétariat</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Dès que vous savez</h2>
+<div class="card" style="overflow: hidden">
+<button onClick="{{openReturn}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border: 0; background: #FFFFFF; text-align: left">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je reprends vers…</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Les patients voient l'heure de reprise.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<a href="Fermer-Plage-Reste.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border-top: 1px solid #F0F2F4">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FDECEC; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="m4 4 16 16"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je ne reviens pas aujourd'hui</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Fermer le reste de la journée : Garder ou Annuler pour chaque rendez-vous.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<button onClick="{{backNow}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px; box-sizing: border-box; border: 0; border-top: 1px solid #F0F2F4; background: #FFFFFF; text-align: left">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #1D2939">Je suis de retour</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Les consultations reprennent. Les patients sont informés.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+<a href="Accueil-Parti.dc.html" class="btn bq">Retour à l'accueil</a>
+</sc-if>
+
+</div>
+
+<sc-if value="{{returnSheet}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeReturn}}"></button>
+<section class="sheet" role="dialog" aria-label="Heure de reprise">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<h2 class="h2" style="font-size: 18px">Je reprends vers…</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{resume}}" as="r" hint-placeholder-count="4"><button class="chip" style="height: 48px; font-size: 15px" onClick="{{r.pick}}">{{r.label}}</button></sc-for>
+</div>
+<button class="btn bq" onClick="{{closeReturn}}">Annuler</button>
+</section>
+</sc-if>
+<sc-if value="{{errSheet}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{errClose}}"></button>
+<section class="sheet" role="alertdialog" aria-label="{{errTitle}}">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<span style="width: 48px; height: 48px; border-radius: 24px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+<h2 class="h2" style="font-size: 18px">{{errTitle}}</h2>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5">{{errText}}</p>
+<span style="font-size: 13px; color: #667085">Référence pour le support : B4C2-17</span>
+<button class="btn bp" onClick="{{errRetry}}">Réessayer</button>
+<button class="btn bq" onClick="{{errClose}}">Fermer</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["choix","retard","retard-fait","partir","partir-fait"],"default":"choix"},"etat":{"editor":"enum","options":["normal","chargement","envoi","erreur","hors-connexion","plus-de-rdv","deja-annonce"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const st = p.step ?? 'choix';
+this.state = { etat: p.etat ?? 'normal', errOpen: (p.etat ?? 'normal') === 'erreur', step: st, delay: 30, back: 'inconnu', resumeAt: null, cleared: false, notified: {}, sheet: false, prev: [] };
+}
+renderVals() {
+const s = this.state;
+const REM = [
+{ t: '10:30', n: 'Amira Kefi', s: 'En salle d’attente', app: true },
+{ t: '11:00', n: 'Hedi Trabelsi', s: 'En salle d’attente', app: false },
+{ t: '11:30', n: 'Sarra Gharbi', s: '', app: true },
+{ t: '12:00', n: 'Mohamed Jlassi', s: 'En salle d’attente', app: true },
+{ t: '14:00', n: 'Nour Ayari', s: '', app: true },
+{ t: '14:30', n: 'Karim Zouari', s: '', app: false },
+{ t: '15:00', n: 'Inès Saidi', s: '', app: true },
+{ t: '16:30', n: 'Walid Hammami', s: '', app: true }];
+const add = (t, m) => { const p = t.split(':'); let x = +p[0] * 60 + +p[1] + m; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+const lab = (m) => m === 60 ? '1 h' : m + ' min';
+const go = (step) => () => this.setState({ step, prev: [...s.prev, s.step], sheet: false });
+const T = { choix: 'Imprévu aujourd’hui', retard: 'Je suis en retard', 'retard-fait': 'Retard annoncé', partir: 'Je dois partir', 'partir-fait': 'Absent pour une urgence' };
+const callsFor = (what) => REM.filter((r) => !r.app).map((r, i) => ({ n: r.n, t: r.t, what, border: i ? '1px solid #F0F2F4' : '0', done: !!s.notified[r.n], toggle: () => this.setState({ notified: { ...s.notified, [r.n]: !s.notified[r.n] } }) }));
+const resumeMode = !!s.resumeAt;
+const et = s.etat;
+const doAnnounce = () => this.setState({ step: 'retard-fait', prev: [...s.prev, s.step], resumeAt: null, cleared: false, notified: {}, etat: 'normal', errOpen: false });
+const doLeave = () => this.setState({ step: 'partir-fait', prev: [...s.prev, s.step], notified: {}, etat: 'normal', errOpen: false });
+const BK = [['inconnu', 'Je ne sais pas'], ['1h', 'Dans 1 h environ'], ['2h', 'Dans 2 h environ']];
+const backText = s.back === 'inconnu' ? 'retour non précisé' : (s.back === '1h' ? 'retour vers 11:45' : 'retour vers 12:45');
+let doneTitle = 'Retard annoncé : ' + lab(s.delay), doneText = '6 patients informés dans l’application. Le retard s’efface tout seul ce soir.';
+let what = 'retard ' + lab(s.delay);
+if (resumeMode) { doneTitle = 'Reprise annoncée vers ' + s.resumeAt; doneText = '6 patients informés : « Le médecin reprend les consultations vers ' + s.resumeAt + '. Votre rendez-vous est maintenu. »'; what = 'reprise vers ' + s.resumeAt; }
+if (s.cleared) { doneTitle = resumeMode ? 'Consultations reprises' : 'Retard retiré'; doneText = resumeMode ? '6 patients informés : les consultations reprennent.' : '6 patients informés : votre médecin est à l’heure.'; what = 'à l’heure'; }
+const noRdv = et === 'plus-de-rdv', blocked = et === 'envoi' || et === 'hors-connexion';
+return {
+choixSub: noRdv ? 'Jeudi 26 novembre · Cabinet El Menzah · aucun rendez-vous restant' : 'Jeudi 26 novembre · Cabinet El Menzah · 8 rendez-vous restants',
+rowOp: noRdv ? '0.45' : '1', rowPe: noRdv ? 'none' : 'auto', rowDis: noRdv ? 'true' : 'false',
+ctaDis: blocked ? 'true' : 'false', ctaBg: et === 'envoi' ? '#5FA897' : (et === 'hors-connexion' ? '#D0D5DD' : '#0F826D'),
+announceLabel: et === 'envoi' ? 'Annonce en cours…' : 'Annoncer le retard', leaveLabel: et === 'envoi' ? 'Envoi en cours…' : 'Prévenir les patients',
+offline: et === 'hors-connexion', offlineText: 'Hors connexion · les patients ne peuvent pas être prévenus sans réseau', loading: et === 'chargement' && s.step === 'choix', loadingText: 'Chargement de vos rendez-vous d’aujourd’hui…',
+hasNotice: (noRdv || et === 'deja-annonce') && s.step === 'choix', noticeBg: noRdv ? '#F7F9F8' : '#FFF4E5', noticeBorder: noRdv ? '#E4E7EC' : '#F8DDB4', noticeFg: noRdv ? '#1D2939' : '#92400E',
+noticeTitle: noRdv ? 'Plus de rendez-vous aujourd’hui' : 'Retard de 30 min déjà annoncé à 10:15',
+noticeText: noRdv ? 'Rien à annoncer : vos patients du jour sont déjà passés. Pour un autre jour, utilisez « Ajouter une absence » depuis l’agenda.' : '6 patients ont été notifiés. Vous pouvez le modifier ou le retirer.',
+noticeHasAction: et === 'deja-annonce', noticeActionLabel: 'Modifier le retard', noticeAction: () => this.setState({ step: 'retard', prev: [...s.prev, s.step], etat: 'normal' }),
+errSheet: et === 'erreur' && s.errOpen, errTitle: s.step === 'partir' ? 'Les patients n’ont pas été prévenus' : 'Le retard n’a pas été annoncé', errText: 'Aucun patient n’a reçu de message. Réessayez dans un instant.',
+errClose: () => this.setState({ errOpen: false }), errRetry: () => s.step === 'partir' ? doLeave() : doAnnounce(),
+title: T[s.step], hasBack: s.prev.length > 0 && !s.cleared,
+goBack: () => { const pr = [...s.prev]; const last = pr.pop(); this.setState({ step: last, prev: pr }); },
+closeHref: s.step === 'partir-fait' ? 'Accueil-Parti.dc.html' : (s.step === 'retard-fait' && !s.cleared ? 'Accueil-Retard.dc.html' : 'Main.dc.html'),
+isChoix: s.step === 'choix' && !(et === 'chargement'), isRetard: s.step === 'retard', isRetardFait: s.step === 'retard-fait', isPartir: s.step === 'partir', isPartirFait: s.step === 'partir-fait',
+goRetard: go('retard'), goPartir: go('partir'),
+delays: [15, 30, 45, 60].map((m) => ({ label: lab(m), cls: s.delay === m ? 'on' : '', pressed: s.delay === m ? 'true' : 'false', pick: () => this.setState({ delay: m }) })),
+delayLabel: lab(s.delay),
+rows: REM.map((r, i) => ({ ...r, est: add(r.t, s.delay), hasSub: !!r.s, noApp: !r.app, border: i ? '1px solid #F0F2F4' : '0' })),
+announce: () => et === 'erreur' ? this.setState({ errOpen: true }) : doAnnounce(),
+doneTitle, doneText, hasCalls: true, calls: callsFor(s.step === 'partir-fait' ? 'urgence, rendez-vous maintenu' : what),
+homeHref: s.cleared ? 'Main.dc.html' : 'Accueil-Retard.dc.html',
+canEdit: !s.cleared && !resumeMode, canClear: !s.cleared,
+clearLabel: resumeMode ? 'Je suis de retour' : 'Je suis à l’heure maintenant',
+clear: () => this.setState({ cleared: true, notified: {} }),
+backs: BK.map((b) => ({ label: b[1], cls: s.back === b[0] ? 'on' : '', pressed: s.back === b[0] ? 'true' : 'false', pick: () => this.setState({ back: b[0] }) })),
+leaveMsg: s.back === 'inconnu' ? '« Le médecin a dû s’absenter pour une urgence. Votre rendez-vous n’est pas annulé. Vous serez informé de la suite. »' : '« Le médecin a dû s’absenter pour une urgence et reprend vers ' + (s.back === '1h' ? '11:45' : '12:45') + '. Votre rendez-vous n’est pas annulé. »',
+leave: () => et === 'erreur' ? this.setState({ errOpen: true }) : doLeave(),
+backText,
+openReturn: () => this.setState({ sheet: true }), closeReturn: () => this.setState({ sheet: false }), returnSheet: s.sheet,
+resume: ['11:30', '12:00', '12:30', '14:00'].map((h) => ({ label: 'Vers ' + h, pick: () => this.setState({ sheet: false, step: 'retard-fait', prev: [...s.prev, s.step], resumeAt: h, cleared: false, notified: {} }) })),
+backNow: () => this.setState({ step: 'retard-fait', prev: [...s.prev, s.step], resumeAt: 'maintenant', cleared: true, notified: {} })
+};
+}
+}
+</script>
+</body>
+</html>

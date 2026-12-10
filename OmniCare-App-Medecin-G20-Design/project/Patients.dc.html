@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Patients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr" style="background: #FFFFFF">
+<dc-import name="TopBar" badge="3" urgences="on" hint-size="390px,64px"></dc-import>
+
+<div style="padding: 12px 20px 10px; display: flex; flex-direction: column; gap: 12px; flex: none">
+<div style="display: flex; align-items: center; gap: 10px"><h1 style="margin: 0; flex: 1; font-size: 26px; font-weight: 700; letter-spacing: -0.3px">Patients</h1><a href="Patient-Ajout.dc.html" class="btn bp" style="height: 40px; padding: 0 14px; font-size: 14px; border-radius: 20px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</a></div>
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid {{qBd}}; border-radius: 14px; background: #FFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input aria-label="Rechercher un patient" placeholder="Nom, téléphone ou date de naissance" autocomplete="off" value="{{q}}" onInput="{{setQ}}" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"><sc-if value="{{searching}}" hint-placeholder-val="{{ false }}"><span class="spin" style="width: 16px; height: 16px; border-width: 2px; color: #0F826D" aria-label="Recherche en cours"></span></sc-if><sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"><button aria-label="Effacer" onClick="{{clearQ}}" style="width: 30px; height: 30px; border: 0; border-radius: 15px; background: #F2F4F7; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></sc-if></label>
+<div role="radiogroup" aria-label="Type de patient" style="display: flex; gap: 8px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button class="chip {{c.cls}}" role="radio" aria-checked="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+</div>
+
+<div class="body scrl" style="gap: 10px; padding-top: 2px; padding-bottom: 110px; background: #FFFFFF">
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; line-height: 1.4">Hors connexion · liste de 11:18. La recherche reviendra avec le réseau.</div></sc-if>
+<sc-if value="{{slow}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #F2F4F7; color: #344054; font-size: 13px; font-weight: 600">La recherche prend plus de temps que d'habitude…</div></sc-if>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Chargement des patients" style="display: flex; flex-direction: column"><sc-for list="{{skel}}" as="k" hint-placeholder-count="6"><div style="display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: {{k.b}}"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9EDEC; flex: none"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="height: 14px; width: 55%; border-radius: 7px; background: #E9EDEC"></div><div style="height: 12px; width: 75%; border-radius: 6px; background: #EEF1F0"></div></div></div></sc-for></div></sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 32px 8px"><span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF4E5; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><span style="font-size: 17px; font-weight: 700">Vos patients n'ont pas pu être chargés</span><span style="font-size: 15px; color: #475467">Ce n'est pas de votre faute. Réessayez dans un instant.</span><button class="btn bp hero" onClick="{{retry}}">Réessayer</button><span style="font-size: 13px; color: #667085">Référence pour le support : P5L2-19</span></div></sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 36px 8px"><span style="width: 64px; height: 64px; border-radius: 32px; background: #E6F8F3; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span style="font-size: 18px; font-weight: 800">Pas encore de patients</span><span style="font-size: 15px; color: #475467; line-height: 1.5">Les patients qui réservent avec vous sur OmniCare apparaissent ici. Vous pouvez aussi ajouter un patient externe.</span><a href="Patient-Ajout.dc.html" class="btn bp hero">Ajouter un patient</a></div></sc-if>
+
+<sc-if value="{{noRes}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 28px 8px"><span style="font-size: 17px; font-weight: 800">Aucun patient pour « {{q}} »</span><span style="font-size: 14px; color: #475467; line-height: 1.5">Vérifiez l'orthographe, ou cherchez par téléphone (8 chiffres) ou date de naissance (12/03/1980).</span><div style="display: flex; gap: 8px"><button class="btn bs" onClick="{{clearQ}}">Effacer</button><a href="Patient-Ajout.dc.html" class="btn bp">Ajouter un patient</a></div></div></sc-if>
+
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; font-weight: 700; color: #667085; text-transform: uppercase; letter-spacing: .4px">{{listLabel}}</span>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<a href="{{r.href}}" aria-label="{{r.aria}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: {{r.bt}}; min-height: 64px">
+<span class="av" style="background: {{r.avBg}}; color: {{r.avFg}}">{{r.ini}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span class="pill {{r.tagCls}}" style="font-size: 11px; padding: 2px 8px; flex: none">{{r.tag}}</span></span>
+<span style="font-size: 13px; color: #344054">{{r.id2}}</span>
+<span style="font-size: 13px; color: #667085">{{r.line}}</span>
+<sc-if value="{{r.homo}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #92400E; font-weight: 700">Même nom qu'un autre patient · vérifiez la date de naissance</span></sc-if>
+</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><button class="btn bs" style="height: 44px" onClick="{{more}}">Afficher 20 de plus</button></sc-if>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4"><dc-import name="TabBar" active="patients" demandes="2" hint-size="390px,92px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etat":{"editor":"enum","options":["liste","recherche","homonymes","aucun-resultat","vide","chargement","erreur","hors-connexion","lent"],"default":"liste"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const e = p.etat ?? 'liste';
+this.state = { e, f: 'tous', q: e === 'recherche' ? 'trab' : e === 'homonymes' ? 'ben ali' : e === 'aucun-resultat' ? 'zoghlami' : e === 'lent' ? 'mans' : '', more: false };
+}
+renderVals() {
+const s = this.state, e = s.e;
+const P = [
+['Hedi Trabelsi', 'HT', 46, '12/03/1980', '22451807', 'omni', 'Vu aujourd’hui · RDV lun. 7 déc. 10:30', 'Patient-Fiche.dc.html'],
+['Karim Zouari', 'KZ', 52, '21/09/1974', '98112456', 'ext', 'Vu aujourd’hui', 'Patient-Fiche-Externe.dc.html'],
+['Youssef Mansouri', 'YM', 27, '05/02/1999', '55230981', 'omni', 'RDV demain 09:30', 'Patient-Fiche.dc.html'],
+['Sarra Gharbi', 'SG', 8, '04/06/2018', '24980133', 'omni', 'Vue le 12 oct. · compte de Leila Gharbi', 'Patient-Fiche.dc.html'],
+['Mohamed Ben Ali', 'MB', 61, '02/01/1965', '97440218', 'omni', 'Vu le 3 sept.', 'Patient-Fiche.dc.html'],
+['Mohamed Ben Ali', 'MB', 34, '17/08/1992', '29776310', 'ext', 'Vu le 15 juin', 'Patient-Fiche-Externe.dc.html'],
+['Amel Jaziri', 'AJ', 39, '28/11/1987', '52004417', 'ext', 'Vue le 2 juin', 'Patient-Fiche-Externe.dc.html'],
+['Nour Chaabane', 'NC', 5, '19/03/2021', '23118875', 'omni', 'Vue le 20 mai · compte de Rim Chaabane', 'Patient-Fiche.dc.html'],
+['Walid Hammami', 'WH', 58, '07/07/1968', '21655490', 'ext', 'Vu le 4 avr.', 'Patient-Fiche-Externe.dc.html']
+];
+const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const q = norm(s.q.trim()), qd = s.q.replace(/\D/g, '');
+const names = {}; P.forEach((p) => { names[p[0]] = (names[p[0]] || 0) + 1; });
+let list = P.filter((p) => s.f === 'tous' || p[5] === s.f);
+if (q) list = list.filter((p) => norm(p[0]).includes(q) || (qd.length >= 2 && (p[4].includes(qd) || p[3].replace(/\D/g, '').includes(qd))));
+if (!s.more && !q) list = list.slice(0, 7);
+const special = ['chargement', 'erreur', 'vide'].includes(e) && !s.retried;
+const off = e === 'hors-connexion';
+const F = [['tous', 'Tous'], ['omni', 'OmniCare'], ['ext', 'Externes']];
+const tel = (t) => t.slice(0, 2) + ' ' + t.slice(2, 4) + ' ' + t.slice(4, 6) + ' ' + t.slice(6);
+return {
+q: s.q, setQ: (ev) => this.setState({ q: ev.target.value }), hasQ: !!s.q && e !== 'lent', clearQ: () => this.setState({ q: '' }), qBd: s.q ? '#0F826D' : '#7D8B86',
+searching: e === 'lent', slow: e === 'lent', offline: off,
+chips: F.map((f) => ({ label: f[1], cls: s.f === f[0] ? 'on' : '', pressed: s.f === f[0] ? 'true' : 'false', pick: () => this.setState({ f: f[0] }) })),
+loading: e === 'chargement' && !s.retried, isError: e === 'erreur' && !s.retried, retry: () => this.setState({ retried: true }),
+isEmpty: e === 'vide' && !s.retried, skel: [0, 1, 2, 3, 4, 5].map((i) => ({ b: i ? '1px solid #F0F2F4' : '0' })),
+noRes: !special && e !== 'lent' && !!q && !list.length,
+showList: !special && e !== 'lent' && list.length > 0,
+listLabel: q ? list.length + (list.length > 1 ? ' patients trouvés' : ' patient trouvé') : 'Récents · 248 patients',
+rows: list.map((p, i) => ({ name: p[0], ini: p[1], id2: p[2] + ' ans · né' + (['Sarra Gharbi', 'Amel Jaziri', 'Nour Chaabane'].includes(p[0]) ? 'e' : '') + ' le ' + p[3], line: p[6], tag: p[5] === 'omni' ? 'OmniCare' : 'Externe', tagCls: p[5] === 'omni' ? 'pos' : 'neu', avBg: p[5] === 'omni' ? '#176B5B' : '#E9EDEC', avFg: p[5] === 'omni' ? '#FFFFFF' : '#344054', homo: names[p[0]] > 1, href: off ? '#' : p[7], bt: i ? '1px solid #F0F2F4' : '0', aria: p[0] + ', ' + p[2] + ' ans, né le ' + p[3] + ', ' + (p[5] === 'omni' ? 'patient OmniCare' : 'patient externe') + ', téléphone ' + tel(p[4]) })),
+hasMore: !q && !s.more, more: () => this.setState({ more: true })
+};
+}
+}
+</script>
+</body>
+</html>

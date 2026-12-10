@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche patient</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F2F4F7}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:#475467;padding:0 6px}
+.seg button.sel{background:#FFF;color:#1D2939;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sec{background:#FFF;border:1px solid #E4E7EC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sech{display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:14px;background:#E6F8F3;color:#0F6F73;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sect{margin:0;font-size:17px;font-weight:800;flex:1}
+.err{font-size:13px;color:#B91C1C;font-weight:600;display:flex;gap:6px;align-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px dashed #9ED9C9;background:#F6FBFA;color:#0F6F73;font-size:14px;font-weight:700;width:100%;box-sizing:border-box}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#0F6F73;font-size:13px;font-weight:700}
+.tog{width:46px;height:28px;border-radius:14px;background:#D0D5DD;position:relative;border:0;flex:none;padding:0}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#FFF;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.ton{background:#0F826D} .tog.ton::after{left:21px}
+.line{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;background:#F7F9F8}
+.hint{font-size:13px;color:#667085;line-height:1.4}
+.vit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F4}
+.vic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrl>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="scr" style="background: #F3F5F8">
+<header style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #FFF; border-bottom: 1px solid #E4E7EC; flex: none; z-index: 3">
+<a href="Patients.dc.html" class="ic" style="border: 0" aria-label="Retour aux patients"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<span class="av" style="width: 48px; height: 48px; border-radius: 24px; background: {{avBg}}; color: {{avFg}}; font-size: 16px">{{ini}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{name}}</span><span class="pill {{tagCls}}" style="font-size: 11px; padding: 2px 8px; flex: none">{{tag}}</span></span><span style="font-size: 13px; color: #344054">{{id2}}</span></span>
+</header>
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; flex: none">Hors connexion · infos de 11:18 · actions indisponibles</div></sc-if>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div class="body" role="status" aria-label="Chargement de la fiche"><div style="height: 52px; border-radius: 14px; background: #E4E8EC"></div><div style="height: 90px; border-radius: 20px; background: #E4E8EC"></div><div style="height: 170px; border-radius: 20px; background: #E4E8EC"></div><div style="height: 120px; border-radius: 20px; background: #E4E8EC"></div></div></sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div class="body" role="alert" style="align-items: center; justify-content: center; text-align: center; gap: 10px"><span style="font-size: 18px; font-weight: 800">La fiche n'a pas pu s'ouvrir</span><span style="font-size: 15px; color: #475467">Ce n'est pas de votre faute. Réessayez dans un instant.</span><button class="btn bp hero" onClick="{{retry}}">Réessayer</button><span style="font-size: 13px; color: #667085">Référence pour le support : F7Q3-55</span></div></sc-if>
+
+<sc-if value="{{gone}}" hint-placeholder-val="{{ false }}"><div class="body" role="alert" style="align-items: center; justify-content: center; text-align: center; gap: 10px"><span style="font-size: 18px; font-weight: 800">Ce patient n'est plus dans votre liste</span><span style="font-size: 15px; color: #475467; line-height: 1.5">Son compte a été fermé ou fusionné avec un autre. Vos rendez-vous passés restent dans l'agenda.</span><a href="Patients.dc.html" class="btn bp hero">Retour aux patients</a></div></sc-if>
+
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<div class="body scrl" style="gap: 12px; padding: 14px 16px 110px">
+<a href="Nouveau-RDV.dc.html" class="btn bp hero" style="opacity: {{actOp}}; pointer-events: {{actPe}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>Planifier un rendez-vous</a>
+
+<sc-if value="{{family}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 14px; border-radius: 14px; background: #FFF; border: 1px solid #E4E7EC; font-size: 14px; color: #344054">Compte géré par <b>Leila Gharbi</b> (sa mère) · c'est elle qui reçoit les notifications</div></sc-if>
+
+<section class="sec" style="gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Prochain rendez-vous</h2>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><a href="RDV-Fiche-Confirme.dc.html" style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 12px; background: #F7F9F8; border: 1px solid #E4E7EC; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none"><span style="font-size: 10px; font-weight: 800; color: #B42318">DÉC</span><span style="font-size: 17px; font-weight: 800; line-height: 1">7</span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Lundi 7 décembre · 10:30</span><span class="hint">Contrôle · Cabinet El Menzah</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></sc-if>
+<sc-if value="{{noNext}}" hint-placeholder-val="{{ false }}"><span class="hint" style="font-size: 14px">Aucun rendez-vous prévu.</span></sc-if>
+</section>
+
+<sc-if value="{{isExt}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 0"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Dossier médical</h2><a href="Dossier-Externe.dc.html" style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #0F826D">Tout voir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+<section class="sec" aria-label="À savoir" style="gap: 2px; padding: 12px 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">À savoir</h2><span class="hint" style="font-size: 12px">Patient créé par vous · accès complet</span></div>
+<sc-for list="{{vitals}}" as="v" hint-placeholder-count="3"><div class="vit"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #667085">{{v.k}}</span><span style="font-size: 15px; font-weight: 700; color: {{v.fg}}">{{v.v}}</span></span></div></sc-for>
+</section>
+<section class="sec" style="gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Médicaments en cours</h2><span class="hint" style="font-size: 12px">3 en cours</span></div>
+<sc-for list="{{curMeds}}" as="m" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F7F9F8"><span style="font-size: 15px; font-weight: 700">{{m.n}}</span><span class="hint">{{m.d}}</span></div></sc-for>
+<a href="Dossier-Externe.dc.html" style="display: flex; align-items: center; gap: 6px; padding-top: 4px; font-size: 14px; font-weight: 700; color: #0F826D">Voir les 3 médicaments et les anciens<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+</section>
+<section class="sec" style="gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Dernières consultations</h2><span class="hint" style="font-size: 12px">6 au total</span></div>
+<sc-for list="{{lastCons}}" as="c" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: {{c.bt}}"><div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 15px; font-weight: 700">{{c.date}}</span><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{c.pBg}}; color: {{c.pFg}}">{{c.stat}}</span></div><span style="font-size: 14px; color: #344054; line-height: 1.4"><b>Motif :</b> {{c.motif}}</span><span style="font-size: 14px; color: #344054; line-height: 1.4"><b>Diagnostic :</b> {{c.diag}}</span><span class="hint">{{c.rx}}</span></div></sc-for>
+<a href="Dossier-Externe-Historique.dc.html" style="display: flex; align-items: center; gap: 6px; padding-top: 4px; font-size: 14px; font-weight: 700; color: #0F826D">Voir les 6 consultations<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+</section>
+<section class="sec" style="gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Examens demandés</h2><span class="hint" style="font-size: 12px">4 · 2 résultats</span></div>
+<sc-for list="{{lastExams}}" as="x" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: {{x.bt}}"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{x.n}}</span><span class="hint">{{x.d}}</span></span><span class="pill {{x.tone}}" style="font-size: 11px">{{x.st}}</span></div></sc-for>
+<a href="Dossier-Externe.dc.html" style="display: flex; align-items: center; gap: 6px; padding-top: 4px; font-size: 14px; font-weight: 700; color: #0F826D">Voir les 4 examens<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+</section>
+<section class="sec" style="gap: 4px"><div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 4px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Documents</h2><span class="hint" style="font-size: 12px">8 au total</span></div>
+<sc-for list="{{docTypes}}" as="t" hint-placeholder-count="4"><a href="{{t.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: {{t.bt}}"><span style="width: 36px; height: 36px; border-radius: 10px; background: #F4F0FF; color: #6D28D9; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{t.label}}</span><span class="hint">{{t.sub}}</span></span><span style="font-size: 14px; font-weight: 700; color: #475467">{{t.n}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{isOmni}}" hint-placeholder-val="{{ true }}"><section class="sec" style="gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 800">{{visitsTitle}}</h2><span class="hint" style="font-size: 12px">{{visitsCount}}</span></div>
+<sc-for list="{{visits}}" as="v" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: {{v.bt}}">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 15px; font-weight: 700">{{v.date}}</span><span class="pill {{v.tone}}" style="font-size: 11px; padding: 2px 8px">{{v.status}}</span></div>
+<span class="hint">{{v.kind}}</span>
+<sc-if value="{{v.hasContent}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #344054; line-height: 1.4"><b>Motif :</b> {{v.motif}} · <b>Diagnostic :</b> {{v.diag}}</span><span class="hint">{{v.rx}}</span></sc-if>
+</div>
+</sc-for>
+</section></sc-if>
+
+<sc-if value="{{isOmni}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{openLock}}" class="sec" style="flex-direction: row; align-items: center; gap: 12px; background: {{recBg}}; border-color: {{recBd}}; text-align: left; width: 100%; opacity: {{actOp}}"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FFF; border: 1px solid #E4E7EC; color: {{recFg}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 800">Dossier médical</span><span style="font-size: 13px; color: {{recFg}}; font-weight: 700">{{recStatus}}</span><span style="font-size: 13px; color: #475467; line-height: 1.4">{{recSub}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</sc-if>
+
+<sc-if value="{{isOmni}}" hint-placeholder-val="{{ true }}"><section class="sec" style="gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Documents signés par vous</h2>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: {{d.bt}}"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{d.n}}</span><span class="hint">{{d.sub}}</span></span><sc-if value="{{d.can}}" hint-placeholder-val="{{ true }}"><button class="btn bs" style="height: 38px; font-size: 13px; padding: 0 12px; opacity: {{actOp}}" onClick="{{d.print}}">Imprimer</button></sc-if></div></sc-for>
+<sc-if value="{{docsNote}}" hint-placeholder-val="{{ false }}"><span class="hint">{{docsNoteText}}</span></sc-if>
+</section></sc-if>
+
+<section class="sec" style="gap: 6px"><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Coordonnées</h2><sc-if value="{{isExt}}" hint-placeholder-val="{{ false }}"><button class="btn bq" style="height: 36px; font-size: 14px; padding: 0 6px; opacity: {{actOp}}" onClick="{{openEdit}}">Modifier</button></sc-if></div>
+<sc-for list="{{contact}}" as="c" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: {{c.bt}}"><span style="font-size: 12px; color: #667085">{{c.k}}</span><span style="font-size: 15px; font-weight: 600; user-select: text">{{c.v}}</span></div></sc-for>
+<span class="hint">{{contactNote}}</span>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 110px; z-index: 9; padding: 14px 16px; border-radius: 16px; background: #1D2939; color: #FFF; font-size: 14px; font-weight: 600">{{toastText}}</div></sc-if>
+
+<sc-if value="{{lockOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeLock}}"></button>
+<section class="sheet" role="dialog" aria-label="Dossier médical verrouillé" style="height: 90%; max-height: none; padding: 10px 16px 0; gap: 12px; overflow: hidden; background: #F3F5F8">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex: none"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 800">Passeport médical</span><span style="font-size: 14px; color: #0F6F73; font-weight: 700">{{name}}</span></span><button class="ic" aria-label="Fermer" onClick="{{closeLock}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div style="flex: 1; min-height: 0; position: relative; overflow: hidden; margin: 0 -16px">
+<div aria-hidden="true" style="position: absolute; inset: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; pointer-events: none">
+<div style="display: flex; gap: 6px"><span style="flex: 1; height: 40px; border-radius: 14px; background: #FFF; box-shadow: 0 1px 4px rgba(16,24,40,.1); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #0F6F73">Résumé</span><span style="flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #475467">Historique</span><span style="flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #475467">Documents</span></div>
+<div style="border-radius: 20px; background: #EEF9F6; border: 1px solid #CDEDE4; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 14px; background: #FFF; color: #0F6F73; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800; color: #1D2939">Identité du passeport</span><span style="font-size: 12px; color: #667085">Données administratives</span></span></div><span style="display: block; height: 11px; width: 70%; border-radius: 5px; background: #D3EDE5"></span><span style="display: block; height: 11px; width: 55%; border-radius: 5px; background: #D3EDE5"></span></div>
+<div style="border-radius: 20px; background: #FFF; border: 1px solid #E4E7EC; padding: 16px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 14px; background: #E8F7FB; color: #0E7490; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 9v6M9 12h6"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800; color: #1D2939">Informations essentielles</span><span style="font-size: 12px; color: #667085">Informations prioritaires</span></span></div><div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F2F4"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FDECEC; color: #B42318; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 8px; width: 38%; border-radius: 4px; background: #E9EDEC"></span><span style="display: block; height: 11px; width: 62%; border-radius: 5px; background: #DCE3E1"></span></span></div><div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F2F4"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FFF4E5; color: #92400E; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 8px; width: 38%; border-radius: 4px; background: #E9EDEC"></span><span style="display: block; height: 11px; width: 62%; border-radius: 5px; background: #DCE3E1"></span></span></div><div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F2F4"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FDF0EC; color: #B54708; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 8px; width: 38%; border-radius: 4px; background: #E9EDEC"></span><span style="display: block; height: 11px; width: 62%; border-radius: 5px; background: #DCE3E1"></span></span></div></div>
+<div style="border-radius: 20px; background: #FFF; border: 1px solid #E4E7EC; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 44px; border-radius: 14px; background: #EEF2FF; color: #3730A3; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M8 3h8v4H8zM12 11v6M9 14h6"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800; color: #1D2939">Médicaments</span><span style="font-size: 12px; color: #667085">Actuels et anciens</span></span></div><div style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F2F4F7"><span style="flex: 1; height: 34px; border-radius: 10px; background: #FFF"></span><span style="flex: 1; height: 34px"></span></div><span style="display: block; height: 40px; width: 100%; border-radius: 20px; background: #F2F4F7"></span></div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243,245,248,.25) 0%, rgba(243,245,248,.55) 55%, rgba(243,245,248,.9) 100%); backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); pointer-events: none"></div>
+<button onClick="{{tapLock}}" aria-label="{{lockAria}}" style="position: absolute; left: 50%; top: 210px; transform: translateX(-50%); width: 190px; padding: 26px 16px 20px; border-radius: 34px; border: 1px solid rgba(255,255,255,.9); background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(236,241,246,.82)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 50px rgba(29,41,57,.16), inset 0 1px 0 #FFF; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: inherit">
+<span style="position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; left: 14px; right: 14px; bottom: 0; height: 18px; border-radius: 50%; background: {{glow}}; filter: blur(10px); opacity: .7"></span>
+<sc-if value="{{lkClosed}}" hint-placeholder-val="{{ true }}"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position: relative"><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="{{lockStroke}}" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="{{lockFill}}"/><rect x="11.2" y="14" width="1.6" height="4" rx=".8" fill="#FFF"/></svg></sc-if>
+<sc-if value="{{lkOpen}}" hint-placeholder-val="{{ false }}"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position: relative"><path d="M8 11V7a4 4 0 0 1 7.6-1.7" stroke="#0F826D" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#0F826D"/><rect x="11.2" y="14" width="1.6" height="4" rx=".8" fill="#FFF"/></svg></sc-if>
+</span>
+<span style="font-size: 20px; font-weight: 800; color: {{lockTitleFg}}">{{lockTitle}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #475467; text-align: center; line-height: 1.35"><sc-if value="{{lkWait}}" hint-placeholder-val="{{ false }}"><span class="spin" style="width: 12px; height: 12px; border-width: 2px; color: #B54708" aria-hidden="true"></span></sc-if>{{lockSub}}</span>
+</button>
+<sc-if value="{{lkOpen}}" hint-placeholder-val="{{ false }}"><a href="Dossier-Fiche-Ouvert.dc.html" aria-label="Ouvrir le dossier médical" style="position: absolute; left: 50%; top: 210px; transform: translateX(-50%); width: 190px; height: 180px; border-radius: 34px"></a><a class="btn bp hero" href="Dossier-Fiche-Ouvert.dc.html" style="position: absolute; left: 16px; right: 16px; width: auto; box-sizing: border-box; top: 420px; text-decoration: none; display: flex; align-items: center; justify-content: center">Ouvrir le dossier</a></sc-if>
+<sc-if value="{{lkDemo}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 420px; display: flex; justify-content: center; gap: 8px"><button class="chip" onClick="{{simYes}}">(démo) il accepte</button><button class="chip" onClick="{{simNo}}">(démo) il refuse</button></div></sc-if>
+</div>
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Demande d'accès" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 18px 16px 24px; border-radius: 24px 24px 0 0; background: #FFF; box-shadow: 0 -12px 30px rgba(16,24,40,.14); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; font-weight: 800">{{panelTitle}}</span>
+<span style="font-size: 14px; color: #475467; line-height: 1.5">{{lkText}}</span>
+<sc-if value="{{lkReasons}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 700; color: #475467">Pourquoi ? ({{first}} le verra)</span><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><button class="chip {{r.cls}}" style="height: 46px; text-align: left; font-size: 14px" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div><sc-if value="{{reasonErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Choisissez une raison</span></sc-if></sc-if>
+<sc-if value="{{lkSendErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FDECEC; color: #B91C1C; font-size: 13px; line-height: 1.4"><b>La demande n'est pas partie.</b> {{first}} n'a rien reçu. Réessayez.</div></sc-if>
+<button class="btn bp hero" onClick="{{askAccess}}" aria-busy="{{aBusyAttr}}" style="opacity: {{askOp}}"><sc-if value="{{aBusy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>Envoi…</span></sc-if><sc-if value="{{aIdle}}" hint-placeholder-val="{{ true }}"><span>{{askLabel}}</span></sc-if></button>
+<span class="hint" style="text-align: center">{{askHint}}</span>
+<button class="btn bq" onClick="{{closePanel}}">Annuler</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer" onClick="{{closeEdit}}"></button>
+<section class="sheet" role="dialog" aria-label="Modifier les coordonnées" style="max-height: 92%">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Modifier les coordonnées</h2>
+<sc-if value="{{sumErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FDECEC; color: #B91C1C; font-size: 13px; font-weight: 700">{{sumErrText}}</div></sc-if>
+<label class="fld">Prénom<input class="inp" autocomplete="off" value="{{fn}}" onInput="{{setFn}}" style="border-color: {{fnBd}}; border-width: {{fnBw}}"></label>
+<sc-if value="{{fnErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -8px">Lettres uniquement, 2 à 40 caractères</span></sc-if>
+<label class="fld">Nom<input class="inp" autocomplete="off" value="{{ln}}" onInput="{{setLn}}" style="border-color: {{lnBd}}; border-width: {{lnBw}}"></label>
+<sc-if value="{{lnErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -8px">Lettres uniquement, 2 à 40 caractères</span></sc-if>
+<label class="fld">Téléphone<span class="inp" style="display: flex; align-items: center; gap: 10px; border-color: {{telBd}}; border-width: {{telBw}}"><span style="font-weight: 700; color: #475467; padding-right: 10px; border-right: 1px solid #E4E7EC">+216</span><input inputmode="numeric" autocomplete="off" aria-label="Téléphone" value="{{tel}}" onInput="{{setTel}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"></span></label>
+<sc-if value="{{telErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert" style="margin-top: -8px">{{telErrText}}</span></sc-if>
+<label class="fld">Adresse (facultatif)<input class="inp" autocomplete="off" value="{{addr}}" onInput="{{setAddr}}" placeholder="Ex. 12 rue de Marseille, Tunis"></label>
+<sc-if value="{{saveErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 10px 12px; border-radius: 12px; background: #FDECEC; color: #B91C1C; font-size: 13px; line-height: 1.4"><b>Pas enregistré.</b> Vos modifications sont gardées ici. Réessayez dans un instant.</div></sc-if>
+<button class="btn bp hero" onClick="{{save}}" aria-busy="{{sBusyAttr}}"><sc-if value="{{sBusy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>Enregistrement…</span></sc-if><sc-if value="{{sIdle}}" hint-placeholder-val="{{ true }}"><span>Enregistrer</span></sc-if></button>
+<button class="btn bq" onClick="{{closeEdit}}">Annuler</button>
+</section>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4"><dc-import name="TabBar" active="patients" demandes="2" hint-size="390px,92px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"type":{"editor":"enum","options":["omnicare","famille","externe"],"default":"omnicare"},"verrou":{"editor":"enum","options":["ferme","ouvert","raison","rdv-proche","sans-lien","envoi-erreur","en-attente","refuse","accorde"],"default":"ferme"},"etat":{"editor":"enum","options":["pret","sans-rdv","docs-expires","chargement","erreur","introuvable","hors-connexion","modifier","modifier-erreurs","numero-pris","enregistrement-erreur"],"default":"pret"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const e = p.etat ?? 'pret';
+const t = p.type ?? 'omnicare';
+const vr = p.verrou ?? 'ferme';
+this.state = { vr: ['ouvert', 'raison', 'envoi-erreur', 'rdv-proche', 'sans-lien'].includes(vr) ? 'ask' : vr === 'en-attente' ? 'wait' : vr === 'refuse' ? 'refused' : vr === 'accorde' ? 'granted' : 'none', lock: vr !== 'ferme', reasonsOpen: ['raison', 'envoi-erreur', 'rdv-proche', 'sans-lien'].includes(vr), reason: vr === 'envoi-erreur' ? 'resultat' : null, reasonErr: false, sendErr: vr === 'envoi-erreur', rdvSoon: vr === 'rdv-proche', noLink: vr === 'sans-lien', aBusy: false, e, t, editing: ['modifier', 'modifier-erreurs', 'numero-pris', 'enregistrement-erreur'].includes(e), tried: ['modifier-erreurs', 'numero-pris'].includes(e), saveErr: e === 'enregistrement-erreur', fn: e === 'modifier-erreurs' ? 'K4rim' : 'Karim', ln: e === 'modifier-erreurs' ? '' : 'Zouari', tel: e === 'modifier-erreurs' ? '1811245' : e === 'numero-pris' ? '29776310' : '98112456', addr: '', taken: e === 'numero-pris', sBusy: false, toast: null };
+}
+renderVals() {
+const s = this.state, e = s.e;
+const ext = s.t === 'externe', fam = s.t === 'famille';
+const P = ext ? { name: 'Karim Zouari', ini: 'KZ', id2: '52 ans · né le 21/09/1974 · Homme', first: 'Karim' } : fam ? { name: 'Sarra Gharbi', ini: 'SG', id2: '8 ans · née le 04/06/2018 · Fille', first: 'Sarra' } : { name: 'Hedi Trabelsi', ini: 'HT', id2: '46 ans · né le 12/03/1980 · Homme', first: 'Hedi' };
+const off = e === 'hors-connexion';
+const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3000); };
+const V = [['Aujourd’hui · 11:34', 'Terminée', 'pos', 'Consultation', 'Toux et fièvre depuis 3 jours', 'Bronchite aiguë', 'Ordonnance · 2 médicaments · arrêt de travail 3 j'], ['12 octobre 2026', 'Terminée', 'pos', 'Consultation', 'Toux persistante', 'Bronchite', 'Ordonnance · 1 médicament'], ['3 juillet 2026', 'Absent', 'dan', 'Consultation · n’est pas venu', '', '', ''], ['15 janvier 2026', 'Terminée', 'pos', 'Consultation', 'Fièvre', 'Syndrome grippal', 'Ordonnance · 1 médicament']];
+const vfmt = V.map((v, i) => ({ date: v[0], status: v[1], tone: v[2], kind: v[3], hasContent: ext && !!v[4], motif: v[4], diag: v[5], rx: v[6], bt: i ? '1px solid #F0F2F4' : '0' }));
+const docsExp = e === 'docs-expires';
+const D = ext ? [['Ordonnance', 'Aujourd’hui · 11:58', true], ['Arrêt de travail · 3 jours', 'Aujourd’hui · 11:58', true], ['Ordonnance', '12 octobre 2026', true]] : docsExp ? [] : [['Ordonnance', 'Aujourd’hui 11:58 · imprimable jusqu’à demain 11:58', true], ['Arrêt de travail · 3 jours', 'Aujourd’hui 11:58 · imprimable jusqu’à demain 11:58', true]];
+const docs = D.map((d, i) => ({ n: d[0], sub: d[1], can: d[2], bt: i ? '1px solid #F0F2F4' : '0', print: () => { if (!off) toast('Impression en cours · ' + d[0]); } }));
+const letters = /^[A-Za-zÀ-ÿ' -]{2,40}$/;
+const fnBad = !letters.test(s.fn.trim()), lnBad = !letters.test(s.ln.trim());
+const telD = s.tel.replace(/\D/g, '');
+const telBad = !/^[234579]\d{7}$/.test(telD);
+const telTaken = s.taken && telD === '29776310';
+const show = s.tried;
+const nErr = show ? [fnBad, lnBad, telBad || telTaken].filter(Boolean).length : 0;
+const bd = (bad) => (show && bad ? '#B91C1C' : '#7D8B86'), bw = (bad) => (show && bad ? '2px' : '1px');
+const loaded = !['chargement', 'erreur', 'introuvable'].includes(e) || s.retried;
+return {
+name: P.name, ini: P.ini, id2: P.id2, tag: ext ? 'Externe' : 'OmniCare', tagCls: ext ? 'neu' : 'pos', avBg: ext ? '#E9EDEC' : '#176B5B', avFg: ext ? '#344054' : '#FFFFFF',
+offline: off, loading: e === 'chargement' && !s.retried, isError: e === 'erreur' && !s.retried, gone: e === 'introuvable' && !s.retried, ready: loaded, retry: () => this.setState({ retried: true, e: 'pret' }),
+actOp: off ? '0.45' : '1', actPe: off ? 'none' : 'auto',
+family: fam, hasNext: e !== 'sans-rdv' && !fam, noNext: e === 'sans-rdv' || fam,
+isExt: ext, isOmni: !ext,
+vitals: [{ k: 'Groupe sanguin', v: 'O+', fg: '#B42318' }, { k: 'Allergies', v: 'Aucune connue', fg: '#1D2939' }, { k: 'Conditions chroniques', v: 'Hypertension artérielle', fg: '#1D2939' }],
+curMeds: [{ n: 'AMLOR 5 mg · Comprimé', d: '1 comprimé · 1 fois par jour · depuis nov. 2025' }, { n: 'DOLIPRANE 1000 mg · Comprimé', d: '1 comprimé · 3 fois par jour · jusqu’au 4 déc.' }],
+lastCons: [['Aujourd’hui · 30 nov.', 'Provisoire', 'Toux et fièvre depuis 3 jours', 'Bronchite aiguë', 'Ordonnance · 2 médicaments · arrêt de travail 3 j · NFS'], ['12 octobre 2026', 'Confirmé', 'Contrôle de tension', 'Hypertension artérielle', 'Ordonnance · 1 médicament · bilan lipidique']].map((c, i) => ({ date: c[0], stat: c[1], pBg: c[1] === 'Provisoire' ? '#FFF4E5' : '#E6F8F3', pFg: c[1] === 'Provisoire' ? '#B54708' : '#0F6F73', motif: c[2], diag: c[3], rx: c[4], bt: i ? '1px solid #F0F2F4' : '0' })),
+lastExams: [['Hémogramme (NFS)', 'Demandé le 30 nov.', 'Demandé', 'att'], ['Bilan lipidique', 'Résultat ajouté le 20 oct.', 'Résultat', 'pos']].map((x, i) => ({ n: x[0], d: x[1], st: x[2], tone: x[3], bt: i ? '1px solid #F0F2F4' : '0' })),
+docTypes: [['Ordonnances', 'Dernière : aujourd’hui', 4, 'Dossier-Externe-Ordonnances.dc.html'], ['Analyses', 'Demande NFS · bilan lipidique', 2, 'Dossier-Externe-Analyses.dc.html'], ['Arrêts de travail', 'Aujourd’hui · 3 jours', 1, 'Dossier-Externe-Arrets.dc.html'], ['Certificats médicaux', '2 mai 2026', 1, 'Dossier-Externe-Certificats.dc.html']].map((t, i) => ({ label: t[0], sub: t[1], n: t[2], href: t[3], bt: i ? '1px solid #F0F2F4' : '0' })),
+visitsTitle: ext ? 'Consultations avec vous' : 'Visites avec vous', visitsCount: '4 visites',
+visits: vfmt,
+first: P.first, lockOpen: s.lock, openLock: () => { if (!off) this.setState({ lock: true, vr: s.vr === 'none' ? 'ask' : s.vr }); }, closeLock: () => this.setState({ lock: false }),
+recStatus: s.vr === 'granted' ? 'Accès accordé · jusqu’à demain 18:43' : s.vr === 'wait' ? 'Demande envoyée · en attente' : s.vr === 'refused' ? 'Refusé · nouvelle demande le 7 déc.' : 'Privé · verrouillé',
+recSub: s.vr === 'granted' ? 'Lecture seule. Appuyez pour l’ouvrir.' : 'Rien n’est affiché sans l’accord ' + (fam ? 'de sa mère' : 'de ' + P.first) + '. Appuyez pour demander l’accès.',
+recFg: s.vr === 'granted' ? '#0F6F73' : s.vr === 'wait' ? '#B54708' : s.vr === 'refused' ? '#B91C1C' : '#344054', recBg: s.vr === 'granted' ? '#F0FAF7' : '#FFFFFF', recBd: s.vr === 'granted' ? '#B7E4D8' : '#E4E7EC',
+lkWait: s.vr === 'wait', lkDemo: s.vr === 'wait' && !s.reasonsOpen, lkClosed: s.vr !== 'granted', lkOpen: s.vr === 'granted',
+panelOpen: s.vr === 'ask' && s.reasonsOpen, closePanel: () => this.setState({ reasonsOpen: false, reasonErr: false, sendErr: false }),
+panelTitle: s.rdvSoon ? 'Demander l’accès pour le rendez-vous' : s.noLink ? 'Demande impossible' : 'Demander l’accès à ' + (fam ? 'sa mère' : P.first),
+tapLock: () => { if (s.vr === 'ask') this.setState({ reasonsOpen: true }); },
+lockAria: s.vr === 'granted' ? 'Dossier déverrouillé, ouvrir' : s.vr === 'ask' ? 'Dossier verrouillé, demander l’accès' : 'Dossier verrouillé',
+lockTitle: s.vr === 'granted' ? 'Déverrouillé' : s.vr === 'wait' ? 'En attente' : s.vr === 'refused' ? 'Refusé' : 'Verrouillé',
+lockSub: s.vr === 'granted' ? 'Appuyez pour ouvrir · jusqu’à demain 18:43' : s.vr === 'wait' ? 'Demande envoyée à ' + (fam ? 'sa mère' : P.first) : s.vr === 'refused' ? 'Nouvelle demande le 7 déc.' : s.noLink ? 'Demande impossible sans visite' : 'Appuyez pour demander l’accès',
+lockTitleFg: s.vr === 'granted' ? '#0F6F73' : s.vr === 'wait' ? '#B54708' : s.vr === 'refused' ? '#B91C1C' : '#1E2A5A',
+lockFill: s.vr === 'wait' ? '#F5B65E' : s.vr === 'refused' ? '#EF8A80' : '#9DB7D5', lockStroke: s.vr === 'wait' ? '#F5B65E' : s.vr === 'refused' ? '#EF8A80' : '#B9CDE3',
+glow: s.vr === 'granted' ? '#0F826D' : s.vr === 'wait' ? '#F79009' : s.vr === 'refused' ? '#F04438' : '#7D9CC2',
+lkText: s.noLink ? 'Vous ne pouvez demander l’accès qu’à un patient que vous avez déjà vu, ou qui a un rendez-vous confirmé avec vous.' : s.rdvSoon ? P.first + ' a rendez-vous avec vous demain à 09:30. Demandez l’accès pour préparer ce rendez-vous : il durera jusqu’à la fin de la consultation.' : 'Demandez à ' + (fam ? 'Leila Gharbi (sa mère)' : P.first) + ' l’accès à son dossier : lecture seule, pendant 24 h, seulement ce qu’' + (fam ? 'elle' : 'il') + ' partage.',
+lkReasons: !s.noLink && !s.rdvSoon, reasons: [['resultat', 'Revoir un résultat d’analyse'], ['preparer', 'Préparer le prochain rendez-vous'], ['suivi', 'Suivre un traitement en cours']].map((r) => ({ label: r[1], cls: s.reason === r[0] ? 'on' : '', pressed: s.reason === r[0] ? 'true' : 'false', pick: () => this.setState({ reason: r[0], reasonErr: false }) })),
+reasonErr: s.reasonErr, lkSendErr: s.sendErr,
+askLabel: s.noLink ? 'Demande impossible' : s.sendErr ? 'Réessayer' : s.rdvSoon ? 'Envoyer la demande' : 'Envoyer la demande',
+askOp: s.noLink ? '0.45' : '1', askHint: s.noLink ? 'Planifiez d’abord un rendez-vous.' : s.rdvSoon ? 'Règle des rendez-vous à moins de 24 h · 1 demande + 1 après un refus' : 'Chaque ouverture est enregistrée. Après un refus : nouvelle demande possible 7 jours plus tard.',
+aBusy: s.aBusy, aIdle: !s.aBusy, aBusyAttr: s.aBusy ? 'true' : 'false',
+askAccess: () => { if (s.noLink || s.aBusy) return; if (!s.rdvSoon && !s.reason) { this.setState({ reasonErr: true }); return; } this.setState({ aBusy: true }); setTimeout(() => this.setState({ aBusy: false, sendErr: false, reasonsOpen: false, vr: 'wait' }), 700); },
+waitText: (fam ? 'Leila Gharbi' : P.first) + ' reçoit une notification avec votre raison et choisit d’accepter ou non. Vous serez prévenu de sa réponse.',
+simYes: () => this.setState({ vr: 'granted' }), simNo: () => this.setState({ vr: 'refused' }),
+docs, docsNote: !ext, docsNoteText: docsExp ? 'Plus de document imprimable ici : les 24 h après la consultation sont passées. ' + P.first + ' les a dans son app.' : 'Imprimables 24 h après la consultation. Ensuite, ' + (fam ? 'la famille les retrouve' : P.first + ' les retrouve') + ' dans l’app.',
+contact: ext ? [{ k: 'Téléphone', v: '98 11 24 56', bt: '0' }, { k: 'Adresse', v: 'Non renseignée', bt: '1px solid #F0F2F4' }] : [{ k: 'Téléphone', v: fam ? '24 98 01 33 (Leila Gharbi)' : '22 45 18 07', bt: '0' }],
+contactNote: ext ? 'Vous pouvez corriger ces coordonnées : le patient n’a pas de compte OmniCare.' : 'Seul ' + (fam ? 'le titulaire du compte' : 'le patient') + ' peut modifier ses coordonnées, dans son app.',
+toast: !!s.toast, toastText: s.toast || '',
+editing: s.editing, openEdit: () => { if (!off) this.setState({ editing: true }); }, closeEdit: () => this.setState({ editing: false, tried: false, saveErr: false }),
+fn: s.fn, ln: s.ln, tel: s.tel, addr: s.addr,
+setFn: (ev) => this.setState({ fn: ev.target.value }), setLn: (ev) => this.setState({ ln: ev.target.value }), setTel: (ev) => this.setState({ tel: ev.target.value.replace(/\D/g, '').slice(0, 8) }), setAddr: (ev) => this.setState({ addr: ev.target.value }),
+fnErr: show && fnBad, lnErr: show && lnBad, telErr: show && (telBad || telTaken), telErrText: telTaken ? 'Ce numéro est déjà celui de Mohamed Ben Ali (34 ans, né le 17/08/1992). Vérifiez avec le patient.' : '8 chiffres commençant par 2, 3, 4, 5, 7 ou 9',
+fnBd: bd(fnBad), fnBw: bw(fnBad), lnBd: bd(lnBad), lnBw: bw(lnBad), telBd: bd(telBad || telTaken), telBw: bw(telBad || telTaken),
+sumErr: nErr > 0, sumErrText: nErr + (nErr > 1 ? ' champs à corriger' : ' champ à corriger'),
+saveErr: s.saveErr, sBusy: s.sBusy, sIdle: !s.sBusy, sBusyAttr: s.sBusy ? 'true' : 'false',
+save: () => { if (fnBad || lnBad || telBad || telTaken) { this.setState({ tried: true }); return; } if (s.sBusy) return; this.setState({ sBusy: true }); setTimeout(() => { this.setState({ sBusy: false, editing: false, tried: false, saveErr: false }); toast('Coordonnées enregistrées'); }, 800); }
+};
+}
+}
+</script>
+</body>
+</html>

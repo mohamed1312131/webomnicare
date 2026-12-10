@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demandes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0} a{color:inherit;text-decoration:none} button,input,textarea{font-family:inherit} button{cursor:pointer}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;position:relative;background:#F7F9F8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1D2939;overflow:hidden}
+.body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.body>*{flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFF;border-bottom:1px solid #E4E7EC;min-height:68px;box-sizing:border-box}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:20px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #F0F2F4;width:100%;box-sizing:border-box;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-size:14px;color:#1D2939}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;box-sizing:border-box;border:none;cursor:pointer}
+.bp{background:#0F826D;color:#FFF} .bs{background:#FFF;color:#1D2939;border:1px solid #7D8B86;font-weight:600} .bd{background:#FFF;color:#B91C1C;border:1px solid #E8A3A3} .bq{background:none;color:#0F826D}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pos{background:#E6F8F3;color:#0F6F73} .att{background:#FFF4E5;color:#92400E} .dan{background:#FDECEC;color:#B91C1C} .live{background:#F5F0FC;color:#6D28D9} .neu{background:#FFF;color:#34463F;border:1px solid #E4E7EC}
+.muted{font-size:13px;color:#475467} .h2{margin:0;font-size:16px;font-weight:700} .h1{margin:0;font-size:20px;font-weight:800;flex:1}
+.ic{width:44px;height:44px;border-radius:22px;border:1px solid #E4E7EC;background:#FFF;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-sizing:border-box}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#FFF;color:#1D2939;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.on{border-color:#0F826D;background:#E6F8F3;color:#0F6F73;font-weight:700}
+.av{width:44px;height:44px;border-radius:22px;background:#176B5B;color:#FFF;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbg{position:absolute;inset:0;background:rgba(22,32,42,.4);z-index:5;border:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF;border-radius:24px 24px 0 0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px;z-index:6;max-height:90%;overflow-y:auto;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1px solid #7D8B86;padding:0 14px;font-size:15px;background:#FFF;color:#1D2939;box-sizing:border-box;width:100%}
+.ta{min-height:84px;padding:12px 14px;height:auto;resize:none;line-height:1.4}
+.fab{position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#0F826D;color:#FFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,130,109,.28);z-index:4}
+.hero{width:100%;height:52px;font-size:15px;transition:transform .12s ease,background-color .12s ease}
+.hero:active{transform:scale(.98)} .bp.hero:active{background:#0B6B59} .bs.hero:active{background:#F2F4F7} .bd.hero:active{background:#FEF3F2}
+.hero:focus-visible{outline:3px solid #9ED9C9;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;box-sizing:border-box;flex:none}
+</style>
+</helmet>
+<div class="scr" style="background: #FFFFFF">
+<dc-import name="TopBar" badge="3" urgences="{{tbUrg}}" hint-size="390px,64px"></dc-import>
+
+<div style="padding: 12px 20px 12px; display: flex; flex-direction: column; gap: 12px; flex: none">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.3px">Demandes</h1>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}"><div role="tablist" aria-label="Demandes de rendez-vous" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F1F4F3">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 38px; border: none; border-radius: 9px; background: {{t.bg}}; box-shadow: {{t.sh}}; font-family: inherit; font-size: 14px; font-weight: 700; color: {{t.fg}}">{{t.label}}</button></sc-for>
+</div></sc-if>
+</div>
+
+<div class="body" style="gap: 14px; padding-top: 4px; padding-bottom: 104px; background: #FFFFFF">
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600; line-height: 1.4">Hors connexion · dernières infos de 11:18. Vous pourrez répondre dès le retour du réseau.</div></sc-if>
+
+<sc-if value="{{newBanner}}" hint-placeholder-val="{{ false }}"><button onClick="{{showNew}}" role="status" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border: 0; border-radius: 20px; background: #E6F8F3; color: #0F6F73; font-family: inherit; font-size: 14px; font-weight: 700; align-self: center; padding: 0 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>1 nouvelle demande · Afficher</button></sc-if>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-label="Chargement des demandes" style="display: flex; flex-direction: column; gap: 0; border: 1px solid #E4E7EC; border-radius: 20px; overflow: hidden">
+<sc-for list="{{skel}}" as="k" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; padding: 16px; border-top: {{k.b}}"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9EDEC; flex: none"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="height: 14px; width: 55%; border-radius: 6px; background: #E9EDEC"></div><div style="height: 12px; width: 80%; border-radius: 6px; background: #EEF1F0"></div></div><div style="width: 64px; height: 24px; border-radius: 12px; background: #EEF1F0"></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 32px 8px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: #FFF4E5; color: #92400E; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span>
+<span style="font-size: 17px; font-weight: 700">Les demandes n’ont pas pu être chargées</span>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">Ce n’est pas de votre faute. Réessayez dans un instant.</span>
+<button class="btn bp hero" onClick="{{retry}}">Réessayer</button>
+<span style="font-size: 13px; color: #667085">Référence pour le support : D3K9-07</span>
+</div>
+</sc-if>
+
+<sc-if value="{{showTraiter}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasUrgZone}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Urgences" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #344054">Urgences</h2>
+<sc-if value="{{autoOff}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F8DDB4"><span style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; font-weight: 600; color: #92400E; line-height: 1.4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>Urgences arrêtées : 3 demandes sont restées sans réponse.</span><a href="Disponibilite.dc.html" class="btn bs" style="height: 40px">Réactiver</a></div></sc-if>
+<sc-if value="{{capacity}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #F2F4F7; color: #344054; font-size: 14px; font-weight: 600; line-height: 1.4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5v14M15 5v14"/></svg>En pause : 3 patients urgents sont en route.</div></sc-if>
+<sc-if value="{{hasLive}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow: hidden">
+<sc-for list="{{live}}" as="u" hint-placeholder-count="3">
+<a href="{{u.href}}" aria-label="{{u.aria}}" style="display: flex; align-items: center; gap: 12px; padding: 0 16px 0 0; min-height: 68px; border-top: {{u.b}}">
+<span aria-hidden="true" style="width: 4px; align-self: stretch; border-radius: 0 4px 4px 0; background: {{u.bar}}; flex: none"></span>
+<span style="width: 32px; height: 32px; border-radius: 10px; background: {{u.tint}}; color: {{u.fg}}; display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{u.isHome}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></sc-if><sc-if value="{{u.isCab}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 15px; font-weight: 700">{{u.who}}</span><span style="font-size: 13px; color: #475467">{{u.line}}</span></span>
+<span class="pill {{u.chipTone}}" style="font-variant-numeric: tabular-nums">{{u.chip}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{noBookings}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; background: #F7F9F8; border: 1px solid #E4E7EC"><span style="font-size: 15px; font-weight: 700">{{nbTitle}}</span><span style="font-size: 14px; color: #475467; line-height: 1.45">{{nbText}}</span><a href="Profil.dc.html" class="btn bs" style="height: 44px; margin-top: 4px">Ouvrir Profil › Cabinets</a></div></sc-if>
+
+<sc-if value="{{showBookings}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Rendez-vous à traiter" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #344054">Rendez-vous à traiter</h2>
+<sc-if value="{{multi}}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Cabinet" style="display: flex; gap: 8px; overflow-x: auto"><sc-for list="{{cabChips}}" as="c" hint-placeholder-count="3"><button class="chip" role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="height: 36px; background: {{c.bg}}; color: {{c.fg}}; border-color: {{c.bd}}">{{c.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="overflow: hidden">
+<sc-for list="{{pending}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.open}}" aria-label="{{r.aria}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 0 16px 0 0; border: 0; border-top: {{r.border}}; background: #FFFFFF; text-align: left; font-family: inherit; color: #1D2939; cursor: pointer">
+<span aria-hidden="true" style="width: 4px; align-self: stretch; border-radius: 0 4px 4px 0; background: {{r.bar}}; flex: none"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><sc-if value="{{r.isNew}}" hint-placeholder-val="{{ false }}"><span aria-label="nouvelle" style="width: 8px; height: 8px; border-radius: 4px; background: #0F826D; flex: none"></span></sc-if></span><span style="font-size: 14px; color: #475467">{{r.line}}</span></span>
+<span class="pill {{r.leftTone}}" style="gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{r.left}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 20px 12px"><span style="font-size: 16px; font-weight: 700">Aucune demande à traiter</span><span style="font-size: 14px; color: #475467; line-height: 1.5">Les demandes de rendez-vous arrivent ici, avec une notification.</span></div></sc-if>
+<sc-if value="{{hasWaiting}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="overflow: hidden; background: #F7F9F8">
+<button onClick="{{toggleWait}}" aria-expanded="{{waitExp}}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: none; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; color: #344054"><span style="flex: 1">{{waitLabel}}</span><span style="display: flex; transform: {{waitRot}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<sc-if value="{{waitOpen}}" hint-placeholder-val="{{ false }}"><sc-for list="{{waiting}}" as="w" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-top: 1px solid #E4E7EC"><span style="font-size: 15px; font-weight: 700">{{w.name}}</span><span style="font-size: 13px; color: #475467">{{w.line}}</span></div></sc-for></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{showHist}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #7D8B86; border-radius: 12px; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input aria-label="Rechercher un patient" placeholder="Nom du patient" value="{{hq}}" onInput="{{setHq}}" style="flex: 1; border: 0; outline: none; font-family: inherit; font-size: 15px; background: none"><sc-if value="{{hasHq}}" hint-placeholder-val="{{ false }}"><button aria-label="Effacer la recherche" onClick="{{clearHq}}" style="border: 0; background: none; display: flex; padding: 4px; color: #667085"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"/></svg></button></sc-if></label>
+<div style="display: flex; gap: 8px; align-items: center">
+<div role="radiogroup" aria-label="Type" style="display: flex; gap: 6px; flex: 1; overflow-x: auto"><sc-for list="{{typeChips}}" as="c" hint-placeholder-count="3"><button class="chip" role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="height: 36px; background: {{c.bg}}; color: {{c.fg}}; border-color: {{c.bd}}">{{c.label}}</button></sc-for></div>
+<button onClick="{{openFilters}}" aria-label="{{filterAria}}" style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid {{fBd}}; background: {{fBg}}; color: #1D2939; font-family: inherit; font-size: 13px; font-weight: 700; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtres<sc-if value="{{hasFCount}}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; border-radius: 9px; background: #0F826D; color: #FFFFFF; font-size: 11px; display: flex; align-items: center; justify-content: center">{{fCount}}</span></sc-if></button>
+</div>
+<span role="status" style="font-size: 13px; color: #475467">{{histSummary}}</span>
+<sc-if value="{{histEmpty}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 12px"><span style="font-size: 16px; font-weight: 700">{{histEmptyTitle}}</span><button class="btn bs" style="height: 44px" onClick="{{resetAll}}">Tout effacer</button></div></sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 700; color: #667085">{{g.label}}</h3>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{g.items}}" as="h" hint-placeholder-count="3">
+<a href="{{h.href}}" style="display: flex; align-items: center; gap: 12px; padding: 0 16px 0 0; min-height: 60px; border-top: {{h.b}}; pointer-events: {{h.pe}}">
+<span aria-hidden="true" style="width: 4px; align-self: stretch; border-radius: 0 4px 4px 0; background: {{h.bar}}; flex: none"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 0"><span style="font-size: 15px; font-weight: 700">{{h.name}}</span><span style="font-size: 13px; color: #475467">{{h.line}}</span></span>
+<span class="pill {{h.tone}}">{{h.status}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="height: 44px; flex: none" onClick="{{more}}">{{moreLabel}}</button></sc-if>
+</sc-if>
+
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4"><dc-import name="TabBar" active="demandes" demandes="{{tabCount}}" hint-size="390px,92px"></dc-import></div>
+
+<sc-if value="{{filtersOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" style="z-index: 7" aria-label="Fermer les filtres" onClick="{{closeFilters}}"></button>
+<section class="sheet" role="dialog" aria-label="Filtres" style="gap: 14px; z-index: 8">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Filtres</h2>
+<div class="fld">Statut<div class="card" style="overflow: hidden">
+<sc-for list="{{statusOpts}}" as="o" hint-placeholder-count="5"><button role="checkbox" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-top: {{o.b}}; background: #FFFFFF; text-align: left; font-family: inherit; font-size: 15px; color: #1D2939"><span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid {{o.ring}}; background: {{o.fill}}; display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; color: #FFFFFF; font-size: 14px; font-weight: 800">{{o.mark}}</span>{{o.label}}</button></sc-for>
+</div></div>
+<div class="fld">Période<div role="radiogroup" aria-label="Période" style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{periodOpts}}" as="o" hint-placeholder-count="3"><button class="chip" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; background: {{o.bg}}; color: {{o.fg}}; border-color: {{o.bd}}">{{o.label}}</button></sc-for></div></div>
+<button class="btn bp hero" onClick="{{closeFilters}}">{{applyLabel}}</button>
+<button class="btn bq" style="height: 44px" onClick="{{resetFilters}}">Réinitialiser</button>
+</section>
+</sc-if>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" aria-label="Fermer la demande" onClick="{{closeSheet}}"></button>
+<section class="sheet" role="dialog" aria-label="{{sheetAria}}" style="gap: 16px; padding-bottom: 24px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD; flex: none"></div>
+
+<sc-if value="{{sOffline}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #92400E; font-size: 13px; font-weight: 600">Hors connexion · vous pourrez répondre dès le retour du réseau.</div></sc-if>
+
+<sc-if value="{{sLoading}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-label="Chargement de la demande" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; align-items: center"><div style="width: 52px; height: 52px; border-radius: 26px; background: #E9EDEC"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="height: 18px; width: 60%; border-radius: 8px; background: #E9EDEC"></div><div style="height: 14px; width: 40%; border-radius: 8px; background: #EEF1F0"></div></div></div>
+<div style="height: 132px; border-radius: 18px; background: #EEF1F0"></div>
+<div style="height: 52px; border-radius: 12px; background: #E9EDEC"></div>
+<div style="height: 48px; border-radius: 12px; background: #EEF1F0"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 14px">
+<div class="av" style="width: 52px; height: 52px; border-radius: 26px; font-size: 17px">{{sIni}}</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 19px; font-weight: 800">{{sName}}</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 14px; color: #475467">{{sAge}}</span><span class="pill pos">OmniCare</span><span class="pill neu">{{sVisits}}</span></span>
+</div>
+</div>
+<span style="font-size: 14px; color: #475467; margin-top: -6px">{{sBy}}</span>
+
+<div class="card" style="overflow: hidden">
+<div class="row" style="border-top: 0; justify-content: space-between"><span class="muted">Créneau demandé</span><span style="font-weight: 700; text-align: right">{{sSlot}}</span></div>
+<div class="row" style="justify-content: space-between"><span class="muted">Lieu</span><span style="font-weight: 600">{{sPlace}}</span></div>
+<div class="row" style="justify-content: space-between"><span class="muted">Type</span><span style="font-weight: 600">{{sType}}</span></div>
+</div>
+
+<sc-if value="{{sOpenReq}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: {{dlBg}}; color: {{dlFg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{dlText}}</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Sans réponse, la demande expire et le créneau redevient libre.</span></span></div>
+</sc-if>
+
+<sc-if value="{{slotFree}}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; color: #0F6F73"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"/></svg>Ce créneau est toujours libre dans votre agenda</span></sc-if>
+<sc-if value="{{slotTaken}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1px solid #F8DDB4; color: #92400E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Ce créneau n’est plus libre</span><span style="font-size: 13px; color: #475467; line-height: 1.4">Un autre rendez-vous a été pris à cette heure. Proposez un autre horaire au patient.</span></span></div></sc-if>
+<sc-if value="{{gone}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #F2F4F7; color: #344054"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{goneTitle}}</span><span style="font-size: 13px; color: #475467; line-height: 1.4">{{goneText}}</span></span></div></sc-if>
+
+<sc-if value="{{errBox}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #FEF3F2; border: 1px solid #FECDCA"><span style="font-size: 15px; font-weight: 700; color: #912018">{{errTitle}}</span><span style="font-size: 13px; color: #475467">Rien n’a changé. Réessayez. · Référence : D3K9-12</span></div></sc-if>
+
+<sc-if value="{{canAct}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button class="btn bp hero" onClick="{{mainClick}}" aria-busy="{{busyAttr}}" style="opacity: {{actOp}}; pointer-events: {{actPe}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>{{busyText}}</span></sc-if><sc-if value="{{notBusy}}" hint-placeholder-val="{{ true }}"><sc-if value="{{mainAccept}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"/></svg></sc-if><sc-if value="{{mainPropose}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m14 14 2 2-2 2"/><path d="M8 16h8"/></svg></sc-if><span>{{mainLabel}}</span></sc-if></button>
+<span style="font-size: 13px; color: #475467; text-align: center; line-height: 1.4">{{mainSub}}</span>
+</div>
+<sc-if value="{{showSecPropose}}" hint-placeholder-val="{{ true }}"><button class="btn bs hero" onClick="{{goPropose}}" style="opacity: {{actOp}}; pointer-events: {{actPe}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m14 14 2 2-2 2"/><path d="M8 16h8"/></svg><span>Proposer un autre horaire</span></button></sc-if>
+<button class="btn bq" onClick="{{goDecline}}" style="color: #B91C1C; height: 44px; opacity: {{actOp}}; pointer-events: {{actPe}}">Refuser la demande</button>
+</sc-if>
+
+<sc-if value="{{dejaTraitee}}" hint-placeholder-val="{{ false }}"><a href="RDV-Fiche-Confirme.dc.html" class="btn bp hero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Voir le rendez-vous</span></a></sc-if>
+<sc-if value="{{onlyClose}}" hint-placeholder-val="{{ false }}"><button class="btn bs hero" onClick="{{closeSheet}}">Fermer</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isPropose}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px"><button class="ic" aria-label="Retour" onClick="{{backDetail}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate(180deg)"><path d="m9 18 6-6-6-6"/></svg></button><h2 style="margin: 0; font-size: 20px; font-weight: 700; flex: 1">Proposer un autre horaire</h2></div>
+<span style="font-size: 14px; color: #475467; line-height: 1.5; margin-top: -4px">{{propIntro}}</span>
+<div class="fld">Jour<div role="radiogroup" aria-label="Jour" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6"><button role="radio" aria-checked="{{d.on}}" aria-disabled="{{d.dis}}" aria-label="{{d.aria}}" onClick="{{d.pick}}" style="flex: none; width: 62px; height: 74px; border-radius: 14px; border: 1.5px solid {{d.bd}}; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: inherit; opacity: {{d.op}}; cursor: pointer"><span style="font-size: 12px; font-weight: 600">{{d.wd}}</span><span style="font-size: 20px; font-weight: 800">{{d.n}}</span><span style="font-size: 11px; font-weight: 600; color: {{d.subFg}}">{{d.sub}}</span></button></sc-for>
+<button onClick="{{openDay}}" aria-label="Choisir une autre date" style="flex: none; width: 62px; height: 74px; border-radius: 14px; border: 1.5px dashed #98A2B3; background: #FFFFFF; color: #344054; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Autre date</button>
+</div><span style="font-size: 13px; color: #475467; font-weight: 500">{{dayText}}</span></div>
+<sc-if value="{{slotsLoading}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{skel6}}" as="k" hint-placeholder-count="6"><div style="height: 44px; border-radius: 22px; background: #EEF1F0"></div></sc-for></div></sc-if>
+<sc-if value="{{hasSlots}}" hint-placeholder-val="{{ true }}">
+<div class="fld" role="radiogroup" aria-label="Heures libres">Heures libres<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{slots}}" as="t" hint-placeholder-count="6"><button class="chip" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="height: 44px; font-size: 15px; background: {{t.bg}}; color: {{t.fg}}; border-color: {{t.bd}}">{{t.label}}</button></sc-for>
+</div></div>
+</sc-if>
+<sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #F7F9F8; border: 1px solid #E4E7EC"><span style="font-size: 15px; font-weight: 700">Aucune heure libre ce jour-là</span><button class="btn bs" style="height: 44px" onClick="{{nextFree}}">Prochain jour libre : vendredi 27 novembre</button></div></sc-if>
+<sc-if value="{{errBox}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #FEF3F2; border: 1px solid #FECDCA"><span style="font-size: 15px; font-weight: 700; color: #912018">{{errTitle}}</span><span style="font-size: 13px; color: #475467">{{errSub}}</span></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button class="btn bp hero" onClick="{{sendPropose}}" aria-disabled="{{propDis}}" aria-busy="{{busyAttr}}" style="opacity: {{propOp}}; pointer-events: {{propPe}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>{{busyText}}</span></sc-if><sc-if value="{{notBusy}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m14 14 2 2-2 2"/><path d="M8 16h8"/></svg><span>{{propLabel}}</span></sc-if></button>
+<span style="font-size: 13px; color: #475467; text-align: center; line-height: 1.4">L’heure reste réservée pour {{whoShort}} jusqu’à sa réponse.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isDecline}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px"><button class="ic" aria-label="Retour" onClick="{{backDetail}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2939" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate(180deg)"><path d="m9 18 6-6-6-6"/></svg></button><h2 style="margin: 0; font-size: 20px; font-weight: 700; flex: 1">Refuser la demande ?</h2></div>
+<span style="font-size: 14px; color: #475467; line-height: 1.5; margin-top: -4px">{{whoFull}} reçoit une notification et peut demander un autre créneau. Le créneau redevient libre.</span>
+<div class="card" role="radiogroup" aria-label="Raison" style="overflow: hidden">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><button role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 16px; border: 0; border-top: {{r.border}}; background: #FFFFFF; text-align: left; font-family: inherit; font-size: 15px; color: #1D2939"><span style="width: 22px; height: 22px; border-radius: 11px; border: 2px solid {{r.ring}}; display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{r.dot}}"></span></span>{{r.label}}</button></sc-for>
+</div>
+<sc-if value="{{reasonErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #B42318">Choisissez une raison.</span></sc-if>
+<button class="btn bd hero" onClick="{{doDecline}}" aria-busy="{{busyAttr}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>{{busyText}}</span></sc-if><sc-if value="{{notBusy}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Refuser la demande</span></sc-if></button>
+<button class="btn bq" style="height: 44px" onClick="{{backDetail}}">Non, retour</button>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 8px 4px 4px">
+<span style="width: 64px; height: 64px; border-radius: 32px; background: {{doneBg}}; color: {{doneFg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{doneOk}}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"/></svg></sc-if><sc-if value="{{doneSwap}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m14 14 2 2-2 2"/><path d="M8 16h8"/></svg></sc-if><sc-if value="{{doneX}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"/></svg></sc-if></span>
+<span style="font-size: 20px; font-weight: 800">{{doneTitle}}</span>
+<span style="font-size: 15px; color: #475467; line-height: 1.5">{{doneText}}</span>
+</div>
+<sc-if value="{{doneSeeRdv}}" hint-placeholder-val="{{ true }}"><a href="RDV-Fiche-Confirme.dc.html" class="btn bs hero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Voir le rendez-vous</span></a></sc-if>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn bp hero" onClick="{{goNext}}"><span>{{nextLabel}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 18 6-6-6-6"/></svg></button></sc-if>
+<button class="btn bq" style="height: 44px" onClick="{{closeSheet}}">Fermer</button>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{pickOpen}}" hint-placeholder-val="{{ false }}">
+<button class="sheetbg" style="z-index: 7" aria-label="Fermer" onClick="{{pickClose}}"></button>
+<section class="sheet" role="dialog" aria-label="Jour" style="gap: 12px; z-index: 8">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D0D5DD"></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Jour</h2><button class="ic" style="border: 0" aria-label="Fermer" onClick="{{pickClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 136px; height: 52px; border-radius: 14px; background: #EEF9F5"></div>
+<div style="position: relative; display: grid; grid-template-columns: 1fr 1.5fr 1fr">
+<sc-for list="{{pickCols}}" as="c" hint-placeholder-count="3">
+<div onWheel="{{c.wheel}}" style="display: flex; flex-direction: column; align-items: center">
+<span style="height: 32px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #667085">{{c.head}}</span>
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="5"><button onClick="{{i.pick}}" aria-label="{{i.aria}}" style="height: 52px; width: 100%; border: 0; background: none; font-family: inherit; font-size: {{i.size}}; font-weight: {{i.weight}}; color: {{i.color}}">{{i.label}}</button></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<span role="status" style="text-align: center; font-size: 15px; font-weight: 600; color: {{pickHintColor}}">{{pickHint}}</span>
+<button class="btn bp hero" style="background: {{pickBtnBg}}" disabled="{{pickBad}}" onClick="{{pickOk}}">Valider</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vue":{"editor":"enum","options":["traiter","historique"],"default":"traiter"},"etat":{"editor":"enum","options":["normal","vide","chargement","erreur","hors-connexion","nouvelle","discret"],"default":"normal"},"ouvert":{"editor":"enum","options":["aucun","detail","proposer","refuser","acceptee","proposee","refusee"],"default":"aucun"},"profil":{"editor":"enum","options":["cabinet-urgence","complet","cabinet","domicile","aucun"],"default":"cabinet-urgence"},"urgences":{"editor":"enum","options":["calme","en-cours","desactive","auto-off","capacite"],"default":"calme"},"cabinets":{"editor":"enum","options":["un","plusieurs"],"default":"un"},"filtres":{"editor":"enum","options":["fermes","ouverts"],"default":"fermes"},"recherche":{"editor":"text","default":""},"cas":{"editor":"enum","options":["normal","chargement","creneau-pris","annulee","expiree","deja-traitee","erreur","aucun-creneau"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const o = p.ouvert || 'aucun', et = p.etat || 'normal', c = p.cas || 'normal';
+const done = {};
+if (['acceptee', 'proposee', 'refusee'].includes(o)) done.lina = o;
+const pf = p.profil || 'cabinet-urgence', ug = p.urgences || 'calme';
+this.state = { multi: (p.cabinets || 'un') === 'plusieurs', cabF: 'tous', waitOpen: false, hq: p.recherche || '', htype: 'all', hstat: [], hper: '30', hshown: 12, filtersOpen: p.filtres === 'ouverts', profil: pf, ug, swCab: ['complet', 'cabinet-urgence'].includes(pf) && !['desactive', 'auto-off'].includes(ug), swHome: pf === 'domicile' || (pf === 'complet' && ug === 'en-cours'), vue: p.vue || 'traiter', etat: et, sel: o === 'aucun' ? null : 'lina', step: ['acceptee', 'proposee', 'refusee'].includes(o) ? 'done' : (o === 'aucun' ? 'detail' : o), cas: c, done, pday: { d: 26, m: 10, y: 2026 }, pslot: o === 'proposee' ? '15:40' : null, reason: null, reasonErr: false, busy: null, pick: null, showNewOk: false, fail: c === 'erreur' };
+}
+renderVals() {
+const s = this.state;
+const WD = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const mk = (o) => new Date(o.y, o.m, o.d);
+const TODAY = { d: 26, m: 10, y: 2026 };
+const diff = (o) => Math.round((mk(o) - mk(TODAY)) / 86400000);
+const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+const fmt = (o) => WD[mk(o).getDay()] + ' ' + o.d + ' ' + MO[o.m];
+const rel = (o) => { const d = diff(o); return d === 0 ? 'Aujourd’hui, ' + fmt(o).toLowerCase() : (d === 1 ? 'Demain, ' + fmt(o).toLowerCase() : fmt(o)); };
+const pk = s.pick;
+let pickCols = [], pickHint = '', pickBad = false;
+if (pk) {
+const upd = (ch) => { const n = { ...pk, ...ch }; n.d = Math.min(n.d, dim(n.y, n.m)); this.setState({ pick: n }); };
+const col = (val, min, max, lab, key) => [-2, -1, 0, 1, 2].map((k) => { const v = val + k; const ok = v >= min && v <= max; const a = Math.abs(k);
+return { label: ok ? lab(v) : '', size: a === 0 ? '26px' : (a === 1 ? '20px' : '15px'), weight: a === 0 ? 800 : 500, color: a === 0 ? '#1D2939' : (a === 1 ? '#475467' : '#98A2B3'), pick: ok && k ? () => upd({ [key]: v }) : () => {}, aria: ok ? lab(v) : 'vide' }; });
+const wheel = (val, min, max, key) => (e) => { if (e && e.preventDefault) e.preventDefault(); const st = e && e.deltaY > 0 ? 1 : -1; upd({ [key]: Math.min(max, Math.max(min, val + st)) }); };
+pickCols = [{ head: 'Jour', items: col(pk.d, 1, dim(pk.y, pk.m), String, 'd'), wheel: wheel(pk.d, 1, dim(pk.y, pk.m), 'd') }, { head: 'Mois', items: col(pk.m, 0, 11, (v) => MO[v], 'm'), wheel: wheel(pk.m, 0, 11, 'm') }, { head: 'Année', items: col(pk.y, 2026, 2027, String, 'y'), wheel: wheel(pk.y, 2026, 2027, 'y') }];
+const df = diff(pk);
+pickBad = df < 0;
+pickHint = df < 0 ? 'Date passée : choisissez aujourd’hui ou plus tard' : (df === 0 ? 'Aujourd’hui · ' + fmt(pk) : (df === 1 ? 'Demain · ' + fmt(pk) : fmt(pk) + ' · dans ' + df + ' jours'));
+}
+const et = s.etat, dz = et === 'discret', off = et === 'hors-connexion';
+const R = [
+{ id: 'lina', name: 'Lina Chaabane', ini: 'LC', age: '6 ans · F', by: 'Demandée par Nour Chaabane (sa mère)', who: 'Nour Chaabane', whoS: 'Nour', fem: true, visits: 'Nouveau patient', slotShort: 'Aujourd’hui · 17:30', slot: 'Aujourd’hui · 17:30', at: 'aujourd’hui à 17:30', place: 'Cabinet El Menzah', type: 'Consultation · 20 min', dl: 'Répondre avant 13:30 · reste 2 h 10', left: '2 h 10', urgent: true, received: 'Reçue il y a 40 min', isNew: false, day: { d: 26, m: 10, y: 2026 } },
+{ id: 'fares', cab: 'lac', name: 'Fares Riahi', ini: 'FR', age: '30 ans · H', by: 'Pour lui-même', who: 'Fares Riahi', whoS: 'Fares', fem: false, visits: '4e visite', slotShort: 'Demain · 09:00', slot: 'Vendredi 27 nov. · 09:00', at: 'vendredi 27 novembre à 09:00', place: 'Cabinet El Menzah', type: 'Suivi · 20 min', dl: 'Répondre avant 22:14 · reste 10 h', left: '10 h', urgent: false, received: 'Reçue hier à 22:14', isNew: false, day: { d: 27, m: 10, y: 2026 } },
+{ id: 'amira', name: 'Amira Kefi', ini: 'AK', age: '34 ans · F', by: 'Pour elle-même', who: 'Amira Kefi', whoS: 'Amira', fem: true, visits: '2 visites', slotShort: 'Lun. 30 nov. · 10:30', slot: 'Lundi 30 nov. · 10:30', at: 'lundi 30 novembre à 10:30', place: 'Cabinet El Menzah', type: 'Consultation · 20 min', dl: 'Répondre avant demain 11:00 · reste 23 h', left: '23 h', urgent: false, received: 'Reçue il y a 2 min', isNew: true, day: { d: 30, m: 10, y: 2026 } }];
+const visible = R.filter((r) => !(r.id === 'amira' && et === 'nouvelle' && !s.showNewOk));
+const pendingR = et === 'vide' ? [] : visible.filter((r) => !s.done[r.id]);
+const nm = (r) => dz ? r.ini.split('').join('. ') + '.' : r.name;
+const openR = (id) => () => this.setState({ sel: id, step: 'detail', cas: 'normal', busy: null, reason: null, reasonErr: false, fail: false, pslot: null, pday: R.find((x) => x.id === id).day });
+const CABN = { menzah: 'El Menzah', lac: 'Lac 2' };
+const pendingF = s.multi && s.cabF !== 'tous' ? pendingR.filter((r) => (r.cab || 'menzah') === s.cabF) : pendingR;
+const pending = pendingF.map((r, i) => ({ ...r, name: nm(r), bar: '#0F826D', line: r.slotShort + (s.multi ? ' · ' + CABN[r.cab || 'menzah'] : ''), left: r.left, leftTone: r.urgent ? 'att' : 'neu', border: i ? '1px solid #F0F2F4' : '0', open: openR(r.id), aria: 'Rendez-vous, ' + nm(r) + ', ' + r.slotShort + ', reste ' + r.left + ' pour répondre' }));
+const cabChips = [['tous', 'Tous les cabinets'], ['menzah', 'El Menzah'], ['lac', 'Lac 2']].map((c) => ({ label: c[1], on: s.cabF === c[0] ? 'true' : 'false', bg: s.cabF === c[0] ? '#0F826D' : '#FFFFFF', fg: s.cabF === c[0] ? '#FFFFFF' : '#1D2939', bd: s.cabF === c[0] ? '#0F826D' : '#D0D5DD', pick: () => this.setState({ cabF: c[0] }) }));
+const W = [{ name: dz ? 'A. F.' : 'Anis Ferchichi', ini: 'AF', line: 'Vous avez proposé ven. 27 nov. · 15:00', sub: 'Proposition envoyée hier à 19:40' }];
+R.forEach((r) => { if (s.done[r.id] === 'proposee') W.unshift({ name: nm(r), ini: r.ini, line: 'Vous avez proposé ' + (s.pslot ? fmtShort(s.pday) + ' · ' + s.pslot : 'un autre horaire'), sub: 'À l’instant' }); });
+function fmtShort(o) { return ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'][new Date(o.y, o.m, o.d).getDay()] + ' ' + o.d + ' nov.'; }
+const waiting = (et === 'vide' ? W.slice(0, 0) : W).map((w, i) => ({ ...w, border: i ? '1px solid #E4E7EC' : '0' }));
+const HB = [
+['Salma Dridi', 'SD', 'Mar. 1 déc. · 15:00', 'Acceptée hier à 18:02', 'Acceptée', 'pos', 'RDV-Fiche-Confirme.dc.html'],
+['Mouna Kallel', 'MK', 'Lun. 30 nov. · 17:30', 'Refusée hier · créneau plus disponible', 'Refusée', 'neu', ''],
+['Karim Zouari', 'KZ', 'Mer. 25 nov. · 10:00', 'Pas de réponse à temps · le créneau a été libéré', 'Expirée', 'att', ''],
+['Walid Hammami', 'WH', 'Mer. 25 nov. · 16:00', 'Annulée par le patient avant votre réponse', 'Annulée', 'neu', ''],
+['Ines Saidi', 'IS', 'Mar. 24 nov. · 11:00', 'Votre proposition (14:30) a été acceptée', 'Acceptée', 'pos', 'RDV-Fiche-Confirme.dc.html']];
+const HD = R.filter((r) => s.done[r.id] === 'acceptee' || s.done[r.id] === 'refusee').map((r) => [r.name, r.ini, r.slotShort, s.done[r.id] === 'acceptee' ? 'Acceptée à l’instant' : 'Refusée à l’instant', s.done[r.id] === 'acceptee' ? 'Acceptée' : 'Refusée', s.done[r.id] === 'acceptee' ? 'pos' : 'neu', s.done[r.id] === 'acceptee' ? 'RDV-Fiche-Confirme.dc.html' : '']);
+const hist = HD.concat(HB).map((h, i) => ({ name: dz ? h[1].split('').join('. ') + '.' : h[0], ini: h[1], slot: h[2], sub: h[3], status: h[4], tone: h[5], href: h[6] || '#', pe: h[6] ? 'auto' : 'none', border: i ? '1px solid #F0F2F4' : '0' }));
+const loading = et === 'chargement', isError = et === 'erreur' && !s.retried;
+const n = pendingR.length;
+// sheet
+const S = s.sel ? R.find((r) => r.id === s.sel) : null;
+const c = s.cas;
+const later = (txt, after) => () => { if (s.busy) return; this.setState({ busy: txt }); clearTimeout(this._bt); this._bt = setTimeout(() => { this.setState({ busy: null }); after(); }, 750); };
+const goneMap = { annulee: [(S && S.who) + ' a annulé sa demande', 'Annulée à 11:12, avant votre réponse. Le créneau est de nouveau libre.'], expiree: ['Le délai de réponse est passé', 'La demande a expiré à 13:30 et le créneau est de nouveau libre. Le patient a été prévenu.'], 'deja-traitee': ['Votre secrétariat a déjà accepté cette demande', 'Acceptée à 11:05. Le rendez-vous est dans votre agenda.'] };
+const gone = !!goneMap[c];
+const taken = c === 'creneau-pris';
+const canAct = !gone && !!S;
+const remaining = pendingR.filter((r) => r.id !== s.sel);
+const nxt = remaining[0];
+const markDone = (k) => { const d = { ...s.done, [s.sel]: k }; this.setState({ done: d, step: 'done' }); };
+const accept = later('Acceptation…', () => { if (this.state.fail) { this.setState({ fail: false, errKind: 'accept' }); return; } this.setState({ errKind: null }); markDone('acceptee'); });
+const free = (o) => { const d = diff(o); const wd = mk(o).getDay(); if (d < 0 || wd === 0) return []; if (c === 'aucun-creneau' && d === 0) return []; return d === 0 ? ['14:00', '14:20', '15:40', '16:00', '18:00'] : (wd === 6 ? ['08:30', '09:00', '09:20', '10:40'] : ['08:30', '09:20', '10:40', '11:00', '14:00', '15:00', '15:40', '16:20', '17:00']); };
+const FS = free(s.pday);
+const done = S && s.done[S.id];
+const dm = { acceptee: ['Rendez-vous confirmé', S ? (S.slot + ' · ajouté à votre agenda. ' + S.who + ' reçoit une notification.') : '', '#E6F8F3', '#0F6F73'], proposee: ['Proposition envoyée', S ? (S.who + ' peut accepter ' + fmt(s.pday).toLowerCase() + ' à ' + s.pslot + ', ou refuser. L’heure reste réservée jusqu’à sa réponse.') : '', '#E6F8F3', '#0F6F73'], refusee: ['Demande refusée', S ? (S.who + ' reçoit une notification et peut demander un autre créneau. Votre heure est de nouveau libre.') : '', '#F2F4F7', '#344054'] }[done] || ['', '', '', ''];
+const RS = [['indispo', 'Je ne suis pas disponible à cette heure'], ['type', 'Ce type de consultation ne correspond pas'], ['autre', 'Autre raison']];
+const busy = !!s.busy;
+const pf = s.profil, ug = s.ug;
+const canCab = pf === 'complet' || pf === 'cabinet-urgence', canHome = pf === 'complet' || pf === 'domicile', hasCabinet = pf !== 'domicile' && pf !== 'aucun';
+const SW = [];
+if (canCab) SW.push({ isCab: true, isHome: false, title: 'Urgences au cabinet', on: s.swCab, sub: s.swCab ? 'Disponible · Cabinet El Menzah · s’arrête à la fermeture (18:00)' : (ug === 'auto-off' ? 'Désactivées automatiquement' : 'Indisponible · vous ne recevez pas de demandes urgentes'), toggle: () => this.setState({ swCab: !s.swCab, ug: ug === 'auto-off' ? 'calme' : ug }), warn: false, warnText: '' });
+if (canHome) SW.push({ isCab: false, isHome: true, title: 'Urgences à domicile', on: s.swHome, sub: s.swHome ? 'Disponible · jusqu’à 10 km de vous' : 'Indisponible', toggle: () => this.setState({ swHome: !s.swHome }), warn: s.swHome && hasCabinet, warnText: 'Vous avez 4 rendez-vous au cabinet dans les 2 prochaines heures.' });
+const switches = SW.map((w, i) => ({ ...w, on: w.on ? 'true' : 'false', track: w.on ? '#0F826D' : '#D0D5DD', justify: w.on ? 'flex-end' : 'flex-start', tileBg: w.on ? (w.isHome ? '#FFF4E5' : '#FEF3F2') : '#F2F4F7', tileFg: w.on ? (w.isHome ? '#92400E' : '#912018') : '#667085', subFg: w.on ? '#0F6F73' : '#667085', b: i ? '1px solid #F0F2F4' : '0', op: off ? '0.45' : '1' }));
+const LV = [];
+if (ug === 'en-cours' || ug === 'capacite') {
+if (ug === 'en-cours') LV.push({ cab: true, tag: 'URGENCE AU CABINET · NOUVELLE', who: 'Homme, 42 ans · 2,4 km', line: 'Répondez avant la fin du délai', chip: '4:32', chipTone: 'dan', href: 'Urgence-Entrante.dc.html', bg: '#FFFBFA' });
+if (ug === 'en-cours') LV.push({ cab: true, tag: 'URGENCE AU CABINET', who: 'Femme, 29 ans · 1,8 km', line: 'Vous avez accepté · le patient choisit', chip: '3:10', chipTone: 'att', href: 'Urgence-Acceptee.dc.html', bg: '#FFFFFF' });
+LV.push({ cab: true, tag: 'URGENCE AU CABINET', who: 'Karim Zouari', line: 'En route · arrivée vers 10:40', chip: '18 min', chipTone: 'pos', href: 'Urgence-Choisi.dc.html', bg: '#FFFFFF' });
+if (pf === 'complet' || pf === 'domicile' || ug === 'capacite') LV.push({ cab: false, tag: 'URGENCE À DOMICILE', who: 'Leila Ben Amor', line: 'Vous partez · Résidence Les Jasmins, El Menzah 6', chip: '12 min', chipTone: 'pos', href: 'Urgence-ChoisiDomicile.dc.html', bg: '#FFFFFF' });
+if (ug === 'capacite') LV.push({ cab: true, tag: 'URGENCE AU CABINET', who: 'Mohamed Jlassi', line: 'En route · arrivée vers 10:55', chip: '33 min', chipTone: 'pos', href: 'Urgence-Choisi.dc.html', bg: '#FFFFFF' });
+}
+const live = LV.map((u, i) => ({ ...u, isCab: u.cab, isHome: !u.cab, bar: u.cab ? '#D92D20' : '#1570EF', tint: u.cab ? '#FEF3F2' : '#EFF8FF', fg: u.cab ? '#B42318' : '#175CD3', aria: (u.cab ? 'Urgence au cabinet, ' : 'Urgence à domicile, ') + u.who + ', ' + u.line, b: i ? '1px solid #F0F2F4' : '0' }));
+const tbUrg = !(canCab || canHome) ? 'aucune' : (ug === 'capacite' ? 'pause' : (['desactive', 'auto-off'].includes(ug) && !canHome ? 'off' : 'on'));
+const NAMES = ['Salma Dridi', 'Mouna Kallel', 'Karim Zouari', 'Walid Hammami', 'Inès Saidi', 'Hedi Trabelsi', 'Amira Kefi', 'Nour Ayari', 'Fares Riahi', 'Leila Ben Amor', 'Mohamed Jlassi', 'Hana Ben Youssef', 'Rim Ben Saïd', 'Sami Gharbi'];
+const ST = [['acc', 'Acceptée', 'pos'], ['ref', 'Refusée', 'neu'], ['exp', 'Expirée', 'att'], ['ann', 'Annulée', 'neu'], ['pro', 'Proposition acceptée', 'pos']];
+const UST = [['acc', 'Prise en charge', 'pos'], ['ref', 'Ignorée', 'neu'], ['exp', 'Recherche terminée', 'att'], ['ann', 'Autre médecin choisi', 'neu']];
+const DAYN = (k) => k === 0 ? 'Aujourd’hui' : (k === 1 ? 'Hier' : ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'][new Date(2026, 10, 26 - k).getDay()] + ' ' + new Date(2026, 10, 26 - k).getDate() + ' ' + MO[new Date(2026, 10, 26 - k).getMonth()]);
+const HALL = [];
+for (let i = 0; i < 64; i++) { const ago = Math.floor(i / 3); const urg = !hasCabinet ? true : ((canCab || canHome) && i % 5 === 2); const home = urg && (!canCab || i % 10 === 7); const st = urg ? UST[i % 4] : ST[i % 5]; HALL.push({ ago, urg, home, name: urg && st[0] !== 'acc' ? (i % 2 ? 'Homme, 51 ans' : 'Femme, 33 ans') : NAMES[i % NAMES.length], line: urg ? (home ? 'Urgence à domicile' : 'Urgence au cabinet') + ' · ' + ['09:12', '11:40', '15:05', '18:20'][i % 4] : 'Rendez-vous · ' + ['09:00', '10:30', '14:00', '16:30', '17:30'][i % 5] + (s.multi ? ' · ' + (i % 3 ? 'El Menzah' : 'Lac 2') : ''), key: st[0], status: st[1], tone: st[2], href: st[0] === 'acc' || st[0] === 'pro' ? (urg ? (home ? 'Urgence-ChoisiDomicile.dc.html' : 'Urgence-Choisi.dc.html') : 'RDV-Fiche-Confirme.dc.html') : '' }); }
+R.forEach((r) => { if (s.done[r.id] === 'acceptee' || s.done[r.id] === 'refusee') HALL.unshift({ ago: 0, urg: false, home: false, name: r.name, line: 'Rendez-vous · ' + r.slotShort, key: s.done[r.id] === 'acceptee' ? 'acc' : 'ref', status: s.done[r.id] === 'acceptee' ? 'Acceptée' : 'Refusée', tone: s.done[r.id] === 'acceptee' ? 'pos' : 'neu', href: s.done[r.id] === 'acceptee' ? 'RDV-Fiche-Confirme.dc.html' : '' }); });
+const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const hq = norm(s.hq.trim());
+const maxAgo = { '30': 30, '90': 90, '365': 365 }[s.hper];
+const HF = HALL.filter((h) => h.ago <= maxAgo && (s.htype === 'all' || (s.htype === 'rdv' ? !h.urg : h.urg)) && (!s.hstat.length || s.hstat.includes(h.key === 'pro' ? 'acc' : h.key)) && (!hq || norm(h.name).includes(hq)));
+const HS = HF.slice(0, s.hshown);
+const groupsM = [];
+HS.forEach((h) => { const lbl = DAYN(h.ago); let g = groupsM.find((x) => x.label === lbl); if (!g) { g = { label: lbl, items: [] }; groupsM.push(g); } g.items.push(h); });
+const groups = groupsM.map((g) => ({ label: g.label, items: g.items.map((h, i) => ({ name: dz ? h.name.split(' ').map((w) => w[0] + '.').join(' ') : h.name, line: h.line, status: h.status, tone: h.tone, bar: h.urg ? (h.home ? '#1570EF' : '#D92D20') : '#0F826D', href: h.href || '#', pe: h.href ? 'auto' : 'none', b: i ? '1px solid #F0F2F4' : '0' })) }));
+const perLbl = { '30': '30 derniers jours', '90': '3 derniers mois', '365': '12 derniers mois' }[s.hper];
+const fCount = s.hstat.length + (s.hper !== '30' ? 1 : 0);
+const STO = [['acc', 'Acceptées / prises en charge'], ['ref', 'Refusées / ignorées'], ['exp', 'Expirées'], ['ann', 'Annulées / autre médecin']];
+const WDS = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
+const days = [0, 1, 2, 3, 4, 5].map((k) => { const o = { d: 26 + k > 30 ? 26 + k - 30 : 26 + k, m: 26 + k > 30 ? 11 : 10, y: 2026 }; const nf = free(o).length; const on = s.pday.d === o.d && s.pday.m === o.m; return { wd: k === 0 ? 'Auj.' : (k === 1 ? 'Dem.' : WDS[mk(o).getDay()]), n: String(o.d), sub: nf ? nf + ' libres' : 'Fermé', subFg: on ? '#FFFFFF' : (nf ? '#0F6F73' : '#98A2B3'), on: on ? 'true' : 'false', dis: nf ? 'false' : 'true', op: nf ? '1' : '0.5', bg: on ? '#0F826D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D2939', bd: on ? '#0F826D' : '#D0D5DD', aria: fmt(o) + (nf ? ', ' + nf + ' heures libres' : ', fermé'), pick: nf ? () => this.setState({ pday: o, pslot: null }) : () => {} }; });
+const urgNew = ug === 'en-cours' ? 1 : 0;
+return {
+...{ pickOpen: !!pk, pickCols, pickHint, pickBad: pickBad ? 'true' : 'false', pickHintColor: pickBad ? '#B91C1C' : '#176B5B', pickBtnBg: pickBad ? '#D0D5DD' : '#0F826D', pickClose: () => this.setState({ pick: null }), pickOk: () => { if (pickBad) return; this.setState({ pday: { d: pk.d, m: pk.m, y: pk.y }, pick: null, pslot: null, slotsLoad: true }); clearTimeout(this._sl); this._sl = setTimeout(() => this.setState({ slotsLoad: false }), 600); } },
+tabs: [['traiter', 'À traiter' + (n ? ' (' + n + ')' : '')], ['historique', 'Historique']].map((t) => ({ label: t[1], sel: s.vue === t[0] ? 'true' : 'false', bg: s.vue === t[0] ? '#FFFFFF' : 'transparent', sh: s.vue === t[0] ? '0 1px 3px rgba(16,24,40,.12)' : 'none', fg: s.vue === t[0] ? '#1D2939' : '#475467', pick: () => this.setState({ vue: t[0] }) })),
+offline: off, newBanner: et === 'nouvelle' && !s.showNewOk && s.vue === 'traiter', showNew: () => this.setState({ showNewOk: true }),
+loading, skel: [0, 1, 2].map((i) => ({ b: i ? '1px solid #F0F2F4' : '0' })), isError, retry: () => this.setState({ retried: true, etat: 'normal' }),
+showTraiter: s.vue === 'traiter' && !loading && !isError, showHist: s.vue === 'historique' && !loading && !isError,
+hasPending: pending.length > 0, isEmpty: pending.length === 0, pending, hasWaiting: waiting.length > 0, waiting, multi: s.multi, cabChips, tbUrg, days,
+waitOpen: s.waitOpen, waitExp: s.waitOpen ? 'true' : 'false', waitRot: s.waitOpen ? 'rotate(180deg)' : 'none', toggleWait: () => this.setState({ waitOpen: !s.waitOpen }), waitLabel: waiting.length + (waiting.length > 1 ? ' propositions en attente du patient' : ' proposition en attente du patient'),
+hq: s.hq, hasHq: !!s.hq, setHq: (e) => this.setState({ hq: e.target.value, hshown: 12 }), clearHq: () => this.setState({ hq: '' }),
+typeChips: [['all', 'Tout'], ['rdv', 'Rendez-vous']].concat(canCab || canHome ? [['urg', 'Urgences']] : []).map((c) => ({ label: c[1], on: s.htype === c[0] ? 'true' : 'false', bg: s.htype === c[0] ? '#0F826D' : '#FFFFFF', fg: s.htype === c[0] ? '#FFFFFF' : '#1D2939', bd: s.htype === c[0] ? '#0F826D' : '#D0D5DD', pick: () => this.setState({ htype: c[0], hshown: 12 }) })),
+openFilters: () => this.setState({ filtersOpen: true }), closeFilters: () => this.setState({ filtersOpen: false, hshown: 12 }), filtersOpen: s.filtersOpen, fCount: String(fCount), hasFCount: fCount > 0, fBd: fCount ? '#0F826D' : '#D0D5DD', fBg: fCount ? '#E6F8F3' : '#FFFFFF', filterAria: 'Filtres' + (fCount ? ', ' + fCount + ' actifs' : ''),
+statusOpts: STO.map((o, i) => { const on = s.hstat.includes(o[0]); return { label: o[1], on: on ? 'true' : 'false', ring: on ? '#0F826D' : '#98A2B3', fill: on ? '#0F826D' : '#FFFFFF', mark: on ? '✓' : '', b: i ? '1px solid #F0F2F4' : '0', pick: () => this.setState({ hstat: on ? s.hstat.filter((x) => x !== o[0]) : s.hstat.concat([o[0]]) }) }; }),
+periodOpts: [['30', '30 jours'], ['90', '3 mois'], ['365', '12 mois']].map((o) => ({ label: o[1], on: s.hper === o[0] ? 'true' : 'false', bg: s.hper === o[0] ? '#0F826D' : '#FFFFFF', fg: s.hper === o[0] ? '#FFFFFF' : '#1D2939', bd: s.hper === o[0] ? '#0F826D' : '#D0D5DD', pick: () => this.setState({ hper: o[0] }) })),
+applyLabel: 'Afficher ' + HF.length + (HF.length > 1 ? ' demandes' : ' demande'), resetFilters: () => this.setState({ hstat: [], hper: '30' }), resetAll: () => this.setState({ hstat: [], hper: '30', hq: '', htype: 'all' }),
+histSummary: HF.length + (HF.length > 1 ? ' demandes' : ' demande') + ' · ' + perLbl + (s.hq ? ' · « ' + s.hq + ' »' : ''), histEmpty: HF.length === 0, histEmptyTitle: s.hq ? 'Aucune demande pour « ' + s.hq + ' »' : 'Aucune demande avec ces filtres', groups, hasMore: HF.length > s.hshown, moreLabel: 'Afficher ' + Math.min(12, HF.length - s.hshown) + ' de plus', more: () => this.setState({ hshown: s.hshown + 12 }),
+tabCount: (hasCabinet ? n : 0) + urgNew,
+hasUrgZone: (canCab || canHome) && !loading && !isError && (live.length > 0 || ug === 'auto-off' || ug === 'capacite'), switches, autoOff: ug === 'auto-off', capacity: ug === 'capacite', reactivate: () => this.setState({ ug: 'calme', swCab: true }), hasLive: live.length > 0, live, urgCount: live.length ? live.length + (live.length > 1 ? ' en cours' : ' en cours') : '',
+showBookings: hasCabinet, showTabs: pf !== 'aucun', noBookings: !hasCabinet && !loading && !isError, nbTitle: pf === 'aucun' ? 'Vous ne recevez pas encore de demandes' : 'Pas de demandes de rendez-vous', nbText: pf === 'aucun' ? 'Ajoutez un cabinet actif pour recevoir des demandes de rendez-vous. Les urgences s’activent dans les réglages des urgences.' : 'Les demandes de rendez-vous arrivent quand vous avez un cabinet actif.',
+sheetOpen: !!S, sheetAria: 'Demande de ' + (S ? nm(S) : ''), closeSheet: () => this.setState({ sel: null, busy: null }),
+sOffline: off, sLoading: c === 'chargement' && s.step === 'detail',
+isDetail: s.step === 'detail' && c !== 'chargement', isPropose: s.step === 'proposer', isDecline: s.step === 'refuser', isDone: s.step === 'done',
+sIni: S ? S.ini : '', sName: S ? nm(S) : '', sAge: S ? S.age : '', sVisits: S ? S.visits : '', sBy: S ? (dz ? 'Demande d’un patient' : S.by) : '', sSlot: S ? S.slot : '', sPlace: S ? S.place : '', sType: S ? S.type : '',
+sOpenReq: canAct, dlText: S ? S.dl : '', dlBg: S && S.urgent ? '#FFF4E5' : '#F7F9F8', dlFg: S && S.urgent ? '#92400E' : '#344054',
+slotFree: canAct && !taken, slotTaken: canAct && taken, gone, goneTitle: gone ? goneMap[c][0] : '', goneText: gone ? goneMap[c][1] : '',
+errBox: s.errKind === 'accept' && s.step === 'detail' || s.errKind === 'propose' && s.step === 'proposer', errTitle: s.errKind === 'propose' ? 'Cette heure vient d’être prise' : 'La demande n’a pas pu être acceptée', errSub: 'Choisissez une autre heure. Rien n’a été envoyé.',
+canAct, actOp: off ? '0.45' : '1', actPe: off || busy ? 'none' : 'auto',
+mainAccept: !taken, mainPropose: taken, mainLabel: taken ? 'Proposer un autre horaire' : 'Accepter', mainSub: taken ? 'Le patient choisit d’accepter ou non la nouvelle heure.' : (S ? 'Le rendez-vous s’ajoute à votre agenda. ' + S.whoS + ' reçoit une notification.' : ''),
+mainClick: taken ? () => this.setState({ step: 'proposer', errKind: null }) : accept, showSecPropose: !taken,
+busy, notBusy: !busy, busyText: s.busy || '', busyAttr: busy ? 'true' : 'false',
+goPropose: () => this.setState({ step: 'proposer', errKind: null }), goDecline: () => this.setState({ step: 'refuser', errKind: null }), backDetail: () => this.setState({ step: 'detail', errKind: null, reasonErr: false }),
+dejaTraitee: c === 'deja-traitee', onlyClose: gone && c !== 'deja-traitee',
+propIntro: S ? (S.who + ' a demandé ' + S.at + '. Choisissez une seule autre heure : ' + (S.fem ? 'elle' : 'il') + ' pourra l’accepter ou la refuser.') : '',
+dayText: rel(s.pday), openDay: () => this.setState({ pick: { ...s.pday } }),
+slotsLoading: !!s.slotsLoad, hasSlots: !s.slotsLoad && FS.length > 0, noSlots: !s.slotsLoad && FS.length === 0, skel6: [0, 1, 2, 3, 4, 5],
+slots: FS.map((t) => ({ label: t, on: s.pslot === t ? 'true' : 'false', bg: s.pslot === t ? '#0F826D' : '#FFFFFF', fg: s.pslot === t ? '#FFFFFF' : '#1D2939', bd: s.pslot === t ? '#0F826D' : '#98A2B3', pick: () => this.setState({ pslot: t, errKind: null }) })),
+nextFree: () => this.setState({ pday: { d: 27, m: 10, y: 2026 }, pslot: null }),
+propLabel: s.pslot ? 'Proposer ' + (diff(s.pday) === 0 ? 'aujourd’hui' : (diff(s.pday) === 1 ? 'demain' : fmtShort(s.pday))) + ' à ' + s.pslot : 'Choisissez une heure', propDis: s.pslot ? 'false' : 'true', propOp: s.pslot && !off ? '1' : '0.45', propPe: s.pslot && !off && !busy ? 'auto' : 'none',
+sendPropose: later('Envoi…', () => { if (c === 'erreur' && !this.state.propFailed) { this.setState({ propFailed: true, errKind: 'propose', pslot: null }); return; } markDone('proposee'); }),
+whoShort: S ? S.whoS : '', whoFull: S ? S.who : '',
+reasons: RS.map((r, i) => ({ label: r[1], on: s.reason === r[0] ? 'true' : 'false', ring: s.reason === r[0] ? '#0F826D' : (s.reasonErr ? '#B42318' : '#98A2B3'), dot: s.reason === r[0] ? '#0F826D' : 'transparent', border: i ? '1px solid #F0F2F4' : '0', pick: () => this.setState({ reason: r[0], reasonErr: false }) })), reasonErr: s.reasonErr,
+doDecline: () => { if (!s.reason) { this.setState({ reasonErr: true }); return; } later('Envoi…', () => markDone('refusee'))(); },
+doneTitle: dm[0], doneText: dm[1], doneBg: dm[2], doneFg: dm[3], doneOk: done === 'acceptee', doneSwap: done === 'proposee', doneX: done === 'refusee', doneSeeRdv: done === 'acceptee',
+hasNext: !!nxt && s.step === 'done', nextLabel: nxt ? 'Demande suivante · ' + nm(nxt) : '', goNext: nxt ? openR(nxt.id) : () => {}
+};
+}
+}
+</script>
+</body>
+</html>
