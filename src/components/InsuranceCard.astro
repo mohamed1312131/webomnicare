@@ -1,0 +1,96 @@
+---
+// The physical OmniCare+ membership card, drawn (fictional member). Deep-teal band with
+// white text (W-1) and a code QR on a white tile.
+interface Props {
+  product: string;
+  name: string;
+  plan: string;
+  number: string;
+  description: string;
+}
+const { product, name, plan, number, description } = Astro.props;
+---
+
+<figure class="card">
+  <figcaption class="visually-hidden">{description}</figcaption>
+  <div class="face" aria-hidden="true">
+    <span class="top">
+      <strong>{product}</strong>
+      <svg class="qr" viewBox="0 0 7 7"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg>
+    </span>
+    <span class="chip"></span>
+    <span class="bottom">
+      <span class="name">{name}</span>
+      <span class="line"><small>{plan}</small><small>{number}</small></span>
+    </span>
+  </div>
+</figure>
+
+<style>
+  .card {
+    container-type: inline-size;
+    inline-size: 100%;
+    margin: 0;
+  }
+  .face {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: var(--oc-member-card-ratio);
+    padding: 7cqw;
+    border-radius: var(--oc-radius-card);
+    background: var(--oc-color-band);
+    color: var(--oc-color-on-band);
+    box-shadow: var(--oc-shadow-float);
+    font-size: 5cqw;
+    line-height: 1.3;
+  }
+  .top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+  }
+  .top strong {
+    font-size: 1.5em;
+    font-weight: var(--oc-weight-extrabold);
+  }
+  .qr {
+    inline-size: 4.2em;
+    block-size: 4.2em;
+    padding: 0.4em;
+    border-radius: 0.5em;
+    background: var(--oc-color-surface);
+    fill: var(--oc-color-text);
+  }
+  .chip {
+    align-self: center;
+    inline-size: 2.4em;
+    block-size: 1.8em;
+    border: var(--oc-border-width) solid var(--oc-hero-divider);
+    border-radius: 0.4em;
+  }
+  .bottom {
+    display: grid;
+    gap: 0.2em;
+  }
+  .name {
+    font-size: 1.2em;
+    font-weight: var(--oc-weight-semibold);
+  }
+  .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+  }
+  small {
+    color: var(--oc-hero-fact-ink);
+    font-size: 0.85em;
+  }
+  .visually-hidden {
+    position: absolute;
+    inline-size: var(--oc-border-width);
+    block-size: var(--oc-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

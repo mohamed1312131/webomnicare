@@ -15,7 +15,7 @@ const { variant = 'color', size = 'sm', adaptive = false } = Astro.props;
 const imageSize = size === 'md' ? 64 : 48;
 ---
 
-<a class="logo" data-logo={variant} data-size={size} href="/" aria-label={navigation.labels.logo}>
+<a class="logo" data-logo={variant} data-size={size} href={navigation.home} aria-label={navigation.labels.logo}>
   {size === 'header' ? (
     <span class="header-mark">
       <Image class="header-mark-color" src={headerMark} width={80} format="webp" alt="" />

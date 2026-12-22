@@ -30,15 +30,15 @@ export interface Partner {
 // patients and doctors; nothing here announces a partner feature or names a real partner.
 export const partners = {
   title: 'Partenaires santé en Tunisie',
-  description: "Clinique, pharmacie, laboratoire, centre de radiologie ou assureur en Tunisie ? Découvrez OmniCare et demandez une collaboration avec notre équipe.",
+  description: "Clinique, pharmacie, laboratoire ou centre de radiologie en Tunisie ? Découvrez OmniCare et demandez une collaboration avec notre équipe.",
   hero: {
     title: "Devenez partenaire d'OmniCare",
-    lead: 'Cliniques, pharmacies, laboratoires, centres de radiologie et assureurs : construisons ensemble un parcours de santé plus simple pour les familles en Tunisie.',
+    lead: 'Cliniques, pharmacies, laboratoires et centres de radiologie : construisons ensemble un parcours de santé plus simple pour les familles en Tunisie.',
     doors: [
       { label: 'Demander une collaboration', href: `#${partnerFormId}` },
       { label: 'Voir les partenaires', href: '#partenaires' },
     ],
-    imageAlt: "Une pharmacienne, une biologiste au microscope, un manipulateur en radiologie, une secrétaire de clinique et une conseillère en assurance, chacun à son poste.",
+    imageAlt: "Une pharmacienne, une biologiste au microscope, un manipulateur en radiologie, une secrétaire de clinique et une responsable administrative, chacun à son poste.",
   },
   intro: {
     eyebrow: 'PARTENAIRES',
@@ -124,9 +124,10 @@ export const partners = {
         alt: "Dans une salle de radiologie, à côté de l'appareil d'imagerie, un manipulateur en tenue verte explique l'examen à une patiente.",
       },
     },
+    // Insurers have their own page since 2026-12-22 (CEO): /assureurs/. Kept hidden here.
     {
       id: 'assureur',
-      status: 'disponible',
+      status: 'masque',
       icon: 'umbrella',
       name: 'Assureurs',
       type: 'Assureur',

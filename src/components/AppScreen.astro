@@ -8,19 +8,25 @@ import { screenChrome, type Screen } from '../content/screens';
 interface Props { screen: Screen; wide?: boolean; bare?: boolean; }
 const { screen, wide = false, bare = false } = Astro.props;
 const doctor = screen.nav !== undefined;
+const menu = screen.menu ?? screenChrome.nav;
+const initial = screen.initial ?? (doctor ? screenChrome.doctorInitial : screenChrome.patientInitial);
+// A curve drawn from 0–100 values into a 100 × 40 box (top = 100).
+const curve = (points: readonly number[]) => points
+  .map((value, index) => `${((index / (points.length - 1)) * 100).toFixed(2)},${(40 - value * 0.4).toFixed(2)}`)
+  .join(' ');
 ---
 
 <div class="app" data-wide={wide || undefined} data-bare={bare || undefined}>
   {wide && (
     <div class="side">
       <strong>{screenChrome.brand}</strong>
-      {screenChrome.nav.map((item, index) => <span data-on={index === screen.nav || undefined}>{item}</span>)}
+      {menu.map((item, index) => <span data-on={index === screen.nav || undefined}>{item}</span>)}
     </div>
   )}
   <div class="main">
     {!bare && <div class="top">
       {wide ? <span class="kicker">{screen.kicker}</span> : <strong>{screenChrome.brand}</strong>}
-      <span class="avatar">{doctor ? screenChrome.doctorInitial : screenChrome.patientInitial}</span>
+      <span class="avatar">{initial}</span>
     </div>}
     <div class="blocks">
       {!wide && !bare && <span class="kicker">{screen.kicker}</span>}
@@ -48,6 +54,21 @@ const doctor = screen.nav !== undefined;
           {block.kind === 'stats' && <div class="stats" data-span>{block.items.map(({ value, label }) => <span>{value ? <strong>{value}</strong> : <i></i>}<small>{label}</small></span>)}</div>}
           {block.kind === 'heading' && <strong class="heading" data-span>{block.text}</strong>}
           {block.kind === 'actions' && <div class="actions">{block.items.map((item) => <span>{item}</span>)}</div>}
+          {block.kind === 'bars' && <div class="panel"><strong>{block.title}</strong>{block.items.map(({ label, value, text }) => (
+            <span class="bar"><small>{label}</small><svg viewBox="0 0 100 6" preserveAspectRatio="none"><rect class="track" width="100" height="6" rx="3" /><rect width={Math.max(value, 6)} height="6" rx="3" /></svg><b>{text}</b></span>
+          ))}</div>}
+          {block.kind === 'trend' && <div class="panel"><strong>{block.title}</strong>
+            <svg class="trend" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <polygon points={`0,40 ${curve(block.points)} 100,40`} />
+              <polyline points={curve(block.points)} />
+            </svg>
+            <span class="trend-axis"><small>{block.from}</small><small>{block.to}</small></span>
+          </div>}
+          {block.kind === 'member' && <div class="member" data-span>
+            <span class="member-top"><strong>{block.product}</strong><svg class="qr" viewBox="0 0 7 7"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" /></svg></span>
+            <span class="member-name">{block.name}</span>
+            <span class="member-line"><small>{block.plan}</small><small>{block.number}</small></span>
+          </div>}
         </>
       ))}
     </div>
@@ -119,4 +140,22 @@ const doctor = screen.nav !== undefined;
   .actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.6em; align-self: start; }
   .actions span { display: grid; place-items: center; min-block-size: 3.2em; padding-inline: 0.6em; border: var(--oc-border-width) solid var(--oc-color-on-soft); border-radius: var(--oc-radius-pill); color: var(--oc-color-on-soft); font-size: 0.92em; font-weight: var(--oc-weight-bold); text-align: center; }
   .actions span:first-child { background: var(--oc-color-on-soft); color: var(--oc-color-on-band); }
+  .panel { display: grid; align-content: start; gap: 0.7em; padding: 1em; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: 1em; background: var(--oc-color-surface); }
+  .panel > strong { font-weight: var(--oc-weight-semibold); }
+  .bar { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 2.6em; align-items: center; gap: 0.6em; }
+  .bar small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--oc-color-text-secondary); }
+  .bar svg { inline-size: 100%; block-size: 0.7em; fill: var(--oc-color-on-soft); }
+  .bar .track { fill: var(--oc-color-action-soft); }
+  .bar b { color: var(--oc-color-on-soft); font-size: 0.92em; font-weight: var(--oc-weight-semibold); text-align: end; font-variant-numeric: tabular-nums; }
+  .trend { inline-size: 100%; block-size: 5em; overflow: visible; }
+  .trend polygon { fill: var(--oc-color-glow); }
+  .trend polyline { fill: none; stroke: var(--oc-color-on-soft); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .trend-axis { display: flex; justify-content: space-between; }
+  .member { display: grid; gap: 0.5em; padding: 1.2em; border-radius: 1em; background: var(--oc-color-band); color: var(--oc-color-on-band); }
+  .member-top { display: flex; align-items: center; justify-content: space-between; }
+  .member-top strong { font-size: 1.2em; font-weight: var(--oc-weight-extrabold); }
+  .member .qr { inline-size: 3.2em; block-size: 3.2em; padding: 0.3em; border-radius: 0.4em; background: var(--oc-color-surface); }
+  .member-name { margin-block-start: 0.6em; font-size: 1.1em; font-weight: var(--oc-weight-semibold); }
+  .member-line { display: flex; justify-content: space-between; gap: 0.6em; }
+  .member small { color: var(--oc-hero-fact-ink); }
 </style>

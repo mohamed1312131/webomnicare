@@ -47,6 +47,11 @@ const indexable = new Set();
 for (const file of await walk(DIST)) {
   const route = routeOf(file);
   const html = await readFile(file, 'utf8');
+  // A redirect stub (/ → /patients/) is not a page: it only has to be noindex.
+  if (/<meta http-equiv="refresh"/.test(html)) {
+    if (!/<meta name="robots" content="noindex"/.test(html)) problems.push(`${route}  redirect page must be noindex`);
+    continue;
+  }
   const fail = (msg) => problems.push(`${route}  ${msg}`);
   const isNoindex = noindexPaths.some((p) => route.startsWith(p));
 

@@ -198,6 +198,15 @@
   --oc-partner-unit: calc(var(--oc-partner-row) * 0.8 * 0.042);
   --oc-partner-shot-width-wide: 62%;
   --oc-partner-unit-wide: calc((var(--oc-partner-row) - var(--oc-title-gap)) / 2 * 0.62 * 0.04);
+  /* Insurer page (/assureurs/): member card (ID-1 card format), network diagram, map, tabs. */
+  --oc-member-card-ratio: 85.6 / 54;
+  --oc-member-card-width: 300px;
+  --oc-insurer-phone-width: 280px;
+  --oc-network-max: 640px;
+  --oc-network-hub: 38%;
+  --oc-network-line-width: 1.5px;
+  --oc-map-max: 260px;
+  --oc-tab-height: 48px; --oc-insurer-peek-height: 240px;
   /* Lines a 20px icon up with the first line of 16–18px text. */
   --oc-icon-text-offset: 3px;
   --oc-doctor-rail-size: calc(100svh - 2 * var(--oc-header-height));

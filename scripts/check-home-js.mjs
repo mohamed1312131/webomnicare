@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
 const dist = new URL('../dist/', import.meta.url);
-const home = await readFile(new URL('index.html', dist), 'utf8');
+const home = await readFile(new URL('patients/index.html', dist), 'utf8');
 const origin = new URL('https://omnicare.tn/');
 const files = new Map();
 const budget = 60_000;
@@ -37,5 +37,5 @@ for (const [file, bytes] of [...files].sort()) {
   console.log(`${file}: ${bytes} B gzip`);
   total += bytes;
 }
-console.log(`Homepage JavaScript: ${total} / ${budget} B gzip`);
+console.log(`Entry page (/patients/) JavaScript: ${total} / ${budget} B gzip`);
 if (total > budget) process.exitCode = 1;

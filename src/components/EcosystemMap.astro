@@ -1,0 +1,229 @@
+---
+import Icon from './Icon.astro';
+import type { InsurerIcon } from '../content/insurers';
+
+// The care network: OmniCare in the centre, the actors around it. From 1024 px the actors sit
+// on a circle and the centre shows the role of the chosen actor (button, hover or focus);
+// below that, and without JavaScript, every actor is a card with its role written out.
+interface Props {
+  centre: string;
+  hint: string;
+  nodes: readonly { id: string; icon: InsurerIcon; label: string; text: string }[];
+}
+const { centre, hint, nodes } = Astro.props;
+// Positions on the circle (centre 50/50, radius 38, starting at 12 o'clock), as SVG
+// coordinates for the lines; the CSS places the actors at the same points.
+const points = nodes.map((_, index) => {
+  const angle = (-90 + (360 / nodes.length) * index) * (Math.PI / 180);
+  return { x: (50 + 38 * Math.cos(angle)).toFixed(2), y: (50 + 38 * Math.sin(angle)).toFixed(2) };
+});
+const first = nodes[0];
+---
+
+<div class="network" data-network>
+  <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="38" />
+    {points.map(({ x, y }) => <line x1="50" y1="50" x2={x} y2={y} />)}
+  </svg>
+  <div class="hub" aria-live="polite">
+    <strong>{centre}</strong>
+    <span class="hub-label" data-network-label>{first?.label}</span>
+    <span class="hub-text" data-network-text>{first?.text}</span>
+  </div>
+  <p class="hint oc-small">{hint}</p>
+  <ul class="nodes" role="list">
+    {nodes.map(({ id, icon, label, text }, index) => (
+      <li class="node" data-node={index}>
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} aria-describedby={`network-${id}`}
+          data-network-node data-label={label} data-text={text}>
+          <span class="tile"><Icon name={icon} /></span>{label}
+        </button>
+        <p id={`network-${id}`} class="node-text oc-small">{text}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import '../scripts/network';
+</script>
+
+<style>
+  .network {
+    position: relative;
+  }
+  .lines, .hub, .hint {
+    display: none;
+  }
+  .nodes {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  .node {
+    display: grid;
+    gap: var(--oc-space-8);
+    padding: var(--oc-space-20);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-card);
+    background: var(--oc-color-surface);
+  }
+  .node button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-12);
+    min-block-size: var(--oc-tap-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--oc-color-text);
+    font: inherit;
+    font-weight: var(--oc-weight-semibold);
+    text-align: start;
+    cursor: default;
+  }
+  .tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--oc-tap-min);
+    block-size: var(--oc-tap-min);
+    border-radius: var(--oc-radius-field);
+    background: var(--oc-color-action-soft);
+    color: var(--oc-color-on-soft);
+  }
+  .node-text {
+    color: var(--oc-color-text-secondary);
+  }
+  @media (width >= 768px) {
+    .nodes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Circle layout. Physical left/top on purpose: the diagram is symmetric and reads the same
+     in both directions. */
+  @media (width >= 1024px) {
+    .network {
+      inline-size: 100%;
+      max-inline-size: var(--oc-network-max);
+      aspect-ratio: 1;
+      margin-inline: auto;
+    }
+    .lines {
+      position: absolute;
+      inset: 0;
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+    .lines circle, .lines line {
+      fill: none;
+      stroke: var(--oc-color-border);
+      stroke-width: var(--oc-network-line-width);
+      vector-effect: non-scaling-stroke;
+    }
+    .lines circle {
+      stroke: var(--oc-color-mint);
+      stroke-dasharray: 2 6;
+    }
+    .hub {
+      position: absolute;
+      inset-block-start: 50%;
+      left: 50%;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: var(--oc-space-8);
+      inline-size: var(--oc-network-hub);
+      aspect-ratio: 1;
+      padding: var(--oc-space-20);
+      border-radius: var(--oc-radius-pill);
+      background: radial-gradient(circle, var(--oc-color-glow), transparent 70%), var(--oc-color-action-soft);
+      text-align: center;
+      translate: -50% -50%;
+    }
+    .hub strong {
+      color: var(--oc-color-on-soft);
+      font-size: var(--oc-small-size);
+      font-weight: var(--oc-weight-extrabold);
+    }
+    .hub-label {
+      font-family: var(--oc-font-family-display);
+      font-size: var(--oc-h3-size);
+      line-height: var(--oc-h3-line);
+    }
+    .hub-text {
+      color: var(--oc-color-text-secondary);
+      font-size: var(--oc-small-size);
+      line-height: var(--oc-small-line);
+    }
+    .hint {
+      position: absolute;
+      inset-block-end: calc(-1 * var(--oc-space-40));
+      inset-inline: 0;
+      display: block;
+      color: var(--oc-color-text-hint);
+      text-align: center;
+    }
+    .nodes {
+      display: block;
+    }
+    .node {
+      position: absolute;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none;
+      translate: -50% -50%;
+    }
+    .node[data-node='0'] { left: 50%; top: 12%; }
+    .node[data-node='1'] { left: 76.87%; top: 23.13%; }
+    .node[data-node='2'] { left: 88%; top: 50%; }
+    .node[data-node='3'] { left: 76.87%; top: 76.87%; }
+    .node[data-node='4'] { left: 50%; top: 88%; }
+    .node[data-node='5'] { left: 23.13%; top: 76.87%; }
+    .node[data-node='6'] { left: 12%; top: 50%; }
+    .node[data-node='7'] { left: 23.13%; top: 23.13%; }
+    .node button {
+      flex-direction: column;
+      gap: var(--oc-space-8);
+      max-inline-size: 9rem;
+      font-size: var(--oc-small-size);
+      line-height: var(--oc-small-line);
+      text-align: center;
+      cursor: pointer;
+    }
+    .node .tile {
+      border: var(--oc-border-width) solid var(--oc-color-border);
+      background: var(--oc-color-surface);
+    }
+    .node button[aria-pressed='true'] .tile {
+      border-color: var(--oc-color-on-soft);
+      background: var(--oc-color-on-soft);
+      color: var(--oc-color-on-band);
+    }
+    .node button:focus-visible {
+      outline: var(--oc-focus-width) solid var(--oc-color-focus);
+      outline-offset: var(--oc-space-4);
+      border-radius: var(--oc-radius-field);
+    }
+    /* The role is read out by the centre; it stays in the page for screen readers. */
+    .node-text {
+      position: absolute;
+      inline-size: var(--oc-border-width);
+      block-size: var(--oc-border-width);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
+    .node .tile {
+      transition: background-color var(--oc-duration-hover) var(--oc-ease), color var(--oc-duration-hover) var(--oc-ease), transform var(--oc-duration-hover) var(--oc-ease);
+    }
+    .node button:hover .tile {
+      transform: scale(var(--oc-feature-hover-scale));
+    }
+  }
+</style>

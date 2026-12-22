@@ -9,23 +9,28 @@ import type { AppShot } from '../content/shots';
 // on a phone. Both hold one view per row of the day (a capture, or the drawing where a
 // capture is missing); the first one shows in static mode and the motion script crossfades
 // them with the active row ([data-device-screen]).
+// Another pair of tools (the insurer's dashboard and the insured member's app on /assureurs/)
+// passes its own phone screens and its own two tags.
 interface Props {
   screens: readonly Screen[];
+  appScreens?: readonly Screen[];
   web?: readonly (AppShot | undefined)[];
   app?: readonly (AppShot | undefined)[];
   label: string;
+  webTag?: string;
+  appTag?: string;
 }
-const { screens, web = [], app = [], label } = Astro.props;
+const { screens, appScreens = screens, web = [], app = [], label, webTag = screenChrome.web, appTag = screenChrome.app } = Astro.props;
 ---
 
 <div class="devices" role="group" aria-label={label}>
   <div class="laptop" data-device="web">
-    <span class="device-tag"><Icon name="laptop" />{screenChrome.web}</span>
+    <span class="device-tag"><Icon name="laptop" />{webTag}</span>
     <LaptopScreen {screens} shots={web} />
   </div>
   <div class="phone" data-device="app">
-    <PhoneScreen {screens} shots={app} />
-    <span class="device-tag"><Icon name="smartphone" />{screenChrome.app}</span>
+    <PhoneScreen screens={appScreens} shots={app} />
+    <span class="device-tag"><Icon name="smartphone" />{appTag}</span>
   </div>
 </div>
 

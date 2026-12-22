@@ -1,4 +1,5 @@
 ---
+import { navigation } from '../../../content/navigation';
 import Button from '../../../components/Button.astro';
 import Container from '../../../components/Container.astro';
 import { doctorThanks } from '../../../content/doctors';
@@ -9,7 +10,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   <Container class="thanks">
     <h1 class="oc-display">{doctorThanks.title}</h1>
     <p class="oc-lead">{doctorThanks.description}</p>
-    <Button href="/">{doctorThanks.homeLink}</Button>
+    <Button href={navigation.home}>{doctorThanks.homeLink}</Button>
   </Container>
 </BaseLayout>
 

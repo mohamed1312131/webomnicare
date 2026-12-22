@@ -25,13 +25,21 @@ export type ScreenBlock =
   | { kind: 'sheet'; title: string; signer: string }
   | { kind: 'stats'; items: readonly { value?: string; label: string }[] }
   | { kind: 'heading'; text: string }
-  | { kind: 'actions'; items: readonly string[] };
+  | { kind: 'actions'; items: readonly string[] }
+  // Insurer and company dashboards (/assureurs/): horizontal bars (value = share in %),
+  // a curve (values 0–100, left to right) and the insured member's digital card.
+  | { kind: 'bars'; title: string; items: readonly { label: string; value: number; text: string }[] }
+  | { kind: 'trend'; title: string; points: readonly number[]; from: string; to: string }
+  | { kind: 'member'; product: string; name: string; plan: string; number: string };
 
 export interface Screen {
   kicker: string;
   description: string;
-  // Doctor screens: index of the active entry in screenChrome.nav.
+  // Doctor screens: index of the active entry in screenChrome.nav (or in `menu`).
   nav?: number;
+  // Dashboards other than the doctor's: their own side menu and avatar initial.
+  menu?: readonly string[];
+  initial?: string;
   blocks: readonly ScreenBlock[];
 }
 
@@ -243,7 +251,7 @@ export const doctorScreens = {
   activity: {
     kicker: 'VOTRE ACTIVITÉ',
     description: "Illustration fictive du résumé d'activité.",
-    nav: 5,
+    nav: 0,
     blocks: [
       { kind: 'stats', items: [{ label: 'Patients' }, { label: 'Consultations' }, { label: 'Honoraires' }] },
       { kind: 'rows', items: [
@@ -369,3 +377,256 @@ export type PatientScreenKey = keyof typeof patientScreens;
 export type SituationScreenKey = keyof typeof situationScreens;
 export type DoctorScreenKey = keyof typeof doctorScreens;
 export type PartnerScreenKey = keyof typeof partnerScreens;
+
+// Insurer page (/assureurs/): illustrated dashboards and the OmniCare+ phone. Fictional
+// figures only, each frame is labelled « Données fictives » on the page.
+const insurerMenu = ['Tableau de bord', 'Prises en charge', 'Remboursements', 'Paiements', 'Réseau de soins', 'Rapports'];
+const companyMenu = ["Vue d'ensemble", 'Absentéisme', 'Prévention', 'Bilans de santé', 'Bien-être', 'Rapports'];
+
+export const insurerScreens = {
+  tpa: {
+    kicker: 'TABLEAU DE BORD · PRESTATIONS SANTÉ',
+    description: "Illustration fictive du tableau de bord de l'assureur : prises en charge à valider, remboursements, délais, alertes et paiements.",
+    menu: insurerMenu,
+    nav: 0,
+    initial: 'S',
+    blocks: [
+      { kind: 'stats', items: [
+        { value: '128', label: 'À valider' },
+        { value: '1 240', label: 'Remboursements' },
+        { value: '2,4 j', label: 'Délai moyen' },
+      ] },
+      { kind: 'bars', title: 'Répartition des demandes', items: [
+        { label: 'Consultations', value: 42, text: '42 %' },
+        { label: 'Pharmacie', value: 31, text: '31 %' },
+        { label: 'Analyses', value: 15, text: '15 %' },
+        { label: 'Imagerie', value: 12, text: '12 %' },
+      ] },
+      { kind: 'rows', items: [
+        { title: 'Anomalie', detail: 'Facture en double', icon: 'bell', tag: 'Alerte' },
+        { title: 'Fonds disponibles', detail: '184 200 DT', icon: 'lock' },
+        { title: 'Paiements validés', detail: '36 ordres · rapprochés', icon: 'file-text', check: true },
+      ] },
+    ],
+  },
+  member: {
+    kicker: 'MON ASSURANCE',
+    description: "Illustration fictive du module OmniCare+ dans l'application : carte digitale, plafonds, soldes et suivi des dossiers.",
+    blocks: [
+      { kind: 'member', product: 'OmniCare+', name: 'Amira Ben Salah', plan: 'Contrat famille', number: 'N° 0000 0000 00' },
+      { kind: 'rows', items: [
+        { title: 'Solde disponible', detail: '860 DT sur 1 200 DT', icon: 'heart-pulse' },
+        { title: 'Remboursement pharmacie', detail: 'En cours de contrôle', icon: 'file-text', tag: 'Suivi' },
+        { title: 'Prise en charge analyses', detail: 'Accordée', icon: 'lock', check: true },
+        { title: 'Médecins conventionnés', detail: 'Près de chez moi', icon: 'search', chevron: true },
+      ] },
+    ],
+  },
+  hr: {
+    kicker: 'ESPACE RESSOURCES HUMAINES',
+    description: "Illustration fictive de l'espace Ressources humaines : indicateurs collectifs, absentéisme, prévention et bilans de santé, sans aucune donnée individuelle.",
+    menu: companyMenu,
+    nav: 0,
+    initial: 'R',
+    blocks: [
+      { kind: 'stats', items: [
+        { value: '4,1 %', label: "Taux d'absentéisme" },
+        { value: '68 %', label: 'Participation' },
+        { value: '212', label: 'Bilans planifiés' },
+      ] },
+      { kind: 'trend', title: "Évolution de l'absentéisme", points: [48, 56, 62, 50, 42, 38, 34, 30, 40, 52, 60, 54], from: 'Janv.', to: 'Déc.' },
+      { kind: 'rows', items: [
+        { title: 'Vaccination', detail: 'Campagne · octobre', icon: 'calendar', tag: 'En cours' },
+        { title: 'Bilans de santé', detail: 'Planning du trimestre', icon: 'stethoscope', chevron: true },
+      ] },
+      { kind: 'rows', items: [
+        { title: 'Données agrégées', detail: 'Seuil par groupe', icon: 'users', check: true },
+      ] },
+    ],
+  },
+  direction: {
+    kicker: 'ESPACE DIRECTION GÉNÉRALE',
+    description: "Illustration fictive de l'espace Direction générale : tendances, arrêts de travail analysés de façon agrégée, bien-être et rapports.",
+    menu: companyMenu,
+    nav: 0,
+    initial: 'D',
+    blocks: [
+      { kind: 'stats', items: [
+        { value: '−0,6 pt', label: 'Absentéisme sur 12 mois' },
+        { value: '3', label: 'Programmes actifs' },
+        { value: '7,4/10', label: 'Indice de bien-être' },
+      ] },
+      { kind: 'bars', title: 'Arrêts de travail par durée', items: [
+        { label: 'Moins de 3 jours', value: 54, text: '54 %' },
+        { label: '3 à 7 jours', value: 28, text: '28 %' },
+        { label: '8 à 30 jours', value: 13, text: '13 %' },
+        { label: 'Plus de 30 jours', value: 5, text: '5 %' },
+      ] },
+      { kind: 'trend', title: 'Tendances saisonnières', points: [60, 64, 52, 44, 36, 32, 30, 34, 46, 58, 66, 62], from: 'Janv.', to: 'Déc.' },
+      { kind: 'rows', items: [
+        { title: 'Rapport trimestriel', detail: 'Prêt à partager', icon: 'file-text', chevron: true },
+      ] },
+    ],
+  },
+} as const satisfies Record<string, Screen>;
+
+export type InsurerScreenKey = keyof typeof insurerScreens;
+
+// The insurance journey (/assureurs/, pinned scene): for each step, the insurer's side on the
+// laptop (`web`) and the insured member's side on the phone (`app`). Fictional data only.
+const memberCard = { kind: 'member', product: 'OmniCare+', name: 'Amira Ben Salah', plan: 'Contrat famille', number: 'N° 0000 0000 00' } as const;
+const webBase = { menu: insurerMenu, initial: 'S' } as const;
+
+export const journeyScreens = {
+  web: [
+    {
+      ...webBase, nav: 1, kicker: 'IDENTIFICATION',
+      description: "Illustration fictive : l'assurée est identifiée par le code QR de sa carte.",
+      blocks: [
+        { kind: 'rows', items: [{ title: 'Amira Ben Salah', detail: 'Contrat famille', initial: 'A', check: true }] },
+        { kind: 'rows', items: [{ title: 'Code QR lu', detail: 'Chez le professionnel de santé', icon: 'search' }] },
+      ],
+    },
+    {
+      ...webBase, nav: 1, kicker: 'VÉRIFICATION DES GARANTIES',
+      description: 'Illustration fictive : droits ouverts, solde disponible et garanties du contrat.',
+      blocks: [
+        { kind: 'stats', items: [
+          { value: 'Ouverts', label: 'Droits' },
+          { value: '860 DT', label: 'Solde disponible' },
+          { value: '80 %', label: 'Taux de couverture' },
+        ] },
+        { kind: 'rows', items: [{ title: 'Consultation', detail: 'Garantie du contrat', icon: 'stethoscope', check: true }] },
+        { kind: 'rows', items: [{ title: 'Analyses', detail: 'Avec prise en charge', icon: 'file-text', tag: 'Accord' }] },
+      ],
+    },
+    {
+      ...webBase, nav: 1, kicker: 'DEMANDE DE PRISE EN CHARGE',
+      description: 'Illustration fictive : une demande de prise en charge arrive du cabinet du médecin.',
+      blocks: [
+        { kind: 'rows', items: [{ title: 'Demande reçue', detail: 'Analyses · Dr Sami Trabelsi', icon: 'file-text', tag: 'Nouveau' }] },
+        { kind: 'rows', items: [{ title: 'Assurée', detail: 'Amira Ben Salah', initial: 'A' }] },
+      ],
+    },
+    {
+      ...webBase, nav: 1, kicker: 'VALIDATION',
+      description: 'Illustration fictive : la demande est validée selon les règles du contrat.',
+      blocks: [
+        { kind: 'rows', items: [{ title: 'Règle du contrat', detail: 'Accord direct sous le plafond', icon: 'lock', check: true }] },
+        { kind: 'rows', items: [{ title: 'Contrôle médical', detail: 'Au-dessus du seuil', icon: 'stethoscope' }] },
+        { kind: 'actions', items: ['Valider', 'Contrôler'] },
+      ],
+    },
+    {
+      ...webBase, nav: 3, kicker: 'FACTURES',
+      description: 'Illustration fictive : la facture du laboratoire est transmise en ligne.',
+      blocks: [
+        { kind: 'sheet', title: 'Facture', signer: 'Laboratoire · transmise en ligne' },
+      ],
+    },
+    {
+      ...webBase, nav: 3, kicker: 'CONTRÔLE DU RÈGLEMENT',
+      description: 'Illustration fictive : contrôle administratif et médical avant le paiement.',
+      blocks: [
+        { kind: 'rows', items: [{ title: 'Contrôle administratif', detail: 'Montants et garanties', icon: 'search', check: true }] },
+        { kind: 'rows', items: [{ title: 'Contrôle médical', detail: 'Actes conformes', icon: 'stethoscope', check: true }] },
+        { kind: 'actions', items: ['Valider le règlement'] },
+      ],
+    },
+    {
+      ...webBase, nav: 3, kicker: 'PAIEMENTS',
+      description: 'Illustration fictive : ordres de paiement émis et rapprochement bancaire.',
+      blocks: [
+        { kind: 'stats', items: [
+          { value: '36', label: 'Ordres de paiement' },
+          { value: '184 200', label: 'Fonds (DT)' },
+          { value: '100 %', label: 'Rapprochés' },
+        ] },
+        { kind: 'rows', items: [{ title: 'Paiement émis', detail: 'Laboratoire', icon: 'file-text', check: true }] },
+        { kind: 'rows', items: [{ title: 'Rapprochement', detail: 'Relevé bancaire', icon: 'search', check: true }] },
+      ],
+    },
+    insurerScreens.tpa,
+  ],
+  app: [
+    {
+      kicker: 'MON ASSURANCE',
+      description: "Illustration fictive : l'assurée présente le code QR de sa carte digitale.",
+      blocks: [
+        memberCard,
+        { kind: 'rows', items: [{ title: 'Présentez votre code QR', detail: 'Chez le professionnel de santé', icon: 'smartphone' }] },
+      ],
+    },
+    {
+      kicker: 'MES GARANTIES',
+      description: "Illustration fictive : l'assurée voit ses droits et son solde disponible.",
+      blocks: [
+        memberCard,
+        { kind: 'rows', items: [
+          { title: 'Droits ouverts', detail: 'Contrat famille', icon: 'lock', check: true },
+          { title: 'Solde disponible', detail: '860 DT sur 1 200 DT', icon: 'heart-pulse' },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MA CONSULTATION',
+      description: 'Illustration fictive : la consultation du jour et la demande de prise en charge envoyée.',
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Dr Sami Trabelsi', detail: 'Consultation du jour', initial: 'S' },
+          { title: 'Prise en charge', detail: 'Demande envoyée', icon: 'file-text', tag: 'En cours' },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MES DEMANDES',
+      description: "Illustration fictive : l'assurée est prévenue que sa prise en charge est accordée.",
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Prise en charge', detail: 'Analyses · accordée', icon: 'file-text', check: true },
+          { title: 'Notification', detail: 'Votre demande est acceptée', icon: 'bell' },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MES DOSSIERS',
+      description: 'Illustration fictive : la facture est transmise par le laboratoire, en tiers payant.',
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Facture transmise', detail: 'Par le laboratoire', icon: 'file-text' },
+          { title: 'Tiers payant', detail: 'Selon vos garanties', icon: 'lock', check: true },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MES DOSSIERS',
+      description: 'Illustration fictive : le dossier est en cours de contrôle.',
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Dossier analyses', detail: 'En cours de contrôle', icon: 'search', tag: 'Suivi' },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MES DOSSIERS',
+      description: 'Illustration fictive : la prestation est réglée et le solde est mis à jour.',
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Prestation réglée', detail: 'Au laboratoire', icon: 'file-text', check: true },
+          { title: 'Solde disponible', detail: 'Mis à jour', icon: 'heart-pulse' },
+        ] },
+      ],
+    },
+    {
+      kicker: 'MON HISTORIQUE',
+      description: "Illustration fictive : l'historique des prestations de l'assurée.",
+      blocks: [
+        { kind: 'rows', items: [
+          { title: 'Analyses', detail: 'Réglée', icon: 'file-text', check: true },
+          { title: 'Consultation', detail: 'Réglée', icon: 'stethoscope', check: true },
+          { title: 'Pharmacie', detail: 'Remboursée', icon: 'file-text', check: true },
+        ] },
+      ],
+    },
+  ],
+} as const satisfies Record<'web' | 'app', readonly Screen[]>;

@@ -11,7 +11,7 @@ import { notFound as copy } from '../content/not-found';
   <Container class="not-found">
     <h1 class="oc-display">{copy.heading}</h1>
     <p class="oc-lead">{copy.message}</p>
-    <Button href="/">{copy.home}</Button>
+    <Button href={navigation.home}>{copy.home}</Button>
     <div class="links">
       <h2 class="oc-h3">{copy.links}</h2>
       <ul role="list">

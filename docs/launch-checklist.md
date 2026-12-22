@@ -1,6 +1,6 @@
 # Checklist de lancement OmniCare
 
-51 éléments. Généré par `node scripts/list-placeholders.mjs`.
+54 éléments. Généré par `node scripts/list-placeholders.mjs`.
 
 ## Textes et valeurs à confirmer
 
@@ -8,6 +8,7 @@
 - [ ] /medecins/, /aide/ — Combien de temps prend la vérification ? · [À confirmer] · `src/content/doctors.ts` (doctors.faq.3.answer)
 - [ ] /medecins/rejoindre/ — Demande d'inscription médecin · [À confirmer] · `src/content/doctors.ts` (doctorJoin.pending)
 - [ ] /, /patients/, /aide/ — Dans quelles villes ? · [À confirmer] · `src/content/home.ts` (homeClosing.faq.items.3.answer)
+- [ ] / — Demande de démonstration · [À confirmer] · `src/content/insurers.ts` (insurerForm.pending)
 - [ ] /confidentialite/ — Responsable du traitement · [À compléter par le juriste] · `src/content/legal.ts` (legalPages.0.sections.0.text)
 - [ ] /confidentialite/ — Données collectées · [À compléter par le juriste] · `src/content/legal.ts` (legalPages.0.sections.1.text)
 - [ ] /confidentialite/ — Finalités · [À compléter par le juriste] · `src/content/legal.ts` (legalPages.0.sections.2.text)
@@ -48,6 +49,8 @@
 - [ ] / — Vos traitements, sans rien oublier · `masque` · `src/content/home.ts`
 - [ ] / — homeClosing.trust · `masque` · `src/content/home.ts`
 - [ ] / — homeClosing.testimonials · `masque` · `src/content/home.ts`
+- [ ] / — Rapports · `bientot` · `src/content/insurers.ts`
+- [ ] /partenaires/ — Des familles mieux suivies · `masque` · `src/content/partners.ts`
 - [ ] /securite/ — Vous voyez qui a consulté · `bientot` · `src/content/securite.ts`
 - [ ] /a-propos/ — Équipe · `masque` · `src/content/simple-pages.ts`
 

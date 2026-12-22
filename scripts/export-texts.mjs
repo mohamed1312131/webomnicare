@@ -73,12 +73,12 @@ for (const name of readdirSync(content).filter((name) => name.endsWith('.ts')).s
 // --- Pages ------------------------------------------------------------------------------------
 const { legalPages } = load(path.join(content, 'legal.ts'));
 const pages = [
-  ['/', 'Accueil'],
   ['/patients/', 'Page Patients'],
   ['/medecins/', 'Page Médecins'],
   ['/medecins/rejoindre/', 'Formulaire « Rejoindre OmniCare » (médecins)'],
   ['/medecins/merci/', 'Page « Merci » (après le formulaire médecin)'],
   ['/partenaires/', 'Page Partenaires'],
+  ['/assureurs/', 'Page Assureurs'],
   ['/a-propos/', 'À propos'],
   ['/securite/', 'Sécurité'],
   ['/aide/', 'Aide'],
@@ -90,9 +90,10 @@ const pages = [
 ];
 // Content exports that belong to one page, used to pick a key when a text exists twice.
 const owners = {
-  '/': ['home', 'journey', 'homeClosing'], '/patients/': ['patients'], '/medecins/': ['doctors'],
+  '/patients/': ['patients', 'home', 'journey', 'homeClosing'], '/medecins/': ['doctors'],
   '/medecins/rejoindre/': ['doctorJoin', 'formErrors', 'specialites'], '/medecins/merci/': ['doctorThanks'],
-  '/partenaires/': ['partners', 'partnerForm', 'partnerScreens'], '/a-propos/': ['about'],
+  '/partenaires/': ['partners', 'partnerForm', 'partnerScreens'],
+  '/assureurs/': ['insurers', 'insurerForm', 'insurerScreens'], '/a-propos/': ['about'],
   '/securite/': ['securite'], '/aide/': ['help'], '/contact/': ['contact'], '/verifier/': ['verify'],
   '/app/': ['app'], '/404.html': ['notFound'],
 };

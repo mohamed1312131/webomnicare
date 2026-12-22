@@ -1,0 +1,70 @@
+---
+// A simplified outline of Tunisia, drawn from approximate coordinates (longitude, latitude).
+// Illustrative only: no pins, no figures, no coverage claim.
+interface Props {
+  description: string;
+}
+const { description } = Astro.props;
+
+const mainland: readonly (readonly [number, number])[] = [
+  [8.62, 36.94], [9.22, 37.23], [9.87, 37.33], [10.2, 37.18], [10.3, 36.9], [10.55, 36.78],
+  [10.9, 37.02], [11.05, 37.07], [11.1, 36.85], [10.8, 36.47], [10.6, 36.4], [10.5, 36.2],
+  [10.64, 35.83], [10.84, 35.77], [11.0, 35.63], [11.07, 35.48], [11.05, 35.25], [10.8, 34.95],
+  [10.75, 34.73], [10.4, 34.5], [10.1, 34.3], [10.05, 33.88], [10.4, 33.65], [10.75, 33.6],
+  [11.1, 33.5], [11.2, 33.3], [11.55, 33.17], [11.45, 32.6], [10.95, 32.3], [10.6, 31.95],
+  [10.25, 31.6], [10.05, 31.2], [10.25, 30.8], [9.95, 30.4], [9.55, 30.23], [9.25, 31.2],
+  [9.05, 32.1], [8.33, 32.53], [8.1, 33.1], [7.75, 33.25], [7.55, 33.8], [7.85, 34.15],
+  [8.25, 34.6], [8.35, 35.25], [8.3, 35.75], [8.3, 36.45],
+];
+const djerba: readonly (readonly [number, number])[] = [
+  [10.75, 33.9], [10.98, 33.88], [11.07, 33.75], [10.95, 33.65], [10.75, 33.7],
+];
+const kerkennah: readonly (readonly [number, number])[] = [
+  [11.05, 34.68], [11.2, 34.78], [11.32, 34.82], [11.25, 34.7], [11.1, 34.63],
+];
+// Simple projection: 1° of longitude = 20 units, latitude stretched by 1.2 (≈ 1/cos 34°).
+const project = ([lon, lat]: readonly [number, number]) =>
+  `${((lon - 7.3) * 20).toFixed(1)},${((37.5 - lat) * 24).toFixed(1)}`;
+const path = (points: readonly (readonly [number, number])[]) => `M${points.map(project).join('L')}Z`;
+---
+
+<svg class="map" viewBox="0 0 90 180" role="img" aria-label={description}>
+  <defs>
+    <pattern id="map-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" />
+    </pattern>
+  </defs>
+  <g class="land">
+    <path d={path(mainland)} />
+    <path d={path(djerba)} />
+    <path d={path(kerkennah)} />
+  </g>
+  <g class="dots">
+    <path d={path(mainland)} />
+    <path d={path(djerba)} />
+  </g>
+</svg>
+
+<style>
+  .map {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: var(--oc-map-max);
+    block-size: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .land path {
+    fill: var(--oc-color-surface);
+    stroke: var(--oc-color-on-soft);
+    stroke-width: var(--oc-network-line-width);
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .dots path {
+    fill: url(#map-dots);
+  }
+  .map pattern circle {
+    fill: var(--oc-color-mint);
+  }
+</style>

@@ -15,7 +15,7 @@ const HEIGHT = 900;
 const DOT_TOLERANCE = 3; // px between the dot centre and the circle line
 const DRIFT_TOLERANCE = 0.5; // px a pinned stage may move
 const BLANK_LIMIT = 350; // ms a chapter swap may take with no chapter above 50 %
-const pages = ['/', '/patients/', '/medecins/', '/securite/', '/partenaires/'];
+const pages = ['/patients/', '/medecins/', '/securite/', '/partenaires/'];
 const motionReady = "document.documentElement.hasAttribute('data-motion')";
 
 // Runs inside the page. Records one measurement per painted frame.
@@ -391,7 +391,7 @@ try {
     await checkStatic(chrome, page, base + page, 'reduced motion', 'true');
   }
   // Resizing below the desktop breakpoint mid-scene must leave a clean static page, and motion must come back.
-  for (const [page, y] of [['/', 3000], ['/medecins/', 2400]]) {
+  for (const [page, y] of [['/patients/', 3000], ['/medecins/', 2400]]) {
     await chrome.viewport(WIDTH, HEIGHT);
     await chrome.open(base + page, motionReady);
     await chrome.scrollTo(y, 1200);

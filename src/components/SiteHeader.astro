@@ -10,18 +10,22 @@ interface Props {
   overHero?: boolean;
 }
 const { overHero = false } = Astro.props;
-const { labels, main, download, join, partner, audiences } = navigation;
+const { labels, main, download, join, partner, insurer, audiences } = navigation;
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 // The main button follows the page's audience: doctor pages offer « Rejoindre OmniCare »,
-// the partner page « Devenir partenaire », every other page the download.
-const audience = pathname.startsWith('/medecins/') ? 'doctor' : pathname.startsWith('/partenaires/') ? 'partner' : 'patient';
-const cta = { patient: download, doctor: join, partner }[audience];
+// the partner page « Devenir partenaire », the insurer page « Demander une démo »,
+// every other page the download.
+const audience = pathname.startsWith('/medecins/') ? 'doctor'
+  : pathname.startsWith('/partenaires/') ? 'partner'
+  : pathname.startsWith('/assureurs/') ? 'insurer'
+  : 'patient';
+const cta = { patient: download, doctor: join, partner, insurer }[audience];
 const ctaLabel = 'short' in cta ? cta.short : cta.label;
 ---
 
 <header class="site-header" data-site-header data-over-hero={overHero || undefined}>
   <Container wide class="header-inner">
-    <Logo size="header" />
+    <Logo size="header" adaptive={overHero} />
     <button
       class="menu-button"
       type="button"
@@ -80,18 +84,13 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     z-index: var(--oc-z-nav);
   }
   .header-capsule { display: none; }
-  /* Colour mark and wordmark in the main button's text colour on every page. Over a hero the
-     logo sits in a white card the size of the main button. */
+  /* Colour mark and wordmark in the main button's text colour. Over a hero (deep teal or a
+     dark photo) the white mark and a white wordmark sit straight on it, with no card. */
   .header-inner > :global([data-logo]) {
     color: var(--oc-color-on-soft);
   }
   [data-over-hero]:not([data-scrolled]) .header-inner > :global([data-logo]) {
-    justify-content: start;
-    inline-size: var(--oc-header-action-width);
-    padding-inline-start: var(--oc-space-16);
-    min-block-size: var(--oc-button-height);
-    border-radius: var(--oc-radius-button);
-    background: var(--oc-color-surface);
+    color: var(--oc-color-on-band);
   }
   .site-header[data-over-hero] {
     margin-block-end: calc(-1 * var(--oc-header-height));
@@ -261,8 +260,9 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     .nav-host {
       grid-area: 1 / 1;
     }
+    /* The first column is at least the logo card's width, so the links never slide under it. */
     .navigation {
-      grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+      grid-template-columns: minmax(var(--oc-header-action-width), 1fr) auto minmax(max-content, 1fr);
       align-items: center;
       gap: var(--oc-space-20);
     }
@@ -274,6 +274,19 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
       grid-column: 2;
       gap: clamp(var(--oc-space-16), 2.8vw, var(--oc-space-40));
       transition: opacity var(--oc-duration-reveal) var(--oc-ease);
+    }
+    /* Five main links (364 px of labels at 16 px): tighter spacing on small desktops, so they
+       fit between the logo card and the button down to 1024 px. */
+    @media (width < 1200px) {
+      .navigation {
+        gap: var(--oc-space-12);
+      }
+      .main-links {
+        gap: var(--oc-space-12);
+      }
+      .main-links :global(a) {
+        white-space: nowrap;
+      }
     }
     .nav-actions {
       grid-column: 3;

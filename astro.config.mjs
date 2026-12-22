@@ -7,6 +7,8 @@ export default defineConfig({
   site: 'https://omnicare.tn',
   output: 'static',
   trailingSlash: 'always',
+  // No home page: the site opens on the patient page (the host also answers 301, public/_redirects).
+  redirects: { '/': '/patients/' },
   build: {
     format: 'directory',
     minify: { css: 'esbuild' },
