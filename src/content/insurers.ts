@@ -78,6 +78,7 @@ export const insurers = {
   // TO CONFIRM BY CEO: labels of the expanders that hold the full lists.
   allFeatures: 'Voir toutes les fonctionnalités',
   hero: {
+    imageAlt: "Illustration des solutions OmniCare pour l'assurance santé : un tableau de bord OmniCare TPA sur ordinateur, l'application OmniCare+ sur téléphone, OmniCare 360 sur tablette et une carte d'assuré avec code QR, avec des données fictives.",
     title: "Réinventons ensemble l'assurance santé.",
     lead: 'Un écosystème digital qui connecte assureurs, entreprises, professionnels de santé et assurés pour une gestion plus simple, plus transparente et plus efficace.',
     doors: [
