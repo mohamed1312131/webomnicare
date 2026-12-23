@@ -98,7 +98,7 @@ const governorateOptions = partnerForm.governorates.map((label) => ({ value: lab
           <p class="notice oc-small">{partnerForm.notice}</p>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </header>
-        <form id={partnerFormId} class="form" data-partner-form method="post" novalidate>
+        <form id={partnerFormId} class="form" data-partner-form data-messages={JSON.stringify({ ...partnerForm.errors, pending: partnerForm.pending, unavailable: partnerForm.unavailable })} method="post" novalidate>
           <p class="visually-hidden" role="alert" data-error-summary></p>
           <div class="span">
             <Select id="partner-type" name="type" label={fields.type} options={typeOptions}

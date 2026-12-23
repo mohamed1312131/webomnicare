@@ -5,6 +5,7 @@ import Checkbox from '../../components/Checkbox.astro';
 import Field from '../../components/Field.astro';
 import Select from '../../components/Select.astro';
 import Textarea from '../../components/Textarea.astro';
+import { formErrors } from '../../content/form-feedback';
 import { contact } from '../../content/simple-pages';
 import { site } from '../../content/site';
 import SimplePage from '../../layouts/SimplePage.astro';
@@ -18,7 +19,7 @@ const fieldProps = { required: true, dynamicError: true };
     <a href={`mailto:${site.email}`}>{site.email}</a>
     <p class="notice oc-small">{contact.notice}</p>
   </div>
-  <form data-contact-form method="post" novalidate>
+  <form data-contact-form data-messages={JSON.stringify({ ...formErrors, pending: contact.pending, unavailable: contact.unavailable })} method="post" novalidate>
     <p class="visually-hidden" role="alert" data-error-summary></p>
     <Field id="name" name="name" label={fields.name} autocomplete="name" {...fieldProps} />
     <Field id="email" name="email" label={fields.email} type="email" autocomplete="email" {...fieldProps} />
@@ -41,13 +42,10 @@ const fieldProps = { required: true, dynamicError: true };
 </SimplePage>
 
 <script>
-  import { formErrors } from '../../content/form-feedback';
-  import { contact } from '../../content/simple-pages';
   import { setupPreviewForm } from '../../scripts/preview-form';
 
   setupPreviewForm('[data-contact-form]', {
-    errors: formErrors,
-    status: import.meta.env.PUBLIC_CONTACT_ENDPOINT ? contact.pending : contact.unavailable,
+    endpoint: Boolean(import.meta.env.PUBLIC_CONTACT_ENDPOINT),
   });
 </script>
 

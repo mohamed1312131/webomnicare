@@ -1,5 +1,6 @@
 // English draft translation of ../simple-pages.ts — TO REVIEW BY A FLUENT READER before launch. Keep the structure identical to the French file.
 import { home } from './home';
+import { navigation } from './navigation';
 
 const pending = '[À confirmer]';
 const contactLabel = 'Contact us';
@@ -124,7 +125,8 @@ export const app = {
   title: 'The OmniCare app is coming soon',
   heading: 'The OmniCare app is coming soon',
   description: 'The OmniCare app is coming soon. Soon on the App Store and Google Play.',
-  lead: 'Soon on the App Store and Google Play.',
+  lead: navigation.footer.tagline,
+  stores: ['App Store', 'Google Play'],
   doctors: home.hero.audiences[1].label,
   home: 'Back to home',
 };

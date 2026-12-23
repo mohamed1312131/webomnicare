@@ -1,4 +1,5 @@
 import { home } from './home';
+import { navigation } from './navigation';
 
 const pending = '[À confirmer]';
 const contactLabel = 'Contactez-nous';
@@ -123,7 +124,8 @@ export const app = {
   title: "L'application OmniCare arrive bientôt",
   heading: "L'application OmniCare arrive bientôt",
   description: "L'application OmniCare arrive bientôt. Bientôt sur l'App Store et Google Play.",
-  lead: "Bientôt sur l'App Store et Google Play.",
+  lead: navigation.footer.tagline,
+  stores: ['App Store', 'Google Play'],
   doctors: home.hero.audiences[1].label,
   home: "Retour à l'accueil",
 };

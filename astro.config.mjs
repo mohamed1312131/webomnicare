@@ -53,6 +53,12 @@ export default defineConfig({
   },
   // One stylesheet for the whole site: one render-blocking request, cached for every next page.
   vite: {
+    // npm run dev (scripts/dev.mjs): the French dev server passes /en/ on to the English one.
+    ...(process.env.OC_DEV_EN_PORT ? {
+      server: { proxy: { '/en': { target: `http://localhost:${process.env.OC_DEV_EN_PORT}`, ws: true } } },
+    } : {}),
+    // Each language keeps its own development cache (two dev servers run side by side).
+    ...(localized ? { cacheDir: `./node_modules/.vite-${locale}` } : {}),
     build: { assetsInlineLimit: 0, cssCodeSplit: false },
     define: { 'import.meta.env.PUBLIC_OC_LOCALE': JSON.stringify(locale) },
     plugins: [localeContent()],

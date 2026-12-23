@@ -1,22 +1,131 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import { localePath } from '../../i18n';
+import { componentCopy } from '../../content/component-copy';
 import { navigation } from '../../content/navigation';
-import Button from '../../components/Button.astro';
+import { patients } from '../../content/patients';
+import { patientFeatureShots, patientStepShots } from '../../content/shots';
 import { app } from '../../content/simple-pages';
-import SimplePage from '../../layouts/SimplePage.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import Icon from '../../components/Icon.astro';
+import IconTile from '../../components/IconTile.astro';
+import PhoneScreen from '../../components/PhoneScreen.astro';
+import Pill from '../../components/Pill.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Three things the app does today, named by their patient feature; each has its phone.
+const points: readonly { id: string; icon: ComponentProps<typeof Icon>['name'] }[] = [
+  { id: 'medecin', icon: 'search' },
+  { id: 'ma-sante', icon: 'heart-pulse' },
+  { id: 'dossier', icon: 'file-text' },
+];
+const titles = points.flatMap(({ id, icon }) => {
+  const feature = patients.features.find((item) => item.id === id && item.status === 'disponible');
+  return feature ? [{ icon, title: feature.title }] : [];
+});
 ---
 
-<SimplePage title={app.title} description={app.description} heading={app.heading} lead={app.lead} hideMobileCta>
-  <div class="actions">
-    <Button href={localePath('/medecins/')}>{app.doctors}</Button>
-    <Button href={navigation.home} variant="secondary">{app.home}</Button>
-  </div>
-</SimplePage>
+<BaseLayout title={app.title} description={app.description} hideMobileCta>
+  <Container class="app-page">
+    <div class="copy">
+      <header>
+        <h1 class="oc-h2">{app.heading}</h1>
+        <p class="oc-lead">{app.lead}</p>
+      </header>
+      <ul class="points">
+        {titles.map(({ icon, title }) => (
+          <li><IconTile {icon} /><span>{title}</span></li>
+        ))}
+      </ul>
+      <ul class="stores">
+        {app.stores.map((store) => (
+          <li><Pill tone="soft" label={`${store} · ${componentCopy.soon}`} /></li>
+        ))}
+      </ul>
+      <div class="actions">
+        <Button href={localePath('/medecins/')}>{app.doctors}</Button>
+        <Button href={navigation.home} variant="secondary">{app.home}</Button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="side"><PhoneScreen shot={patientFeatureShots['ma-sante']} loading="eager" /></div>
+      <div class="main"><PhoneScreen shot={patientStepShots.search} loading="eager" /></div>
+      <div class="side"><PhoneScreen shot={patientFeatureShots.dossier} loading="eager" /></div>
+    </div>
+  </Container>
+</BaseLayout>
 
 <style>
+  .app-page {
+    display: grid;
+    gap: var(--oc-title-gap);
+    padding-block: var(--oc-title-gap) var(--oc-section-gap);
+  }
+  .copy {
+    display: grid;
+    align-content: center;
+    gap: var(--oc-space-32);
+  }
+  header {
+    display: grid;
+    gap: var(--oc-space-16);
+  }
+  h1 {
+    text-wrap: balance;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .points {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+  .points li {
+    display: flex;
+    align-items: center;
+    gap: var(--oc-space-16);
+    font-weight: var(--oc-weight-semibold);
+  }
+  .stores,
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--oc-space-12);
+  }
+  /* The glow sits behind the phones only (decorative). */
+  .visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--oc-space-40);
+    background: radial-gradient(closest-side, var(--oc-color-glow), transparent);
+  }
+  .main {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    inline-size: 100%;
+    max-inline-size: var(--oc-phone-max);
+  }
+  .side {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .app-page {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--oc-app-visual-column));
+      align-items: center;
+    }
+    .main {
+      inline-size: var(--oc-app-phone-main);
+    }
+    .side {
+      display: block;
+      flex: none;
+      inline-size: var(--oc-app-phone-side);
+      margin-inline: var(--oc-app-phone-overlap);
+    }
   }
 </style>

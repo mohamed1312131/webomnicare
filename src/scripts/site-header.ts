@@ -1,4 +1,5 @@
-import { navigation } from '../content/navigation';
+// A module of its own (no imports): its names stay private.
+export {};
 
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 const nav = header?.querySelector<HTMLElement>('[data-site-nav]');
@@ -14,10 +15,10 @@ if (header?.hasAttribute('data-over-hero') && (!desktop.matches || window.matchM
 }
 
 if (header && nav && navHost && triggers.length && menu && close && menuNav && typeof menu.showModal === 'function') {
-  const { openMenu, closeMenu } = navigation.labels;
+  // The labels are written on the button, so they follow the language on screen.
   const setExpanded = (expanded: boolean) => {
-    const label = expanded ? closeMenu : openMenu;
     triggers.forEach((trigger) => {
+      const label = (expanded ? trigger.dataset.closeLabel : trigger.dataset.openLabel) ?? '';
       trigger.setAttribute('aria-expanded', String(expanded));
       trigger.setAttribute('aria-label', label);
       if (!trigger.closest('[data-header-capsule]')) trigger.textContent = label;
@@ -40,6 +41,8 @@ if (header && nav && navHost && triggers.length && menu && close && menuNav && t
     openedBy?.focus({ preventScroll: true });
   });
   desktop.addEventListener('change', () => { if (menu.open) menu.close(); });
+
+  document.addEventListener('oc:language', () => setExpanded(menu.open));
 
   header.dataset.menuReady = '';
   triggers.forEach((trigger) => { trigger.hidden = false; });

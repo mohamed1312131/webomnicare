@@ -87,6 +87,11 @@ export function createCircle(scene: HTMLElement): () => void {
     light(index, Math.min(steps[index].length, 1 + Math.floor((local - index) * steps[index].length)), entering);
   };
 
+  // After a change of language the scene is measured again, which rewinds it without telling
+  // anyone: show the chapter of the current scroll position again.
+  const again = () => sync(timeline.progress());
+  document.addEventListener('oc:language-placed', again);
+
   const timeline = gsap.timeline({
     defaults: { ease: 'none' },
     onUpdate: () => sync(timeline.progress()),
@@ -124,6 +129,7 @@ export function createCircle(scene: HTMLElement): () => void {
     return handler;
   });
   return () => {
+    document.removeEventListener('oc:language-placed', again);
     gsap.killTweensOf([...copies, ...phones, ...labels, ...steps.flat()]);
     gsap.set([...copies, ...phones, ...labels, ...steps.flat()], { clearProps: 'all' });
     scene.style.removeProperty('--oc-circle-fit');

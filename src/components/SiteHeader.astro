@@ -29,6 +29,8 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
 <header class="site-header" data-site-header data-over-hero={overHero || undefined}>
   <Container wide class="header-inner">
     <Logo size="header" />
+    {/* Phones: the language button stays in the sticky bar, beside « Menu ». */}
+    <LanguageMenu place="bar" />
     <button
       class="menu-button"
       type="button"
@@ -36,6 +38,8 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
       aria-expanded="false"
       aria-controls="site-menu"
       aria-haspopup="dialog"
+      data-open-label={labels.openMenu}
+      data-close-label={labels.closeMenu}
       data-menu-trigger
       hidden
     >{labels.openMenu}</button>
@@ -61,6 +65,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
         <a href={href} data-selected={key === audience || undefined} aria-current={href === pathname ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
+    <LanguageMenu place="capsule" />
     <Button href={cta.href} iconEnd="arrow">{ctaLabel}</Button>
   </div>
 
@@ -223,19 +228,31 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     display: inline-flex;
     justify-self: end;
   }
+  .header-inner > :global([data-language-menu]) {
+    margin-inline-start: auto;
+  }
   @media (width < 1024px) {
-    .site-header[data-over-hero]:not([data-menu-ready]):not([data-scrolled]) {
-      background: var(--oc-color-band);
-    }
     .site-header[data-menu-ready] {
       position: sticky;
       inset-block-start: 0;
     }
-    [data-menu-ready] .nav-host {
+    /* Hidden from the first paint (the menu button opens it); src/styles/no-js.css shows it
+       when JavaScript is off. */
+    .nav-host {
       display: none;
     }
-    [data-menu-trigger]:not([hidden]) {
+    /* One line, always: a wider fallback font must not push « Menu » under the logo
+       (src/styles/no-js.css lets the links wrap under it when JavaScript is off). */
+    .header-inner {
+      flex-wrap: nowrap;
+    }
+    /* Its place is kept before its script is ready, so the language button beside it never
+       moves (src/styles/no-js.css removes it when JavaScript is off). */
+    [data-menu-trigger] {
       display: inline-flex;
+    }
+    [data-menu-trigger][hidden] {
+      visibility: hidden;
     }
   }
   @media (width >= 1024px) {
@@ -265,6 +282,9 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
       grid-area: 1 / 1;
       justify-self: start;
       z-index: var(--oc-z-base);
+    }
+    .header-inner > :global([data-language-menu]) {
+      display: none;
     }
     .nav-host {
       grid-area: 1 / 1;
@@ -313,7 +333,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
       gap: var(--oc-space-16);
     }
     .header-capsule { position: absolute; inset-block-start: var(--oc-space-16); inset-inline-start: 50%; display: flex; align-items: center; gap: var(--oc-space-12); inline-size: max-content; max-inline-size: calc(100vw - var(--oc-space-40)); min-block-size: var(--oc-header-capsule-height); padding: var(--oc-space-8) var(--oc-space-12) var(--oc-space-8) var(--oc-space-20); border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-pill); background: var(--oc-header-light-surface); box-shadow: var(--oc-shadow-float); backdrop-filter: blur(var(--oc-header-blur)); color: var(--oc-color-text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%); }
-    .header-capsule :global(.button) { inline-size: var(--oc-header-action-width); font-size: var(--oc-header-wordmark-size); font-weight: var(--oc-weight-bold); margin-inline-start: auto; border-radius: var(--oc-radius-pill); white-space: nowrap; }
+    .header-capsule :global(.button) { inline-size: var(--oc-header-action-width); font-size: var(--oc-header-wordmark-size); font-weight: var(--oc-weight-bold); border-radius: var(--oc-radius-pill); white-space: nowrap; }
     .header-capsule :global(.wordmark) { display: none; }
     .capsule-audience { display: flex; border: var(--oc-border-width) solid var(--oc-color-border); border-radius: var(--oc-radius-pill); background: var(--oc-color-surface); }
     .capsule-audience a { display: grid; place-items: center; min-block-size: var(--oc-tap-min); padding-inline: var(--oc-space-16); border-radius: var(--oc-radius-pill); color: var(--oc-color-text-secondary); font-size: var(--oc-small-size); font-weight: var(--oc-weight-semibold); }

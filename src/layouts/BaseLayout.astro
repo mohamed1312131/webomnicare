@@ -7,6 +7,8 @@ import '@fontsource/fraunces/latin-400.css';
 import regularFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
 import semiboldFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2?url';
 import displayFont from '@fontsource/fraunces/files/fraunces-latin-400-normal.woff2?url';
+import noScriptStyles from '../styles/no-js.css?url';
+import holdScript from '../scripts/page-hold.js?url';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
@@ -68,12 +70,15 @@ const jsonLd = {
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
     ))}
     <Seo {...seoProps} />
+    <noscript><link rel="stylesheet" href={noScriptStyles} /></noscript>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {/* See src/scripts/page-hold.js. Its address carries a content hash, so it is fetched once
+        and then runs from the browser's memory, before the first paint. `async`: a blocking
+        script here made the first visit wait for it before the stylesheet was even requested
+        (+0.3 s on a slow phone). */}
+    <script is:inline async src={holdScript} data-motion={motion || undefined}></script>
   </head>
   <body>
-    {/* Tiny and blocking on purpose, before any content: see public/motion-flag.js. First in the
-        body, not in the head, so it downloads beside the stylesheet instead of before it. */}
-    {motion && <script is:inline src="/motion-flag.js"></script>}
     <a class="skip-link" href="#contenu">{navigation.labels.skip}</a>
     <AnnouncementBar />
     <SiteHeader {overHero} />
@@ -81,5 +86,7 @@ const jsonLd = {
     <SiteFooter />
     {!hideMobileCta && <MobileCta {...mobileCta} />}
     {motion && <MotionScript />}
+    {/* The end of the page, for page-hold.js. */}
+    <span id="page-end" hidden></span>
   </body>
 </html>

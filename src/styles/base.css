@@ -52,8 +52,10 @@ h1, h2, h3 {
   font-weight: var(--oc-weight-semibold);
 }
 
-/* Set by public/motion-flag.js for a few moments when a scroll position is being restored. */
-html[data-motion-pending] body {
+/* Set by public/page-hold.js for a few moments when a scroll position is being restored, or
+   when the page opens at the visitor's place after a change of language. */
+html[data-motion-pending] body,
+html[data-place-pending] body {
   visibility: hidden;
 }
 body {
@@ -193,6 +195,20 @@ body {
 ::view-transition-new(root) {
   animation-duration: var(--oc-duration-header);
   animation-timing-function: var(--oc-ease);
+}
+/* Change of language: until the new page is at the visitor's place, the picture of the old
+   page stays on screen. The cross-fade starts when page-hold's attribute is removed. */
+html[data-place-pending]::view-transition-old(root) {
+  animation: oc-place-keep var(--oc-duration-place-hold) both;
+}
+html[data-place-pending]::view-transition-new(root) {
+  animation: oc-place-wait var(--oc-duration-place-hold) both;
+}
+@keyframes oc-place-keep {
+  from, to { opacity: 1; }
+}
+@keyframes oc-place-wait {
+  from, to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

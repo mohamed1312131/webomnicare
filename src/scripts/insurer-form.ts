@@ -1,10 +1,8 @@
-import { insurerForm } from '../content/insurers';
 import { setupPreviewForm } from './preview-form';
 
 setupPreviewForm('[data-insurer-form]', {
-  errors: insurerForm.errors,
-  validate: (control) => (control.validity.patternMismatch ? insurerForm.errors.phone : undefined),
-  status: import.meta.env.PUBLIC_INSURER_ENDPOINT ? insurerForm.pending : insurerForm.unavailable,
+  validate: (control, messages) => (control.validity.patternMismatch ? messages.phone : undefined),
+  endpoint: Boolean(import.meta.env.PUBLIC_INSURER_ENDPOINT),
 });
 
 // The call to action of each solution fills in « Solution souhaitée ».

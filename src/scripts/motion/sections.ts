@@ -19,13 +19,25 @@ export function createHandoff(section: HTMLElement): () => void {
 
 // E: one sentence lights up word by word while it crosses the screen.
 export function createPrivacy(element: HTMLElement): () => void {
-  const words = all(element, '[data-privacy-word]');
-  if (!words.length) return () => {};
-  gsap.set(words, { opacity: token('--oc-privacy-start-opacity', 0.25) });
-  gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.5, duration: 1, scrollTrigger: {
-    trigger: element, start: 'top 82%', end: 'bottom 45%', scrub: SCRUB, markers,
-  } });
-  return () => gsap.set(words, { clearProps: 'opacity' });
+  let words: HTMLElement[] = [];
+  let tween: gsap.core.Tween | undefined;
+  const build = () => {
+    tween?.scrollTrigger?.kill();
+    tween?.kill();
+    words = all(element, '[data-privacy-word]');
+    if (!words.length) return;
+    gsap.set(words, { opacity: token('--oc-privacy-start-opacity', 0.25) });
+    tween = gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.5, duration: 1, scrollTrigger: {
+      trigger: element, start: 'top 82%', end: 'bottom 45%', scrub: SCRUB, markers,
+    } });
+  };
+  build();
+  // A change of language replaces the words (data-language-block): light the new ones.
+  document.addEventListener('oc:language', build);
+  return () => {
+    document.removeEventListener('oc:language', build);
+    gsap.set(words, { clearProps: 'opacity' });
+  };
 }
 
 // E: section reveals. Played once so nothing disappears again on the way back up.

@@ -128,6 +128,8 @@
   --oc-duration-hover: 200ms;
   --oc-duration-toggle: 150ms;
   --oc-duration-header: 300ms;
+  /* Longest time the old page stays on screen after a change of language (page-hold.js). */
+  --oc-duration-place-hold: 1500ms;
   --oc-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --oc-stagger: 60ms;
   --oc-reveal-lift: 16px;
@@ -212,6 +214,13 @@
   --oc-about-lead-measure: 60ch;
   /* Language menu panel (header). */
   --oc-language-menu-width: 180px;
+  /* Language button icon: 18 px draws its 2-unit lines at 1.5 px, the weight of 16 px text. */
+  --oc-language-icon-size: 18px;
+  /* « Télécharger » page: three phones side by side, the middle one in front. */
+  --oc-app-phone-main: 44%;
+  --oc-app-phone-side: 34%;
+  --oc-app-phone-overlap: -6%;
+  --oc-app-visual-column: 1.1fr;
   /* Header logo card between 1024 and 1199 px, where the language menu needs room. */
   --oc-header-logo-compact-width: 184px;
   /* Lines a 20px icon up with the first line of 16–18px text. */

@@ -1,10 +1,8 @@
-import { partnerForm } from '../content/partners';
 import { setupPreviewForm } from './preview-form';
 
 setupPreviewForm('[data-partner-form]', {
-  errors: partnerForm.errors,
-  validate: (control) => (control.validity.patternMismatch ? partnerForm.errors.phone : undefined),
-  status: import.meta.env.PUBLIC_PARTNER_ENDPOINT ? partnerForm.pending : partnerForm.unavailable,
+  validate: (control, messages) => (control.validity.patternMismatch ? messages.phone : undefined),
+  endpoint: Boolean(import.meta.env.PUBLIC_PARTNER_ENDPOINT),
 });
 
 // « Demander une collaboration » under a partner row fills in the type of structure.

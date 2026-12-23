@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { componentCopy } from '../../content/component-copy';
 import { all, EASE, markers, SCRUB, SWAP, token } from './shared';
 
 type State = 'inactive' | 'active' | 'done';
@@ -41,6 +40,14 @@ export function createDoctorScene(scene: HTMLElement): () => void {
     line.style.height = `${Math.max(0, centre(rows[rows.length - 1]) - first)}px`;
   };
 
+  // The language changed: the status words follow.
+  document.addEventListener('oc:language', () => {
+    for (const row of rows) {
+      const status = row.querySelector<HTMLElement>('[data-step-status]');
+      if (status) status.textContent = status.dataset[row.dataset.state ?? 'inactive'] ?? '';
+    }
+  });
+
   let active = -1;
   const select = (index: number, instant = false) => {
     if (index === active) return;
@@ -52,7 +59,7 @@ export function createDoctorScene(scene: HTMLElement): () => void {
       if (state === 'active') row.setAttribute('aria-current', 'step');
       else row.removeAttribute('aria-current');
       const status = row.querySelector<HTMLElement>('[data-step-status]');
-      if (status) status.textContent = componentCopy.step[state];
+      if (status) status.textContent = status.dataset[state] ?? '';
       gsap.to(row.querySelector('[data-row-body]') ?? row, { opacity: opacity[state], duration: instant ? 0 : SWAP, ease: EASE, overwrite: true });
       gsap.to(all(row, '[data-marker-active]'), { opacity: state === 'active' ? 1 : 0, duration: instant ? 0 : 0.3, overwrite: true });
       gsap.to(all(row, '[data-marker-done]'), { opacity: state === 'done' ? 1 : 0, duration: instant ? 0 : 0.3, overwrite: true });
@@ -122,7 +129,7 @@ export function createDoctorScene(scene: HTMLElement): () => void {
       if (index === 0) row.setAttribute('aria-current', 'step');
       else row.removeAttribute('aria-current');
       const status = row.querySelector<HTMLElement>('[data-step-status]');
-      if (status) status.textContent = componentCopy.step[index === 0 ? 'active' : 'inactive'];
+      if (status) status.textContent = status.dataset[index === 0 ? 'active' : 'inactive'] ?? '';
     });
   };
 }

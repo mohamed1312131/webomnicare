@@ -1,0 +1,16 @@
+/* Loaded only inside <noscript> (BaseLayout). Without JavaScript the phone menu button cannot
+   open, so the header shows its links under the logo instead. With JavaScript they stay hidden
+   from the first paint, so the page never jumps when the menu script arrives. */
+@media (width < 1024px) {
+  html body [data-site-header] [data-nav-host] {
+    display: block;
+  }
+  /* Over a hero the links are white: give them the deep-teal band behind them. */
+  html body [data-site-header][data-site-header][data-over-hero]:not([data-scrolled], [data-menu-ready]) {
+    background: var(--oc-color-band);
+  }
+  /* The language button is already in the bar. */
+  html body [data-nav-host] [data-language-menu] { display: none; }
+  html body [data-site-header] [data-menu-trigger] { display: none; }
+  html body [data-site-header] .header-inner { flex-wrap: wrap; }
+}

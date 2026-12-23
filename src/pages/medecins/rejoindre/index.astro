@@ -25,7 +25,7 @@ const governorateOptions = doctorJoin.governorates.map((label) => ({ value: labe
       <p class="oc-small steps">{doctorJoin.nextSteps}</p>
     </header>
     <p class="notice oc-small">{doctorJoin.notice}</p>
-    <form data-doctor-join method="post" novalidate>
+    <form data-doctor-join data-messages={JSON.stringify({ ...doctorJoin.errors, pending: doctorJoin.pending, unavailable: doctorJoin.unavailable })} method="post" novalidate>
       <p class="visually-hidden" role="alert" data-error-summary></p>
       <Field id="first-name" name="firstName" label={fields.firstName} autocomplete="given-name" {...fieldProps} />
       <Field id="last-name" name="lastName" label={fields.lastName} autocomplete="family-name" {...fieldProps} />

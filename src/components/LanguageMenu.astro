@@ -1,6 +1,7 @@
 ---
 // The site in Français, English and العربية: the same page in each language. Each language is
 // named in its own language. A language whose pages do not exist yet shows « Bientôt ».
+// A change of language keeps the visitor's place on the page (src/scripts/language-place.ts).
 import Icon from './Icon.astro';
 import { componentCopy } from '../content/component-copy';
 import { navigation } from '../content/navigation';
@@ -8,8 +9,10 @@ import { locale, pathIn } from '../i18n';
 
 interface Props {
   variant?: 'header' | 'footer';
+  // Where the header button sits: in the navigation, in the phone bar or in the floating capsule.
+  place?: 'nav' | 'bar' | 'capsule';
 }
-const { variant = 'header' } = Astro.props;
+const { variant = 'header', place = 'nav' } = Astro.props;
 const { languages } = navigation;
 const items = languages.items.map((item) => ({
   ...item,
@@ -20,9 +23,9 @@ const current = items.find((item) => item.current) ?? items[0]!;
 ---
 
 {variant === 'header' ? (
-  <details class="language-menu" data-language-menu>
+  <details class="language-menu" data-language-menu data-place={place}>
     <summary aria-label={languages.menu}>
-      <Icon name="globe" />
+      <Icon name="languages" />
       <span class="code" lang={current.lang}>{current.short}</span>
       <Icon name="chevron-down" />
     </summary>
@@ -31,7 +34,7 @@ const current = items.find((item) => item.current) ?? items[0]!;
         <li>
           {item.href
             ? <a href={item.href} hreflang={item.lang} lang={item.lang} dir={item.dir} aria-current={item.current ? 'true' : undefined}>
-                {item.label}{item.current && <Icon name="check" />}
+                {item.label}<Icon name="check" />
               </a>
             : <span class="soon" aria-disabled="true"><span lang={item.lang} dir={item.dir}>{item.label}</span><small>{componentCopy.soon}</small></span>}
         </li>
@@ -42,10 +45,8 @@ const current = items.find((item) => item.current) ?? items[0]!;
   <ul class="footer-languages" role="list" aria-label={languages.label}>
     {items.map((item) => (
       <li>
-        {item.current
-          ? <span lang={item.lang} aria-current="true">{item.label}</span>
-          : item.href
-            ? <a href={item.href} hreflang={item.lang} lang={item.lang} dir={item.dir}>{item.label}</a>
+        {item.href
+            ? <a href={item.href} hreflang={item.lang} lang={item.lang} dir={item.dir} aria-current={item.current ? 'true' : undefined}>{item.label}</a>
             : <span><span lang={item.lang} dir={item.dir}>{item.label}</span> ({componentCopy.soon})</span>}
       </li>
     ))}
@@ -53,6 +54,8 @@ const current = items.find((item) => item.current) ?? items[0]!;
 )}
 
 <script>
+  import '../scripts/language-place';
+
   // Close the open menu on Escape or on a click outside it.
   const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-language-menu]')];
   document.addEventListener('click', (event) => {
@@ -72,6 +75,8 @@ const current = items.find((item) => item.current) ?? items[0]!;
   .language-menu {
     position: relative;
   }
+  /* The same text as the links beside it: regular 16 px in the navigation, the audience links'
+     14 px semibold in the capsule and in the phone bar. */
   summary {
     display: inline-flex;
     align-items: center;
@@ -80,12 +85,37 @@ const current = items.find((item) => item.current) ?? items[0]!;
     padding-inline: var(--oc-space-8);
     border-radius: var(--oc-radius-button);
     color: inherit;
-    font-weight: var(--oc-weight-semibold);
+    font-size: var(--oc-body-size);
+    font-weight: var(--oc-weight-regular);
     cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker {
     display: none;
+  }
+  /* Smaller than a standalone icon, so its lines are as thin as the letters next to them. */
+  summary > :global(.icon) {
+    inline-size: var(--oc-language-icon-size);
+    block-size: var(--oc-language-icon-size);
+  }
+  summary > :global(.icon:last-child) {
+    inline-size: var(--oc-space-16);
+    block-size: var(--oc-space-16);
+  }
+  :is([data-place='capsule'], [data-place='bar']) > summary {
+    font-size: var(--oc-small-size);
+    font-weight: var(--oc-weight-semibold);
+  }
+  /* Phone bar: no arrow, the bar is narrow. */
+  [data-place='bar'] > summary > :global(.icon:last-child) {
+    display: none;
+  }
+  [data-place='capsule'] > summary {
+    color: var(--oc-color-text-secondary);
+  }
+  [data-place='capsule'] > summary:hover,
+  [data-place='capsule'][open] > summary {
+    color: var(--oc-color-text);
   }
   summary > :global(.icon:last-child) {
     transition: transform var(--oc-duration-hover) var(--oc-ease);
@@ -119,6 +149,15 @@ const current = items.find((item) => item.current) ?? items[0]!;
   }
   .choices a:hover {
     background: var(--oc-color-action-soft);
+  }
+  /* The other language is loading: the click is taken. */
+  a[aria-busy] {
+    cursor: progress;
+  }
+  /* The same markup in every language (a change of language only moves aria-current): the
+     check mark is always there, shown for the current language. */
+  .choices a:not([aria-current]) > :global(.icon) {
+    display: none;
   }
   .choices a[aria-current] {
     color: var(--oc-color-on-soft);
@@ -154,12 +193,14 @@ const current = items.find((item) => item.current) ?? items[0]!;
   .footer-languages a:focus-visible {
     outline-color: var(--oc-color-on-band);
   }
-  .footer-languages [aria-current] {
+  .footer-languages a[aria-current] {
     font-weight: var(--oc-weight-bold);
+    text-decoration: none;
   }
-  /* Small desktops: the globe alone (the button keeps its accessible name). */
+  /* Small desktops: the icon and its arrow, without the language code (the button keeps its
+     accessible name). */
   @media (1024px <= width < 1200px) {
-    :global(.header-inner) summary > :is(.code, :global(.icon:last-child)) {
+    [data-place='nav'] .code {
       display: none;
     }
   }

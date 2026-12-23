@@ -1,9 +1,21 @@
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
+// The form's messages, written on the <form> by its page (data-messages): they follow the
+// language on screen, also after a change of language without a page load.
+export interface Messages {
+  required: string;
+  email: string;
+  consent: string;
+  summary: string;
+  phone?: string;
+  pending: string;
+  unavailable: string;
+}
+
 interface Options {
-  errors: { required: string; email: string; consent: string; summary: string };
-  validate?: (control: Control) => string | undefined;
-  status: string;
+  validate?: (control: Control, messages: Messages) => string | undefined;
+  // True when the form's endpoint is configured.
+  endpoint: boolean;
 }
 
 function showError(control: Control, message: string) {
@@ -29,7 +41,7 @@ function showError(control: Control, message: string) {
   }
 }
 
-export function setupPreviewForm(selector: string, { errors, validate, status }: Options) {
+export function setupPreviewForm(selector: string, { validate, endpoint }: Options) {
   const form = document.querySelector<HTMLFormElement>(selector);
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const summary = form?.querySelector('[data-error-summary]');
@@ -37,9 +49,12 @@ export function setupPreviewForm(selector: string, { errors, validate, status }:
   if (!form || !submit || !summary || !response) return;
 
   const controls = [...form.querySelectorAll<Control>('input[required], select[required], textarea[required]')];
+  const messages = () => JSON.parse(form.dataset.messages ?? '{}') as Messages;
+  const status = () => (endpoint ? messages().pending : messages().unavailable);
 
   function getError(control: Control): string {
-    const custom = validate?.(control);
+    const errors = messages();
+    const custom = validate?.(control, errors);
     if (custom) return custom;
     if (control instanceof HTMLInputElement && control.type === 'checkbox') {
       return control.checked ? '' : errors.consent;
@@ -66,12 +81,21 @@ export function setupPreviewForm(selector: string, { errors, validate, status }:
       showError(control, message);
       if (message) firstError ??= control;
     }
-    summary.textContent = firstError ? errors.summary : '';
+    summary.textContent = firstError ? messages().summary : '';
     if (firstError) {
       firstError.focus();
       return;
     }
-    response.textContent = status;
+    response.textContent = status();
+  });
+
+  // The language changed: the messages on screen follow.
+  document.addEventListener('oc:language', () => {
+    for (const control of controls) {
+      if (control.hasAttribute('aria-invalid')) showError(control, getError(control));
+    }
+    if (summary.textContent) summary.textContent = messages().summary;
+    if (response.textContent && !form.querySelector('[aria-invalid]')) response.textContent = status();
   });
 
   submit.disabled = false;

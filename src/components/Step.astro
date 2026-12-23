@@ -27,7 +27,7 @@ const { number, title, text, soon = false, scrollStep = false, state = 'inactive
   </span>
   <div class="content" data-row-body={scrollStep || undefined}>
     <h3 class="oc-h3">{title}</h3>
-    <span class="visually-hidden" data-step-status={scrollStep || undefined}>{componentCopy.step[state]}</span>
+    <span class="visually-hidden" data-step-status={scrollStep || undefined} data-inactive={scrollStep ? componentCopy.step.inactive : undefined} data-active={scrollStep ? componentCopy.step.active : undefined} data-done={scrollStep ? componentCopy.step.done : undefined}>{componentCopy.step[state]}</span>
     <p class="oc-body">{text}</p>
     {soon && <div><Pill label={componentCopy.soon} tone="soft" /></div>}
   </div>

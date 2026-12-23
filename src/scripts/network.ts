@@ -11,6 +11,10 @@ for (const network of document.querySelectorAll<HTMLElement>('[data-network]')) 
     label.textContent = button.dataset.label ?? '';
     text.textContent = button.dataset.text ?? '';
   };
+  document.addEventListener('oc:language', () => {
+    const chosen = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
+    if (chosen) choose(chosen);
+  });
   for (const button of buttons) {
     button.addEventListener('click', () => choose(button));
     button.addEventListener('focus', () => choose(button));

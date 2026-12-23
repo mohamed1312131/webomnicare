@@ -9,7 +9,9 @@ const Tag = headingId ? 'h2' : 'p';
 const sentence = journey.process.privacyTitle;
 ---
 
-<Tag id={headingId} class="oc-display" data-scene="privacy">
+{/* data-language-block: the number of words differs per language, so a change of language
+    replaces this block's content whole (src/scripts/language-swap.ts). */}
+<Tag id={headingId} class="oc-display" data-scene="privacy" data-language-block>
   <span class="visually-hidden">{sentence}</span>
   <span aria-hidden="true">{sentence.split(' ').map((word, index) => (
     <>{index > 0 && ' '}<span data-privacy-word>{word}</span></>
