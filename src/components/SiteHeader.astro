@@ -2,9 +2,11 @@
 import Button from './Button.astro';
 import Container from './Container.astro';
 import Icon from './Icon.astro';
+import LanguageMenu from './LanguageMenu.astro';
 import Logo from './Logo.astro';
 import NavigationLink from './NavigationLink.astro';
 import { navigation } from '../content/navigation';
+import { pagePath } from '../i18n';
 
 interface Props {
   overHero?: boolean;
@@ -12,12 +14,13 @@ interface Props {
 const { overHero = false } = Astro.props;
 const { labels, main, download, join, partner, insurer, audiences } = navigation;
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const page = pagePath(pathname);
 // The main button follows the page's audience: doctor pages offer « Rejoindre OmniCare »,
 // the partner page « Devenir partenaire », the insurer page « Demander une démo »,
 // every other page the download.
-const audience = pathname.startsWith('/medecins/') ? 'doctor'
-  : pathname.startsWith('/partenaires/') ? 'partner'
-  : pathname.startsWith('/assureurs/') ? 'insurer'
+const audience = page.startsWith('/medecins/') ? 'doctor'
+  : page.startsWith('/partenaires/') ? 'partner'
+  : page.startsWith('/assureurs/') ? 'insurer'
   : 'patient';
 const cta = { patient: download, doctor: join, partner, insurer }[audience];
 const ctaLabel = 'short' in cta ? cta.short : cta.label;
@@ -25,7 +28,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
 
 <header class="site-header" data-site-header data-over-hero={overHero || undefined}>
   <Container wide class="header-inner">
-    <Logo size="header" adaptive={overHero} />
+    <Logo size="header" />
     <button
       class="menu-button"
       type="button"
@@ -44,6 +47,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
           ))}
         </ul>
         <div class="nav-actions">
+          <LanguageMenu />
           <Button href={cta.href} iconEnd="arrow">{ctaLabel}</Button>
         </div>
       </nav>
@@ -84,13 +88,18 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     z-index: var(--oc-z-nav);
   }
   .header-capsule { display: none; }
-  /* Colour mark and wordmark in the main button's text colour. Over a hero (deep teal or a
-     dark photo) the white mark and a white wordmark sit straight on it, with no card. */
+  /* Colour mark and wordmark in the main button's text colour on every page. Over a hero the
+     logo sits in a white card the size of the main button. */
   .header-inner > :global([data-logo]) {
     color: var(--oc-color-on-soft);
   }
   [data-over-hero]:not([data-scrolled]) .header-inner > :global([data-logo]) {
-    color: var(--oc-color-on-band);
+    justify-content: start;
+    inline-size: var(--oc-header-action-width);
+    padding-inline-start: var(--oc-space-16);
+    min-block-size: var(--oc-button-height);
+    border-radius: var(--oc-radius-button);
+    background: var(--oc-color-surface);
   }
   .site-header[data-over-hero] {
     margin-block-end: calc(-1 * var(--oc-header-height));
@@ -109,7 +118,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     background: transparent;
     color: var(--oc-color-on-band);
   }
-  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.navigation a:not(.button)) {
+  .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.navigation a:not(.button, [hreflang])) {
     color: var(--oc-color-on-band);
   }
   .site-header[data-over-hero]:not([data-scrolled]) .header-inner :global(.button) {
@@ -161,7 +170,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     display: grid;
     gap: var(--oc-space-8);
   }
-  .navigation :global(a:not(.button)) {
+  .navigation :global(a:not(.button, [hreflang])) {
     font-size: var(--oc-body-size);
     font-weight: var(--oc-weight-regular);
   }
@@ -240,7 +249,7 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
       }
       .site-header[data-over-hero]::before,
       .site-header[data-over-hero] .main-links,
-      .site-header[data-over-hero] .header-inner :global(.navigation a:not(.button)),
+      .site-header[data-over-hero] .header-inner :global(.navigation a:not(.button, [hreflang])),
       .site-header[data-over-hero] .header-inner :global(.button) {
         transition: opacity var(--oc-duration-header) var(--oc-ease),
           color var(--oc-duration-header) var(--oc-ease),
@@ -278,8 +287,16 @@ const ctaLabel = 'short' in cta ? cta.short : cta.label;
     /* Five main links (364 px of labels at 16 px): tighter spacing on small desktops, so they
        fit between the logo card and the button down to 1024 px. */
     @media (width < 1200px) {
+      /* With the language menu, the logo card keeps only its own width here. */
       .navigation {
+        grid-template-columns: minmax(var(--oc-header-logo-compact-width), 1fr) auto minmax(max-content, 1fr);
         gap: var(--oc-space-12);
+      }
+      [data-over-hero]:not([data-scrolled]) .header-inner > :global([data-logo]) {
+        inline-size: var(--oc-header-logo-compact-width);
+      }
+      .nav-actions {
+        gap: var(--oc-space-8);
       }
       .main-links {
         gap: var(--oc-space-12);

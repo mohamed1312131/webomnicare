@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../../../i18n';
 import Button from '../../../components/Button.astro';
 import Checkbox from '../../../components/Checkbox.astro';
 import Container from '../../../components/Container.astro';
@@ -38,7 +39,7 @@ const governorateOptions = doctorJoin.governorates.map((label) => ({ value: labe
         options={governorateOptions} placeholder={pending} {...fieldProps} />
       <div>
         <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
-        <a class="privacy" href="/confidentialite/">{doctorJoin.privacy}</a>
+        <a class="privacy" href={localePath('/confidentialite/')}>{doctorJoin.privacy}</a>
       </div>
       <div class="visually-hidden" aria-hidden="true">
         <input type="text" name="website" tabindex="-1" autocomplete="off" />

@@ -43,7 +43,8 @@ function readTags(html) {
 
 function findFile(pathname) {
   const decoded = decodeURIComponent(pathname);
-  if (decoded === '/404/' && files.has('404.html')) return '404.html';
+  const notFound = decoded.match(/^\/((?:en|ar)\/)?404\/$/);
+  if (notFound && files.has(`${notFound[1] ?? ''}404.html`)) return `${notFound[1] ?? ''}404.html`;
   const name = decoded.slice(1);
   if (files.has(name)) return name;
   const index = path.posix.join(name, 'index.html');
@@ -82,6 +83,13 @@ for (const [file, { tags }] of documents) {
           continue;
         }
         if (target.host !== site.host) continue;
+        // A page in another language links only to pages of its own language; language
+        // switches (links with hreflang) are the exception. Files with an extension are assets.
+        const language = route.match(/^\/(en|ar)\//)?.[1];
+        if (language && attribute === 'href' && !values.has('hreflang') && !/\.[a-z0-9]+$/i.test(target.pathname)
+            && !target.pathname.startsWith(`/${language}/`)) {
+          problems.add(`${location} → leaves the ${language} pages`);
+        }
         const destination = findFile(target.pathname);
         if (!destination) {
           problems.add(`${location} → missing built file`);

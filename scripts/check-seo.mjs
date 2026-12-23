@@ -43,6 +43,8 @@ function imageAttributes(tag) {
 const titles = new Map();
 const descriptions = new Map();
 const indexable = new Set();
+const pairs = new Set();
+const routesBuilt = new Set();
 
 for (const file of await walk(DIST)) {
   const route = routeOf(file);
@@ -53,7 +55,8 @@ for (const file of await walk(DIST)) {
     continue;
   }
   const fail = (msg) => problems.push(`${route}  ${msg}`);
-  const isNoindex = noindexPaths.some((p) => route.startsWith(p));
+  routesBuilt.add(route);
+  const isNoindex = noindexPaths.some((p) => route.replace(/^\/(en|ar)\//, '/').startsWith(p));
 
   const robotsTags = metaContent(html, 'name', 'robots');
   const directives = new Set((robotsTags[0] ?? '').toLowerCase().split(',').map((value) => value.trim()));
@@ -66,7 +69,22 @@ for (const file of await walk(DIST)) {
   }
   if (!isNoindex) indexable.add(route);
 
-  if (!/<html\b[^>]*\blang="fr"/.test(html)) fail('missing <html lang="fr">');
+  const language = route.match(/^\/(en|ar)\//)?.[1] ?? 'fr';
+  if (!new RegExp(`<html\\b[^>]*\\blang="${language}"`).test(html)) fail(`missing <html lang="${language}">`);
+  const pageRoute = language === 'fr' ? route : route.slice(language.length + 1);
+
+  // Language pairs: every page names its French and English versions and the default (French).
+  // The internal style guide exists only in French.
+  if (!/\/404\/$/.test(route) && !route.startsWith('/styleguide/')) {
+    const alternates = new Map([...html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/g)].map(([tag]) => [
+      (tag.match(/\bhreflang="([^"]*)"/) || [])[1], (tag.match(/\bhref="([^"]*)"/) || [])[1],
+    ]));
+    const expected = { fr: pageRoute, en: `/en${pageRoute}`, 'x-default': pageRoute };
+    for (const [lang, target] of Object.entries(expected)) {
+      if (alternates.get(lang) !== `https://omnicare.tn${target}`) fail(`hreflang ${lang} should be https://omnicare.tn${target}, found ${alternates.get(lang)}`);
+      else pairs.add(target);
+    }
+  }
 
   const t = html.match(/<title>([\s\S]*?)<\/title>/g) || [];
   if (t.length !== 1) fail(`expected 1 <title>, found ${t.length}`);
@@ -122,12 +140,13 @@ for (const file of await walk(DIST)) {
   }
 
   if (!isNoindex) {
-    if (title) titles.set(title, [...(titles.get(title) || []), route]);
-    if (desc) descriptions.set(desc, [...(descriptions.get(desc) || []), route]);
+    if (title) titles.set(`${language} ${title}`, [...(titles.get(`${language} ${title}`) || []), route]);
+    if (desc) descriptions.set(`${language} ${desc}`, [...(descriptions.get(`${language} ${desc}`) || []), route]);
   }
 }
 
 for (const [v, routes] of titles) if (routes.length > 1) problems.push(`duplicate title on ${routes.join(', ')}: "${v}"`);
+for (const target of pairs) if (!routesBuilt.has(target)) problems.push(`hreflang points to a page that is not built: ${target}`);
 for (const [, routes] of descriptions) if (routes.length > 1) problems.push(`duplicate description on ${routes.join(', ')}`);
 
 // Verify crawler policy and all sitemap files referenced by the index.
@@ -168,7 +187,7 @@ try {
         continue;
       }
       const route = page.pathname.replace(/\/?$/, '/');
-      if (noindexPaths.some((excluded) => route.startsWith(excluded))) {
+      if (noindexPaths.some((excluded) => route.replace(/^\/(en|ar)\//, '/').startsWith(excluded))) {
         problems.push(`sitemap contains noindex page ${location}`);
       }
       routes.add(route);

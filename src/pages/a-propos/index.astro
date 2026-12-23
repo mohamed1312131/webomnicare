@@ -1,8 +1,243 @@
 ---
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import Icon from '../../components/Icon.astro';
+import Pill from '../../components/Pill.astro';
 import { about } from '../../content/simple-pages';
-import SimplePage from '../../layouts/SimplePage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { hero, story, solutions, commitments, closing } = about;
 ---
 
-<SimplePage title={about.title} description={about.description} heading={about.heading} lead={about.lead}>
-  <p class="oc-body">{about.description}</p>
-</SimplePage>
+<BaseLayout motion title={about.title} description={about.description}>
+  <div data-about-page>
+    {/* 01 · Mission: one text column on the soft band, no media. */}
+    <section id="mission" class="hero" aria-labelledby="mission-title">
+      <Container wide class="hero-inner">
+        <p class="oc-eyebrow">{hero.eyebrow}</p>
+        <h1 id="mission-title" class="oc-display">{hero.title}</h1>
+        <p class="oc-lead">{hero.lead}</p>
+        <a class="text-link" href={hero.link.href}>{hero.link.label}<Icon name="chevron-down" /></a>
+      </Container>
+    </section>
+
+    {/* 02 · Origin. */}
+    <section id="histoire" class="band anchor" aria-labelledby="story-title">
+      <Container wide class="split">
+        <h2 id="story-title" class="oc-h2" data-reveal>{story.title}</h2>
+        <div class="prose" data-reveal data-reveal-index="1">
+          <p class="scene">{story.scene}</p>
+          <p class="oc-body">{story.text}</p>
+        </div>
+      </Container>
+    </section>
+
+    {/* 03 · Product family: one compact list, no cards. */}
+    <section id="solutions" class="band soft anchor" aria-labelledby="solutions-title">
+      <Container wide class="stack">
+        <header class="intro" data-reveal>
+          <h2 id="solutions-title" class="oc-h2">{solutions.title}</h2>
+          <p class="oc-lead">{solutions.lead}</p>
+        </header>
+        <ul class="products" role="list">
+          {solutions.products.map(({ name, text, inDevelopment, links }, index) => (
+            <li data-reveal data-reveal-index={index}>
+              <p class="product-name">
+                <strong>{name}</strong>
+                {inDevelopment && <Pill label={solutions.inDevelopment} />}
+              </p>
+              <p class="oc-body">{text}</p>
+              <p class="product-links">
+                {links.map(({ label, href }) => (
+                  <a class="text-link" href={href} aria-label={`${label} : ${name}`}>{label}<Icon name="arrow-right" /></a>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="note oc-small">{solutions.note}</p>
+      </Container>
+    </section>
+
+    {/* 04 · Commitments. */}
+    <section id="engagements" class="band anchor" aria-labelledby="commitments-title">
+      <Container wide class="stack">
+        <h2 id="commitments-title" class="oc-h2" data-reveal>{commitments.title}</h2>
+        <ul class="commitments" role="list">
+          {commitments.items.map(({ title, text }, index) => (
+            <li data-reveal data-reveal-index={index}>
+              <h3 class="oc-h3">{title}</h3>
+              <p class="oc-body">{text}</p>
+            </li>
+          ))}
+        </ul>
+        {commitments.privacy.published && (
+          <a class="text-link" href={commitments.privacy.href}>{commitments.privacy.label}<Icon name="arrow-right" /></a>
+        )}
+      </Container>
+    </section>
+
+    {/* 05 · Closing invitation. */}
+    <section id="contact" class="closing anchor" aria-labelledby="closing-title" data-mobile-cta-blocker>
+      <Container wide class="closing-inner">
+        <div class="closing-copy">
+          <h2 id="closing-title" class="oc-h2">{closing.title}</h2>
+          <p class="oc-lead">{closing.text}</p>
+        </div>
+        <Button variant="onBand" href={closing.cta.href}>{closing.cta.label}</Button>
+      </Container>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  .anchor {
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has([data-about-page])) {
+      scroll-behavior: smooth;
+    }
+  }
+  .band, .hero, .closing {
+    padding-block: calc(var(--oc-section-gap) / 2);
+  }
+  .hero, .soft {
+    background: var(--oc-color-action-soft);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-8);
+    min-block-size: var(--oc-tap-min);
+    color: var(--oc-color-action);
+    font-weight: var(--oc-weight-semibold);
+  }
+
+  .hero-inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-20);
+  }
+  .hero-inner .oc-eyebrow {
+    color: var(--oc-color-on-soft);
+  }
+  .hero-inner h1 {
+    max-inline-size: var(--oc-about-title-measure);
+  }
+  .hero-inner .oc-lead {
+    max-inline-size: var(--oc-about-lead-measure);
+    color: var(--oc-color-text-secondary);
+  }
+
+  .split, .stack {
+    display: grid;
+    gap: var(--oc-title-gap);
+  }
+  .split > *, .stack > * {
+    min-inline-size: 0;
+  }
+  .prose {
+    display: grid;
+    gap: var(--oc-space-24);
+    max-inline-size: var(--oc-measure);
+  }
+  .scene {
+    font-size: var(--oc-h3-size);
+    line-height: var(--oc-lead-line);
+  }
+  .prose .oc-body, .intro .oc-lead, .products .oc-body, .commitments .oc-body {
+    color: var(--oc-color-text-secondary);
+  }
+  .intro {
+    display: grid;
+    gap: var(--oc-space-16);
+    max-inline-size: var(--oc-measure);
+  }
+
+  .products li {
+    display: grid;
+    gap: var(--oc-space-8);
+    padding-block: var(--oc-space-20);
+    border-block-end: var(--oc-border-width) solid var(--oc-color-border-input);
+  }
+  .products li:first-child {
+    border-block-start: var(--oc-border-width) solid var(--oc-color-border-input);
+  }
+  .product-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oc-space-12);
+    font-size: var(--oc-lead-size);
+    line-height: var(--oc-lead-line);
+  }
+  .product-name strong {
+    font-weight: var(--oc-weight-extrabold);
+  }
+  .product-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--oc-space-24);
+  }
+  .note {
+    max-inline-size: var(--oc-measure);
+    color: var(--oc-color-text-secondary);
+  }
+
+  .commitments {
+    display: grid;
+    gap: var(--oc-space-32);
+  }
+  .commitments li {
+    display: grid;
+    align-content: start;
+    gap: var(--oc-space-12);
+    padding-block-start: var(--oc-space-20);
+    border-block-start: var(--oc-border-width) solid var(--oc-color-text);
+  }
+
+  .closing {
+    background: var(--oc-color-band);
+    color: var(--oc-color-on-band);
+  }
+  .closing :global(:focus-visible) {
+    outline-color: var(--oc-color-on-band);
+  }
+  .closing-inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--oc-space-32);
+  }
+  .closing-copy {
+    display: grid;
+    gap: var(--oc-space-12);
+  }
+
+  @media (width >= 768px) {
+    .products li {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+      align-items: baseline;
+      column-gap: var(--oc-space-32);
+    }
+    .product-links {
+      justify-content: end;
+    }
+    .commitments {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .closing-inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+  @media (width >= 1024px) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../i18n';
 import Button from './Button.astro';
 import Container from './Container.astro';
 import Pill from './Pill.astro';
@@ -22,7 +23,7 @@ const { join, soon } = journey;
         ))}
       </ul>
       {doctor.status === 'disponible'
-        ? <Button variant="onBand" href="/medecins/rejoindre/">{join}</Button>
+        ? <Button variant="onBand" href={localePath('/medecins/rejoindre/')}>{join}</Button>
         : <Pill label={soon} />}
     </Container>
   </section>

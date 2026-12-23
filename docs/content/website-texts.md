@@ -19,19 +19,19 @@
 
 - **Nom lu par les lecteurs d'écran (sur la Page Patients)** · `navigation.labels.logo`
   > OmniCare, accueil
-- **Lien (sur la Page Patients)** · `navigation.footer.columns.2.title` · utilisé à 7 endroits
+- **Lien (sur la Page Patients)** · `navigation.footer.columns.2.title` · utilisé à 8 endroits
   > OmniCare
 - **Nom lu par les lecteurs d'écran (sur la Page Patients)** · `navigation.labels.openMenu`
   > Ouvrir le menu
 - **Nom lu par les lecteurs d'écran (sur la Page Patients)** · `navigation.labels.primary`
   > Navigation principale
-- **Lien (sur la Page Patients)** · `navigation.main.0.label` · utilisé à 5 endroits
+- **Lien (sur la Page Patients)** · `navigation.main.0.label` · utilisé à 6 endroits
   > Patients
-- **Lien (sur la Page Patients)** · `navigation.main.1.label` · utilisé à 4 endroits
+- **Lien (sur la Page Patients)** · `navigation.main.1.label` · utilisé à 5 endroits
   > Médecins
-- **Lien (sur la Page Patients)** · `navigation.main.2.label` · utilisé à 2 endroits
+- **Lien (sur la Page Patients)** · `navigation.main.2.label` · utilisé à 3 endroits
   > Partenaires
-- **Lien (sur la Page Patients)** · `navigation.main.3.label` · utilisé à 3 endroits
+- **Lien (sur la Page Patients)** · `navigation.main.3.label` · utilisé à 6 endroits
   > Assureurs
 - **Lien (sur la Page Patients)** · `navigation.main.4.label` · utilisé à 2 endroits
   > À propos
@@ -1227,6 +1227,8 @@
 
 ### Haut de page (grande image et titre)
 
+- **Description de l'image (lue par les lecteurs d'écran)** · `insurers.hero.imageAlt`
+  > Illustration des solutions OmniCare pour l'assurance santé : un tableau de bord OmniCare TPA sur ordinateur, l'application OmniCare+ sur téléphone, OmniCare 360 sur tablette et une carte d'assuré avec code QR, avec des données fictives.
 - **Grand titre** · `insurers.hero.title`
   > Réinventons ensemble l'assurance santé.
 - **Texte sous le titre** · `insurers.hero.lead`
@@ -1253,11 +1255,11 @@
   > NOS SOLUTIONS
 - **Titre de section** · `insurers.solutions.title`
   > Un seul écosystème. Trois solutions complémentaires.
-- **Bouton** · `insurers.solutions.items.0.name` · utilisé à 2 endroits
+- **Bouton** · `insurers.solutions.items.0.name` · utilisé à 3 endroits
   > OmniCare TPA
-- **Bouton** · `insurers.solutions.items.1.name` · utilisé à 6 endroits
+- **Bouton** · `insurers.solutions.items.1.name` · utilisé à 7 endroits
   > OmniCare+
-- **Bouton** · `insurers.solutions.items.2.name` · utilisé à 2 endroits
+- **Bouton** · `insurers.solutions.items.2.name` · utilisé à 3 endroits
   > OmniCare 360
 - Texte · `insurers.solutions.items.0.name` → même texte que dans « Page Assureurs › Section « Un seul écosystème. Trois solutions complémentaires. » »
 - **Texte** · `insurers.solutions.items.0.audience` · utilisé à 2 endroits
@@ -1851,17 +1853,98 @@
 ### Dans Google et dans l’onglet du navigateur
 
 - **Titre (le site ajoute « | OmniCare » à la fin)** · `about.title`
-  > À propos d'OmniCare
+  > À propos d'OmniCare | Santé numérique en Tunisie
 - **Description** · `about.description`
-  > OmniCare s'adresse aux patients et aux médecins en Tunisie. Le site est en français. L'arabe et l'anglais viendront plus tard.
+  > Découvrez la mission d'OmniCare en Tunisie, ainsi que nos solutions pour les familles, les professionnels de santé, les assureurs et les entreprises.
 
 ### Haut de page (grande image et titre)
 
-- **Grand titre** · `about.heading`
-  > Notre mission
-- **Texte sous le titre** · `about.lead`
-  > Rendre le suivi de santé simple et sûr pour chaque famille en Tunisie.
-- Texte · `about.description` → même texte que dans « À propos »
+- **Petit texte au-dessus du titre** · `about.hero.eyebrow`
+  > À propos d'OmniCare
+- **Grand titre** · `about.hero.title`
+  > Simplifier le parcours de santé en Tunisie
+- **Texte sous le titre** · `about.hero.lead`
+  > Chez OmniCare, nous voulons aider chaque famille à organiser ses rendez-vous, à retrouver ses documents médicaux et à comprendre ce que couvre son assurance.
+- **Lien** · `about.hero.link.label`
+  > Découvrir notre histoire
+
+### Section « Pourquoi nous avons créé OmniCare »
+
+- **Titre de section** · `about.story.title`
+  > Pourquoi nous avons créé OmniCare
+- **Texte** · `about.story.scene`
+  > La veille d'une consultation, vous cherchez un résultat d'analyse. Après le rendez-vous, vous devez retrouver l'ordonnance et vérifier les justificatifs demandés par votre assurance. Pour une famille qui accompagne aussi un enfant ou un parent, ces démarches se multiplient.
+- **Texte** · `about.story.text`
+  > C'est de ce constat qu'est né OmniCare. Notre objectif est de réunir ces étapes dans un même espace, pour que chacun sache où trouver le bon document et quelle démarche effectuer ensuite.
+
+### Section « Une même consultation, plusieurs besoins »
+
+- **Titre de section** · `about.solutions.title`
+  > Une même consultation, plusieurs besoins
+- **Texte sous le titre** · `about.solutions.lead`
+  > Le patient veut retrouver son ordonnance. Le pharmacien doit pouvoir la consulter au moment de la délivrance. Si le contrat le prévoit, l'assuré souhaite aussi suivre son remboursement. Voici les outils que nous développons pour accompagner chacun à son étape.
+- Point de liste · `about.solutions.products.0.name` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Point de liste** · `about.solutions.products.0.text`
+  > Pour les patients et leurs familles, un espace pour organiser les rendez-vous et retrouver les documents du passeport médical.
+- Lien · `about.solutions.products.0.links.0.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Patients : OmniCare
+- **Point de liste** · `about.solutions.products.1.name`
+  > OmniCare Pro
+- **Point de liste** · `about.solutions.products.1.text`
+  > Pour les médecins, les pharmacies, les laboratoires, les centres d'imagerie et les cliniques, un portail adapté à chaque métier.
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Médecins : OmniCare Pro
+- Lien · `about.solutions.products.1.links.0.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Partenaires : OmniCare Pro
+- Lien · `about.solutions.products.1.links.1.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- Point de liste · `about.solutions.products.2.name` → même texte que dans « Page Assureurs › Section « Un seul écosystème. Trois solutions complémentaires. » »
+- **Point de liste** · `about.solutions.products.2.text`
+  > Pour les assurés, un espace dans l'application pour consulter leurs garanties et suivre leurs remboursements selon leur contrat.
+- Lien · `about.solutions.products.2.links.0.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Assureurs : OmniCare+
+- Point de liste · `about.solutions.products.3.name` → même texte que dans « Page Assureurs › Section « Un seul écosystème. Trois solutions complémentaires. » »
+- **Point de liste** · `about.solutions.products.3.text`
+  > Pour les assureurs, des outils de gestion déléguée pour suivre les demandes de prise en charge et les règlements.
+- Lien · `about.solutions.products.2.links.0.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Assureurs : OmniCare TPA
+- Point de liste · `about.solutions.products.4.name` → même texte que dans « Page Assureurs › Section « Un seul écosystème. Trois solutions complémentaires. » »
+- **Point de liste** · `about.solutions.products.4.text`
+  > Pour les entreprises et les services RH, des indicateurs collectifs pour orienter les actions de prévention, sans accès aux dossiers médicaux individuels.
+- Lien · `about.solutions.products.2.links.0.label` → même texte que dans « Sur toutes les pages › Barre du haut »
+- **Nom lu par les lecteurs d'écran** · `(écrit dans le code)`
+  > Assureurs : OmniCare 360
+- **Texte** · `about.solutions.note`
+  > Le déploiement est progressif. Les services proposés dépendent des professionnels participants et, pour les prestations d'assurance, des contrats concernés.
+
+### Section « Nos engagements »
+
+- **Titre de section** · `about.commitments.title`
+  > Nos engagements
+- **Sous-titre** · `about.commitments.items.0.title`
+  > Des démarches compréhensibles
+- **Point de liste** · `about.commitments.items.0.text`
+  > Nous voulons que chacun puisse savoir ce qui a été fait, ce qui reste à faire et à qui s'adresser.
+- **Sous-titre** · `about.commitments.items.1.title`
+  > Des accès limités au nécessaire
+- **Point de liste** · `about.commitments.items.1.text`
+  > Notre principe est de limiter les informations accessibles à chaque intervenant à ce dont il a besoin pour sa mission.
+- **Sous-titre** · `about.commitments.items.2.title`
+  > Une place pour chacun
+- **Point de liste** · `about.commitments.items.2.text`
+  > Nous pensons aussi aux personnes qui utilisent peu le numérique, notamment en prévoyant une carte physique pour les assurés concernés.
+
+### Section « Parlons de vos besoins »
+
+- **Titre de section** · `about.closing.title`
+  > Parlons de vos besoins
+- **Texte sous le titre** · `about.closing.text`
+  > Vous avez une question ou un projet de collaboration avec OmniCare ?
+- **Bouton** · `about.closing.cta.label`
+  > Nous contacter
 
 ## Sécurité — `/securite/`
 
@@ -2835,6 +2918,10 @@ Messages d’erreur et de confirmation des formulaires, textes du menu sur tél�
   > Illustration fictive : l'historique des prestations de l'assurée.
 - `contact.unavailable`
   > Le formulaire ouvre bientôt. Écrivez-nous à support@omnicare.tn.
+- `about.solutions.inDevelopment`
+  > En développement
+- `about.commitments.privacy.label`
+  > Consulter notre politique de confidentialité
 
 ## Textes prêts mais masqués (pas en ligne)
 
@@ -2866,5 +2953,3 @@ Ces cartes ou sections existent mais sont cachées tant que la fonction n’est 
   > Comment supprimer mon compte ?
 - `patients.faq.14.answer`
   > Dans l'application : Mon compte, puis Supprimer mon compte.
-- `about.team.title`
-  > Équipe

@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../../i18n';
 import Accordion from '../../components/Accordion.astro';
 import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
@@ -52,7 +53,7 @@ import heroImage from '../../assets/brand/WhatsApp Image 2026-12-07 at 16.00.11.
     </section>
     <div class="final" data-mobile-cta-blocker>
       <Container>
-        <Button href="/app/">{journey.download}</Button>
+        <Button href={localePath('/app/')}>{journey.download}</Button>
       </Container>
     </div>
   </div>

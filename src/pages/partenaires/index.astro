@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../../i18n';
 import { Image } from 'astro:assets';
 import AppScreen from '../../components/AppScreen.astro';
 import Button from '../../components/Button.astro';
@@ -88,7 +89,7 @@ const governorateOptions = partnerForm.governorates.map((label) => ({ value: lab
       </Container>
     </div>
 
-    <section id={partnerFormId} class="request" aria-labelledby="request-title" data-mobile-cta-blocker>
+    <section class="request" aria-labelledby="request-title" data-mobile-cta-blocker>
       <Container wide class="request-inner">
         <header class="request-intro" data-reveal>
           <p class="oc-eyebrow">{partnerForm.eyebrow}</p>
@@ -97,7 +98,7 @@ const governorateOptions = partnerForm.governorates.map((label) => ({ value: lab
           <p class="notice oc-small">{partnerForm.notice}</p>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </header>
-        <form class="form" data-partner-form method="post" novalidate>
+        <form id={partnerFormId} class="form" data-partner-form method="post" novalidate>
           <p class="visually-hidden" role="alert" data-error-summary></p>
           <div class="span">
             <Select id="partner-type" name="type" label={fields.type} options={typeOptions}
@@ -119,7 +120,7 @@ const governorateOptions = partnerForm.governorates.map((label) => ({ value: lab
           </div>
           <div class="span">
             <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
-            <a class="privacy" href="/confidentialite/">{partnerForm.privacy}</a>
+            <a class="privacy" href={localePath('/confidentialite/')}>{partnerForm.privacy}</a>
           </div>
           <div class="visually-hidden" aria-hidden="true">
             <input type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -383,7 +384,15 @@ const governorateOptions = partnerForm.governorates.map((label) => ({ value: lab
       grid-column: 1 / -1;
     }
   }
+  /* Every « demande » button lands on the form itself. Below 1024 px the introduction sits above
+     the form, so it is skipped; beside it, the section's top padding stays in view. */
+  .form {
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
   @media (width >= 1024px) {
+    .form {
+      scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24) + var(--oc-section-gap));
+    }
     .request-inner {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }

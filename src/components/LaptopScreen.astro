@@ -21,7 +21,7 @@ const sizes = size === 'feature' ? '(min-width: 1024px) 720px, 92vw' : '(min-wid
 ---
 
 <div class="laptop-wrap" data-size={size}>
-  <span class="visually-hidden">{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
+  <span class="visually-hidden" lang={views[0]?.shot ? undefined : 'fr'}>{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
   <div class="lid" aria-hidden="true">
     <div class="glass">
       {views.map(({ shot, screen }) => (

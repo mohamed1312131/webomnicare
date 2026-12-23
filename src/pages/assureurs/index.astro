@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../../i18n';
 import heroImage from '../../assets/brand/insurers-hero.jpg';
 import Button from '../../components/Button.astro';
 import Checkbox from '../../components/Checkbox.astro';
@@ -262,7 +263,7 @@ const storyApp = [1, 3, 5, 7].map((index) => journeyScreens.app[index]!);
     </section>
 
     <!-- One closing section on the deep-teal band: the final call to action and its form. -->
-    <section id={insurerFormId} class="request anchor" aria-labelledby="final-title" data-mobile-cta-blocker>
+    <section class="request" aria-labelledby="final-title" data-mobile-cta-blocker>
       <Container wide class="request-inner">
         <header class="request-intro" data-reveal>
           <h2 id="final-title" class="oc-h2">{final.title}</h2>
@@ -272,7 +273,7 @@ const storyApp = [1, 3, 5, 7].map((index) => journeyScreens.app[index]!);
           <Button variant="outlineOnBand" href={final.secondary.href}>{final.secondary.label}</Button>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         </header>
-        <form class="form" data-insurer-form method="post" novalidate aria-label={insurerForm.label} data-reveal data-reveal-index="1">
+        <form id={insurerFormId} class="form" data-insurer-form method="post" novalidate aria-label={insurerForm.label} data-reveal data-reveal-index="1">
           <p class="visually-hidden" role="alert" data-error-summary></p>
           <div class="span">
             <Field id="full-name" name="name" label={fields.name} autocomplete="name" {...fieldProps} />
@@ -291,7 +292,7 @@ const storyApp = [1, 3, 5, 7].map((index) => journeyScreens.app[index]!);
           </div>
           <div class="span">
             <Checkbox id="consent" name="consent" label={fields.consent} {...fieldProps} />
-            <a class="privacy" href="/confidentialite/">{insurerForm.privacy}</a>
+            <a class="privacy" href={localePath('/confidentialite/')}>{insurerForm.privacy}</a>
           </div>
           <div class="visually-hidden" aria-hidden="true">
             <input type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -949,7 +950,15 @@ const storyApp = [1, 3, 5, 7].map((index) => journeyScreens.app[index]!);
       grid-column: 1 / -1;
     }
   }
+  /* Every « demande » button lands on the form itself. Below 1024 px the introduction sits above
+     the form, so it is skipped; beside it, the section's top padding stays in view. */
+  .form {
+    scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24));
+  }
   @media (width >= 1024px) {
+    .form {
+      scroll-margin-block-start: calc(var(--oc-tap-min) + var(--oc-space-24) + var(--oc-section-gap));
+    }
     .request-inner {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }

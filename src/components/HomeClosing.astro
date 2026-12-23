@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../i18n';
 import Accordion from './Accordion.astro';
 import Button from './Button.astro';
 import Container from './Container.astro';
@@ -22,7 +23,7 @@ const illustration = illustrationLabel(maSante.illustration);
             <p class="oc-lead">{maSante.text}</p>
             {maSante.badge && <Pill label={maSante.badge} />}
             {maSante.status === 'disponible'
-              ? <Button href="/app/">{download}</Button>
+              ? <Button href={localePath('/app/')}>{download}</Button>
               : <Pill label={soon} />}
           </div>
           <div class="health-media">
@@ -51,8 +52,8 @@ const illustration = illustrationLabel(maSante.illustration);
         <h2 class="oc-h2" data-reveal id="final-call-title">{finalCall.title}</h2>
         {finalCall.status === 'disponible' ? (
           <div class="final-actions">
-            <Button href="/app/">{download}</Button>
-            <Button variant="secondary" href="/medecins/rejoindre/">{join}</Button>
+            <Button href={localePath('/app/')}>{download}</Button>
+            <Button variant="secondary" href={localePath('/medecins/rejoindre/')}>{join}</Button>
           </div>
         ) : <Pill label={soon} tone="soft" />}
       </Container>

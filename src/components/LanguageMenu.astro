@@ -1,0 +1,171 @@
+---
+// The site in Français, English and العربية: the same page in each language. Each language is
+// named in its own language. A language whose pages do not exist yet shows « Bientôt ».
+import Icon from './Icon.astro';
+import { componentCopy } from '../content/component-copy';
+import { navigation } from '../content/navigation';
+import { locale, pathIn } from '../i18n';
+
+interface Props {
+  variant?: 'header' | 'footer';
+}
+const { variant = 'header' } = Astro.props;
+const { languages } = navigation;
+const items = languages.items.map((item) => ({
+  ...item,
+  href: item.live ? pathIn(item.lang, Astro.url.pathname) : undefined,
+  current: item.lang === locale,
+}));
+const current = items.find((item) => item.current) ?? items[0]!;
+---
+
+{variant === 'header' ? (
+  <details class="language-menu" data-language-menu>
+    <summary aria-label={languages.menu}>
+      <Icon name="globe" />
+      <span class="code" lang={current.lang}>{current.short}</span>
+      <Icon name="chevron-down" />
+    </summary>
+    <ul class="choices" role="list">
+      {items.map((item) => (
+        <li>
+          {item.href
+            ? <a href={item.href} hreflang={item.lang} lang={item.lang} dir={item.dir} aria-current={item.current ? 'true' : undefined}>
+                {item.label}{item.current && <Icon name="check" />}
+              </a>
+            : <span class="soon" aria-disabled="true"><span lang={item.lang} dir={item.dir}>{item.label}</span><small>{componentCopy.soon}</small></span>}
+        </li>
+      ))}
+    </ul>
+  </details>
+) : (
+  <ul class="footer-languages" role="list" aria-label={languages.label}>
+    {items.map((item) => (
+      <li>
+        {item.current
+          ? <span lang={item.lang} aria-current="true">{item.label}</span>
+          : item.href
+            ? <a href={item.href} hreflang={item.lang} lang={item.lang} dir={item.dir}>{item.label}</a>
+            : <span><span lang={item.lang} dir={item.dir}>{item.label}</span> ({componentCopy.soon})</span>}
+      </li>
+    ))}
+  </ul>
+)}
+
+<script>
+  // Close the open menu on Escape or on a click outside it.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-language-menu]')];
+  document.addEventListener('click', (event) => {
+    for (const menu of menus) if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+
+<style>
+  .language-menu {
+    position: relative;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oc-space-4);
+    min-block-size: var(--oc-tap-min);
+    padding-inline: var(--oc-space-8);
+    border-radius: var(--oc-radius-button);
+    color: inherit;
+    font-weight: var(--oc-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary > :global(.icon:last-child) {
+    transition: transform var(--oc-duration-hover) var(--oc-ease);
+  }
+  [open] > summary > :global(.icon:last-child) {
+    transform: rotate(180deg);
+  }
+  .choices {
+    position: absolute;
+    z-index: var(--oc-z-raised);
+    inset-block-start: calc(100% + var(--oc-space-8));
+    inset-inline-end: 0;
+    display: grid;
+    min-inline-size: var(--oc-language-menu-width);
+    padding: var(--oc-space-8);
+    border: var(--oc-border-width) solid var(--oc-color-border);
+    border-radius: var(--oc-radius-card);
+    background: var(--oc-color-surface);
+    box-shadow: var(--oc-shadow-float);
+    color: var(--oc-color-text);
+  }
+  .choices a, .soon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oc-space-12);
+    min-block-size: var(--oc-tap-min);
+    padding-inline: var(--oc-space-12);
+    border-radius: var(--oc-radius-field);
+    color: var(--oc-color-text);
+  }
+  .choices a:hover {
+    background: var(--oc-color-action-soft);
+  }
+  .choices a[aria-current] {
+    color: var(--oc-color-on-soft);
+    font-weight: var(--oc-weight-semibold);
+  }
+  .soon {
+    color: var(--oc-color-text-hint);
+  }
+  .soon small {
+    font-size: var(--oc-pill-size);
+    font-weight: var(--oc-weight-bold);
+  }
+  /* In the mobile menu the choices open in place, under the button. */
+  :global([data-site-menu]) .choices {
+    position: static;
+    margin-block-start: var(--oc-space-8);
+    box-shadow: none;
+  }
+  .footer-languages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oc-space-4) var(--oc-space-16);
+  }
+  .footer-languages a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--oc-tap-min);
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: var(--oc-space-4);
+  }
+  .footer-languages a:focus-visible {
+    outline-color: var(--oc-color-on-band);
+  }
+  .footer-languages [aria-current] {
+    font-weight: var(--oc-weight-bold);
+  }
+  /* Small desktops: the globe alone (the button keeps its accessible name). */
+  @media (1024px <= width < 1200px) {
+    :global(.header-inner) summary > :is(.code, :global(.icon:last-child)) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary > :global(.icon:last-child) {
+      transition: none;
+    }
+  }
+</style>

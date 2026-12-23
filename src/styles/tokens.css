@@ -207,6 +207,13 @@
   --oc-network-line-width: 1.5px;
   --oc-map-max: 260px;
   --oc-tab-height: 48px; --oc-insurer-peek-height: 240px;
+  /* « À propos » hero: title and introduction widths (CEO brief). */
+  --oc-about-title-measure: 22ch;
+  --oc-about-lead-measure: 60ch;
+  /* Language menu panel (header). */
+  --oc-language-menu-width: 180px;
+  /* Header logo card between 1024 and 1199 px, where the language menu needs room. */
+  --oc-header-logo-compact-width: 184px;
   /* Lines a 20px icon up with the first line of 16–18px text. */
   --oc-icon-text-offset: 3px;
   --oc-doctor-rail-size: calc(100svh - 2 * var(--oc-header-height));

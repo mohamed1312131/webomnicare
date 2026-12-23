@@ -21,7 +21,7 @@ const views = Array.from({ length: count }, (_, index) => ({ shot: shots[index],
 ---
 
 <div class="phone-wrap" data-size={size}>
-  <span class="visually-hidden">{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
+  <span class="visually-hidden" lang={views[0]?.shot ? undefined : 'fr'}>{views[0]?.shot?.description ?? views[0]?.screen?.description}</span>
   <div class="phone" aria-hidden="true">
     <span class="speaker"></span>
     <div class="glass">

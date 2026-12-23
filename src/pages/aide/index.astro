@@ -1,4 +1,5 @@
 ---
+import { localePath } from '../../i18n';
 import Accordion from '../../components/Accordion.astro';
 import Button from '../../components/Button.astro';
 import { doctors } from '../../content/doctors';
@@ -19,7 +20,7 @@ import SimplePage from '../../layouts/SimplePage.astro';
   </section>
   <section aria-labelledby="contact-title">
     <h2 class="oc-h3" id="contact-title">{help.contactPrompt}</h2>
-    <Button href="/contact/">{help.contactLabel}</Button>
+    <Button href={localePath('/contact/')}>{help.contactLabel}</Button>
   </section>
 </SimplePage>
 

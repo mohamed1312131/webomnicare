@@ -1,6 +1,7 @@
 ---
 import { site, noindexPaths } from '../content/site';
 import { THEME_COLOR } from '../styles/token-values';
+import { defaultLocale, liveLocales, pagePath, pathIn } from '../i18n';
 
 interface Props {
   title: string;
@@ -26,10 +27,18 @@ const blocked = noindex || !indexing || noindexPaths.some((p) => pathname.starts
 const fullTitle = isHome ? title : `${title} | ${site.name}`;
 const canonical = new URL(pathname, site.url).href;
 const imageUrl = new URL(ogImage, site.url).href;
+// The same page in every language (none on the 404 page, which has no address of its own).
+const alternates = pathname === '/404/' || pagePath(pathname) === '/404/' ? [] : liveLocales.flatMap((lang) => {
+  const path = pathIn(lang, pathname);
+  return path ? [{ lang, href: new URL(path, site.url).href }] : [];
+});
+const defaultAlternate = alternates.find(({ lang }) => lang === defaultLocale);
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{alternates.length > 1 && alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+{alternates.length > 1 && defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
 <meta name="robots" content={blocked ? 'noindex, nofollow' : 'index, follow'} />
 <meta name="theme-color" content={THEME_COLOR} />
 <meta property="og:type" content="website" />

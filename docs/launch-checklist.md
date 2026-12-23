@@ -1,6 +1,6 @@
 # Checklist de lancement OmniCare
 
-54 éléments. Généré par `node scripts/list-placeholders.mjs`.
+53 éléments. Généré par `node scripts/list-placeholders.mjs`.
 
 ## Textes et valeurs à confirmer
 
@@ -52,7 +52,6 @@
 - [ ] / — Rapports · `bientot` · `src/content/insurers.ts`
 - [ ] /partenaires/ — Des familles mieux suivies · `masque` · `src/content/partners.ts`
 - [ ] /securite/ — Vous voyez qui a consulté · `bientot` · `src/content/securite.ts`
-- [ ] /a-propos/ — Équipe · `masque` · `src/content/simple-pages.ts`
 
 ## Liens désactivés
 

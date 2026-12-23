@@ -27,6 +27,17 @@ export const navigation = {
     { label: 'Assureurs', href: '/assureurs/' },
     { label: 'À propos', href: '/a-propos/' },
   ],
+  // The language menu (header, mobile menu and footer). Each language is named in its own
+  // language; `live: false` shows it with « Bientôt » until its pages exist.
+  languages: {
+    label: 'Langue',
+    menu: 'Choisir la langue',
+    items: [
+      { lang: 'fr', dir: 'ltr', short: 'FR', label: 'Français', live: true },
+      { lang: 'en', dir: 'ltr', short: 'EN', label: 'English', live: true },
+      { lang: 'ar', dir: 'rtl', short: 'ع', label: 'العربية', live: false },
+    ],
+  },
   // `short`: the header button's label, which has the wordmark's size and a fixed width.
   download: { label: "Télécharger l'application", short: "Télécharger l'app", href: '/app/' },
   join: { label: 'Rejoindre OmniCare', href: '/medecins/rejoindre/' },
@@ -42,13 +53,6 @@ export const navigation = {
   footer: {
     tagline: 'La santé de toute la famille, simplement.',
     stores: "Bientôt sur l'App Store et Google Play",
-    languages: {
-      current: 'Français',
-      coming: [
-        { label: 'العربية', lang: 'ar', dir: 'rtl' },
-        { label: 'English', lang: 'en', dir: 'ltr' },
-      ],
-    },
     copyright: '© 2026 OmniCare',
     columns: [
       {
