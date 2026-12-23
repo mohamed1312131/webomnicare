@@ -181,6 +181,20 @@ body {
 }
 
 /* Reduced motion */
+/* Moving between pages: the browser fades from one page to the next instead of a blank flash
+   (cross-document view transitions; browsers without them load the page as before). Off when
+   the visitor asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--oc-duration-header);
+  animation-timing-function: var(--oc-ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

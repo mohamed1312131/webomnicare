@@ -34,6 +34,9 @@ export default defineConfig({
   output: 'static',
   ...(localized ? { base: `/${locale}`, outDir: `./dist-locales/${locale}` } : {}),
   trailingSlash: 'always',
+  // Fetch a page when its link is hovered or focused (tapped on phones), so it opens at once.
+  // The browser skips it on data saver and slow connections.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // No home page: the site opens on the patient page (the host also answers 301, public/_redirects).
   redirects: { '/': localized ? `/${locale}/patients/` : '/patients/' },
   build: {
